@@ -1,0 +1,73 @@
+{
+  "kind": "car",
+  "name": "다온",
+  "made": {
+    "by": "YunhoKim21",
+    "url": "https://github.com/YunhoKim21",
+    "with": [
+      "Codex",
+      "Python",
+      "NumPy",
+      "C++"
+    ]
+  },
+  "licence": "CC-BY-4.0",
+  "source": [
+    {
+      "what": "치수",
+      "from": "2021년식 G80 2.5T 후륜형 참조. 호주 출시형 제원표의 전장, 전폭, 전고, 축간거리, 윤거, 19인치 타이어, 엔진과 변속비를 사용했습니다. 중량은 호주형 tare 기준이며 무게 배분과 조향은 게임용 추정치입니다. https://www.genesis.com/content/dam/genesis-p2/au/assets/models/g80/specs/documents/Genesis_New-G80_Specs-Table_2020.pdf"
+    },
+    {
+      "what": "모양",
+      "from": "정면과 옆면의 비례 및 두 줄 등화 배치를 실차 사진으로 확인했습니다. 사진 자체는 포함하지 않았습니다. https://www.wuwm.com/2021-06-06/2021-genesis-g80-2-5t-rwd-review"
+    },
+    {
+      "what": "도구",
+      "from": "단면 곡선과 절차적 메시 생성 코드로 직접 만든 차체, 실내와 세부 부품입니다. 외부 차량 메시 및 텍스처 사용 없음."
+    }
+  ],
+  "changed": [
+    [
+      "그릴",
+      "둥근 모서리와 짧고 평평한 하단을 가진 교차 격자"
+    ],
+    [
+      "앞등",
+      "두 줄의 비대칭 길이와 각각 세 개의 작은 광학 셀"
+    ],
+    [
+      "뒷등",
+      "양 끝이 좁아지는 두 줄과 짧은 후진등 장식"
+    ],
+    [
+      "범퍼",
+      "중앙 쐐기와 대각선 핀, 사다리꼴 배기구"
+    ],
+    [
+      "휠",
+      "얇은 10쌍 분기 스포크와 무표식 중앙판"
+    ]
+  ],
+  "car": {
+    "driving": {
+      "powerKw": 224,
+      "torqueNm": 422,
+      "redline": 6500,
+      "idle": 750,
+      "gears": [
+        3.665,
+        2.396,
+        1.61,
+        1.19,
+        1,
+        0.826,
+        0.643,
+        0.556
+      ],
+      "reverse": 2.273,
+      "final": 3.909,
+      "drag": 0.27,
+      "frontShare": 0.535
+    }
+  }
+}
