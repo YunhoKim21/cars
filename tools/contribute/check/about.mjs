@@ -14,6 +14,8 @@ export function paper({ kind, about }, { bad }) {
   if (about.kind !== kind) say(`kind가 ${about.kind ? `"${about.kind}"입니다` : '없습니다'}`, `${K.folder}/ 안의 것은 "kind": "${kind}"입니다.`);
   if (!text(about.name) || about.name.length > 24) say('name(게임에 보이는 이름)이 없거나 너무 깁니다', '우리가 지은 이름을 24자 안으로 적으세요. 실제 상표나 제품의 이름은 쓰지 않습니다.');
   if (!text(about.made?.by)) say('made.by(만든 사람)가 없습니다', '이름이나 별명, GitHub 아이디 가운데 공개해도 되는 것을 적으세요. 게임의 만든 이 목록에 이대로 나옵니다.');
+  // these become links on the page of sources, for everybody who plays
+  for (const [k, v] of [['made.url', about.made?.url], ...(Array.isArray(about.source) ? about.source : []).map((s, i) => [`source[${i}].url`, s?.url])]) if (v && !(typeof v === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(v) && URL.canParse(v))) say(`${k}이 주소가 아닙니다: ${String(v).slice(0, 60)}`, 'https://로 시작하는 주소만 적으세요. 없으면 비워 둡니다.');
   if (!Array.isArray(about.made?.with) || !about.made.with.length) say('made.with(만든 도구)가 없습니다', '쓴 도구와 AI를 적으세요. 예: ["pipeline/made", "Blender 5.3", "Claude Code"]');
   const may = K.licences ?? USUAL; if (!may.includes(about.licence)) say(`licence가 ${about.licence ? `"${about.licence}"입니다` : '없습니다'}`, `${K.word}에 쓸 수 있는 것은 ${may.join(', ')}입니다.${K.licences ? '' : ' 남의 모델에서 가져왔고 그것이 CC-BY면 이것도 CC-BY-4.0입니다.'}`);
   const S = Array.isArray(about.source) ? about.source : [];
