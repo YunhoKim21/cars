@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized drivable road vehicle",
+  "type": "object",
+  "required": [
+    "kind",
+    "data",
+    "files",
+    "bindings"
+  ],
+  "properties": {
+    "kind": {
+      "const": "vehicle"
+    },
+    "files": {
+      "type": "object",
+      "required": [
+        "model",
+        "measurements"
+      ],
+      "properties": {
+        "model": {
+          "type": "object"
+        },
+        "measurements": {
+          "type": "object"
+        },
+        "near": {
+          "type": "object"
+        },
+        "head": {
+          "type": "object"
+        },
+        "tail": {
+          "type": "object"
+        }
+      },
+      "dependentRequired": {
+        "near": [
+          "head",
+          "tail"
+        ],
+        "head": [
+          "near"
+        ],
+        "tail": [
+          "near"
+        ]
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "length",
+        "width",
+        "height",
+        "massKg",
+        "wheelbase",
+        "steerRad",
+        "wheels",
+        "lod"
+      ],
+      "properties": {
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "massKg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wheelbase": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "steerRad": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1.57
+        },
+        "wheels": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "role",
+              "at",
+              "radius"
+            ],
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "steer": {
+                "type": [
+                  "boolean",
+                  "number"
+                ]
+              },
+              "drive": {
+                "type": [
+                  "boolean",
+                  "number"
+                ]
+              },
+              "brake": {
+                "type": "number",
+                "minimum": 0
+              },
+              "hand": {
+                "type": "boolean"
+              },
+              "spring": {
+                "type": "object"
+              },
+              "mass": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "look": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "lod": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "_": "차의 이름, 파일 이름, 모델 속의 글자에 있으면 안 되는 것. name은 '이름' 칸과 폴더 이름만 본다(보통 말로도 쓰는 것). 빠진 것이 있으면 PR을 보는 사람이 잡는다",
+ "makers": ["현대자동차", "현대차", "기아자동차", "기아차", "제네시스", "쌍용자동차", "쉐보레", "르노", "토요타", "도요타", "닛산", "렉서스", "마쓰다", "미쓰비시", "스바루", "벤츠", "아우디", "폭스바겐", "포르쉐", "테슬라", "볼보", "푸조", "시트로엥", "페라리", "람보르기니", "마세라티", "벤틀리", "롤스로이스", "캐딜락", "재규어", "랜드로버",
+  "hyundai", "kia", "ssangyong", "chevrolet", "renault", "toyota", "honda", "nissan", "lexus", "mazda", "mitsubishi", "subaru", "bmw", "mercedes", "benz", "audi", "volkswagen", "porsche", "tesla", "volvo", "peugeot", "citroen", "ferrari", "lamborghini", "maserati", "bentley", "rolls-royce", "cadillac", "jaguar", "land rover", "byd"],
+ "models": ["쏘나타", "소나타", "아반떼", "그랜저", "싼타페", "투싼", "팰리세이드", "아이오닉", "스포티지", "쏘렌토", "카니발", "셀토스", "캐스퍼", "티볼리", "토레스", "코란도", "렉스턴", "코롤라", "캠리", "프리우스", "시빅", "어코드", "골프gti", "sonata", "avante", "elantra", "grandeur", "azera", "tucson", "palisade", "ioniq", "sportage", "sorento", "carnival", "seltos", "corolla", "camry", "prius", "civic", "accord", "mustang", "corvette", "cybertruck"],
+ "name": ["현대", "기아", "혼다", "포드", "미니", "genesis", "ford", "mini", "k3", "k5", "k7", "k8", "k9", "ev6", "ev9", "g70", "g80", "g90"]
+}

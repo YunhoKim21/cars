@@ -1,0 +1,471 @@
+{
+ "size": {
+  "width": 2.5,
+  "mirrors": 2.88,
+  "length": 8.6,
+  "height": 3.04
+ },
+ "wheels": [
+  {
+   "name": "wheel_1L",
+   "at": [
+    1.02,
+    0.52,
+    3.1
+   ],
+   "radius": 0.52,
+   "width": 0.32,
+   "right": false,
+   "look": "wheel_1L",
+   "steer": true
+  },
+  {
+   "name": "wheel_1R",
+   "at": [
+    -1.02,
+    0.52,
+    3.1
+   ],
+   "radius": 0.52,
+   "width": 0.32,
+   "right": true,
+   "look": "wheel_1L",
+   "steer": true
+  },
+  {
+   "name": "wheel_2L",
+   "at": [
+    1.02,
+    0.52,
+    1.25
+   ],
+   "radius": 0.52,
+   "width": 0.32,
+   "right": false,
+   "look": "wheel_1L",
+   "steer": 0.674
+  },
+  {
+   "name": "wheel_2R",
+   "at": [
+    -1.02,
+    0.52,
+    1.25
+   ],
+   "radius": 0.52,
+   "width": 0.32,
+   "right": true,
+   "look": "wheel_1L",
+   "steer": 0.674
+  },
+  {
+   "name": "wheel_3L",
+   "at": [
+    0.93,
+    0.52,
+    -1.9
+   ],
+   "radius": 0.52,
+   "width": 0.58,
+   "right": false,
+   "look": "wheel_3L",
+   "drive": 1
+  },
+  {
+   "name": "wheel_3R",
+   "at": [
+    -0.93,
+    0.52,
+    -1.9
+   ],
+   "radius": 0.52,
+   "width": 0.58,
+   "right": true,
+   "look": "wheel_3L",
+   "drive": 1
+  },
+  {
+   "name": "wheel_4L",
+   "at": [
+    0.93,
+    0.52,
+    -3.25
+   ],
+   "radius": 0.52,
+   "width": 0.58,
+   "right": false,
+   "look": "wheel_3L",
+   "drive": 1
+  },
+  {
+   "name": "wheel_4R",
+   "at": [
+    -0.93,
+    0.52,
+    -3.25
+   ],
+   "radius": 0.52,
+   "width": 0.58,
+   "right": true,
+   "look": "wheel_3L",
+   "drive": 1
+  }
+ ],
+ "wheelbase": 6.35,
+ "track": [
+  2.04,
+  1.86
+ ],
+ "mass": 14200,
+ "drive": "rear",
+ "steer": 38,
+ "controls": [
+  {
+   "name": "bed",
+   "says": "짐칸",
+   "kind": "push"
+  }
+ ],
+ "joints": [
+  {
+   "name": "bed",
+   "at": [
+    0,
+    1.14,
+    -4
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    0.87
+   ],
+   "speed": 0.07,
+   "by": {
+    "hand": "bed"
+   },
+   "when": {
+    "of": "speed",
+    "to": 1.5
+   }
+  },
+  {
+   "name": "gate",
+   "on": "bed",
+   "at": [
+    0,
+    2.27,
+    -4.2
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": [
+    0,
+    0.87
+   ],
+   "by": {
+    "joint": "bed",
+    "table": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      0
+     ],
+     [
+      0.3,
+      0.3
+     ],
+     [
+      0.87,
+      0.87
+     ]
+    ]
+   }
+  },
+  {
+   "name": "beep",
+   "limits": [
+    0,
+    1
+   ],
+   "by": [
+    {
+     "of": "reverse",
+     "table": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "joint": "bed",
+     "table": [
+      [
+       0,
+       0
+      ],
+      [
+       0.01,
+       1
+      ]
+     ]
+    }
+   ],
+   "every": 1,
+   "beat": [
+    [
+     0,
+     1
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     0.501,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "name": "warn",
+   "colour": [
+    1,
+    0.42,
+    0.04
+   ],
+   "power": [
+    4,
+    4
+   ],
+   "by": {
+    "joint": "beep",
+    "table": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "glare": [
+    {
+     "at": [
+      0.78,
+      2.99,
+      3.4
+     ],
+     "cd": 220
+    },
+    {
+     "at": [
+      -0.78,
+      2.99,
+      3.4
+     ],
+     "cd": 220
+    }
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "name": "beep",
+   "file": "beep.ogg",
+   "at": [
+    0,
+    0.8,
+    -4.2
+   ],
+   "by": {
+    "joint": "beep",
+    "table": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "exhausts": [
+  {
+   "at": [
+    1.02,
+    2.62,
+    2.14
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "radius": 0.065,
+   "smoke": 0.5
+  }
+ ],
+ "driving": {
+  "torque": [
+   [
+    600,
+    900
+   ],
+   [
+    1100,
+    1700
+   ],
+   [
+    1500,
+    1700
+   ],
+   [
+    2100,
+    1200
+   ]
+  ],
+  "idle": 550,
+  "redline": 2300,
+  "gears": [
+   9,
+   6.2,
+   4.3,
+   3.1,
+   2.1,
+   1.5,
+   1,
+   0.78
+  ],
+  "reverse": 8.6,
+  "final": 5.4,
+  "drag": 0.7,
+  "centre": [
+   0,
+   1.25,
+   -0.4
+  ]
+ },
+ "kind": "made-dump",
+ "pieces": [
+  {
+   "name": "shell"
+  },
+  {
+   "name": "cab"
+  },
+  {
+   "name": "glass_F"
+  },
+  {
+   "name": "glass_FL"
+  },
+  {
+   "name": "glass_FR"
+  },
+  {
+   "name": "bumper_F"
+  },
+  {
+   "name": "bumper_R"
+  },
+  {
+   "name": "exhaust"
+  },
+  {
+   "name": "tank"
+  },
+  {
+   "name": "bed"
+  },
+  {
+   "name": "gate"
+  },
+  {
+   "name": "wheel_1L"
+  },
+  {
+   "name": "wheel_1R"
+  },
+  {
+   "name": "wheel_2L"
+  },
+  {
+   "name": "wheel_2R"
+  },
+  {
+   "name": "wheel_3L"
+  },
+  {
+   "name": "wheel_3R"
+  },
+  {
+   "name": "wheel_4L"
+  },
+  {
+   "name": "wheel_4R"
+  }
+ ],
+ "box": {
+  "centre": [
+   0,
+   1.72,
+   0
+  ],
+  "half": [
+   1.44,
+   1.32,
+   4.3
+  ]
+ },
+ "triangles": {
+  "body": [
+   7740,
+   2928,
+   1984,
+   102
+  ],
+  "wheel": [
+   734,
+   344
+  ],
+  "lod0": 15196,
+  "lod1": 6544,
+  "lod2": 1984,
+  "lod3": 102
+ },
+ "levels": {
+  "beep.ogg": {
+   "loud": 0.3723,
+   "seconds": 0.5,
+   "jump": 0.98,
+   "gap": 0,
+   "of": "28c19fbef8f4f003"
+  }
+ }
+}

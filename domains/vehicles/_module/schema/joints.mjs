@@ -1,0 +1,39 @@
+// What may be wrong in the parts a car says it has that move, and in what it lets its driver do (docs/values.md 9 to 14), in words for who made it.
+//   jointsOf(info, say) -> true when the game can take them       say(what, fix)
+//   nodesOf(info, nodes, say)       nodes: [{ name, mesh, translation, extras }] of the file: has each joint with a place its node there?
+import { faults } from '../../../../core/interact/controls.js';
+import { namesOf } from '../runtime/follow.js';
+import { orderOf } from '../runtime/joints.js';
+import { follows, lined } from './follow.mjs';
+/** a car may have so many joints, and so many of them with a shape of their own (each is drawn by itself while something on the car is moved) */ export const JOINTS = 24, SHAPES = 12;
+const num = v => typeof v === 'number' && Number.isFinite(v), three = v => Array.isArray(v) && v.length === 3 && v.every(num), pair = v => Array.isArray(v) && v.length === 2 && v.every(num);
+const WORDS = ['name', 'on', 'at', 'axis', 'moves', 'limits', 'speed', 'by', 'when', 'every', 'beat', 'gives', 'shown'], GIVES = { down: '누르는 힘(m²)', drag: '공기저항계수에 더할 값', open: '열린 정도 0~1' }, LATER = { solid: '부딪히는 면도 함께 움직이기', force: '미는 힘의 끝' }, OURS = /^(body|cabin|steering|hood|trunk|none|door_\w+|wheel_\w+|light_\w+)$/;
+export const handsOf = info => new Set((Array.isArray(info.controls) ? info.controls : []).flatMap(c => c?.kind === 'aim' ? [c.name + '.yaw', c.name + '.pitch'] : [c?.name]));
+export function jointsOf(info, say) {
+  let well = true; const bad = (what, fix) => { well = false; say(what, fix); }, C = info.controls, J = info.joints;
+  if (C !== undefined) { if (!Array.isArray(C) || C.some(c => !c || typeof c !== 'object')) { bad('controls가 목록이 아닙니다', '[{ "name": "roof", "says": "지붕", "kind": "switch" }, …]'); return false; } for (const f of faults(C)) bad(f, 'kind는 push(누르는 동안), switch(켜고 끔), aim(보는 쪽) 가운데 하나이고 키는 게임이 나눠 줍니다.'); for (const c of C) for (const k of Object.keys(c)) if (!['name', 'says', 'kind'].includes(k)) bad(`controls의 ${c.name}: ${k}는 모르는 이름입니다`, 'name, says, kind만 씁니다. 키는 게임이 나눠 줍니다.'); }
+  if (J === undefined) return well; if (!Array.isArray(J) || J.some(j => !j || typeof j !== 'object')) { bad('joints가 목록이 아닙니다', '[{ "name": "wing", "at": [0, 1, -2.1], "axis": [0, 1, 0], "moves": "slide", "limits": [0, 0.12], "speed": 0.15, "by": { "hand": "wing" } }, …]'); return false; }
+  const all = new Set(J.map(j => j.name)), seen = new Set(), names = namesOf({ wheels: info.wheels ?? [], doors: info.doors ?? [], joints: J }), hands = handsOf(info);
+  if (J.length > JOINTS) bad(`관절이 ${J.length}개입니다. ${JOINTS}개까지입니다`, '함께 움직이는 부품은 노드 하나로 합치세요.'); { const n = J.filter(j => j.at).length; if (n > SHAPES) bad(`모양이 있는 관절이 ${n}개입니다. ${SHAPES}개까지입니다`, '함께 움직이는 부품은 노드 하나로 합치세요. 모양 하나마다 그리기가 늘어납니다.'); }
+  for (const [i, j] of J.entries()) {
+    const where = `joints의 ${j.name ?? `${i + 1}번째`}: `, wrong = (what, fix) => bad(where + what, fix);
+    if (!/^[a-z][a-z0-9_]{0,23}$/.test(j.name ?? '')) wrong('이름이 바르지 않습니다', '영문 소문자로 시작하고 소문자, 숫자, _로 된 스물네 자까지입니다.'); else if (OURS.test(j.name)) wrong('게임이 쓰는 이름입니다', '문, 바퀴, 등, 몸의 이름은 쓸 수 없습니다. 다른 이름을 지으세요.'); if (seen.has(j.name)) wrong('같은 이름이 둘입니다', '관절마다 이름이 달라야 합니다.'); seen.add(j.name);
+    for (const k of Object.keys(j)) if (LATER[k]) wrong(`${k}(${LATER[k]})는 규칙만 정해졌고 아직 게임이 읽지 않습니다`, '빼세요. 어떻게 되기를 바라는지는 PR의 "게임에 바라는 것"에 글로 적으세요.'); else if (!WORDS.includes(k)) wrong(`${k}는 모르는 이름입니다`, k === 'rest' ? '쉬는 자리는 언제나 지은 자세, 곧 0입니다. 그 자세로 모양을 만드세요.' : `쓸 수 있는 이름: ${WORDS.join(' ')}`);
+    if (j.on !== undefined && j.on !== 'body' && !all.has(j.on) && !(info.doors ?? []).some(d => d.name === j.on)) wrong(`on이 가리키는 ${JSON.stringify(j.on)}이 없습니다`, '"body", joints에 있는 이름, 이 차의 문이나 덮개(trunk, hood, door_FL …) 가운데 하나입니다. 안 적으면 몸에 붙습니다.');
+    if (j.at !== undefined && !three(j.at)) wrong(`at이 ${JSON.stringify(j.at)}입니다`, '차의 좌표 [x, y, z] (m). 도는 것은 축이 지나는 점, 미끄러지는 것은 부품의 아무 데나 한 점.'); if (j.at && !j.axis && !j.shown) wrong('axis가 없습니다', '도는 축이나 미끄러지는 쪽 [x, y, z]을 적으세요. 움직이지 않고 나타났다 사라지기만 하는 것이면 shown을 적으세요.'); if (!j.at && (j.axis || j.on || j.shown || j.moves)) wrong('at이 없는데 자리가 있는 관절의 값이 적혀 있습니다', 'at을 적거나, 값만 갖는 관절이면 axis, on, moves, shown을 빼세요.');
+    if (j.axis !== undefined && !(three(j.axis) && Math.abs(Math.hypot(...j.axis) - 1) < .02)) wrong(`axis가 ${JSON.stringify(j.axis)}입니다`, '길이가 1인 [x, y, z]입니다. 옆으로 누운 축은 [1, 0, 0], 위로 선 축은 [0, 1, 0].'); if (j.moves !== undefined && !['turn', 'slide'].includes(j.moves)) wrong(`moves가 ${JSON.stringify(j.moves)}입니다`, '"turn"(돈다, rad)이나 "slide"(미끄러진다, m)입니다. 안 적으면 돕니다.');
+    const still = j.at && !j.axis, free = j.axis && (j.moves ?? 'turn') === 'turn'; if (j.limits !== undefined ? !pair(j.limits) || !(j.limits[0] < j.limits[1]) : !still && !free) wrong(j.limits === undefined ? 'limits가 없습니다' : `limits가 ${JSON.stringify(j.limits)}입니다`, '[가장 작은 값, 가장 큰 값]입니다. 끝없이 도는 것만 빼고 적습니다.'); else if (j.limits && (j.limits[0] > 0 || j.limits[1] < 0)) wrong(`limits ${JSON.stringify(j.limits)}에 0이 들어 있지 않습니다`, '쉬는 자리는 언제나 0, 곧 지은 자세입니다. 쉬는 모습으로 모양을 만들고 거기서부터 재세요.');
+    if (j.speed !== undefined && !(num(j.speed) && j.speed > 0)) wrong(`speed가 ${JSON.stringify(j.speed)}입니다`, '1초에 몇 rad, 몇 m인지, 0보다 큰 수입니다.'); const B = [j.by ?? []].flat(); if (j.speed === undefined && j.every === undefined && B.some(b => b?.hand !== undefined || b?.on !== undefined)) wrong('speed가 없습니다', '조작이나 문턱(on, off)을 따르는 것은 한 번에 끝까지 튑니다. 1초에 얼마나 가는지 적으세요.'); if (j.every !== undefined && j.speed !== undefined) wrong('every와 speed가 함께 있습니다', '되풀이하는 것의 빠르기는 every와 beat가 정합니다. speed를 빼세요.');
+    if (!still && !B.length) wrong('by가 없습니다', '무엇이 움직이는지 적으세요: { "hand": 조작 }, { "of": 값, "table": [[…]] }, { "of": 값, "on": …, "off": … }, { "joint": 관절, "table": [[…]] }.'); if (!follows(j, { where, names, hands, joints: all }, say)) well = false;
+    if (j.shown !== undefined) follows({ when: j.shown }, { where: where + 'shown의 ', names, hands, joints: all }, bad);
+    if (j.gives !== undefined) { if (!j.gives || typeof j.gives !== 'object') wrong('gives를 읽을 수 없습니다', '{ "down": [[…]], "drag": [[…]], "open": [[…]] }'); else for (const [k, v] of Object.entries(j.gives)) if (!GIVES[k]) wrong(`gives.${k}는 모르는 이름입니다`, `쓸 수 있는 이름: ${Object.entries(GIVES).map(q => q.join(' ')).join(', ')}`); else if (!lined(v, x => num(x) && (k === 'open' ? x >= 0 && x <= 1 : Math.abs(x) <= (k === 'down' ? 12 : 2)))) wrong(`gives.${k}가 표가 아닙니다`, `[[관절의 자리, ${GIVES[k]}], …]이고 앞의 숫자가 커지는 차례입니다.`); if (j.gives?.down && !j.at) wrong('gives.down이 있는데 at이 없습니다', '누르는 힘은 그 자리의 축에 걸립니다. 자리가 있는 관절에 적으세요.'); }
+  }
+  if (well) { const { ring } = orderOf(J); if (ring) bad(`관절이 서로를 물고 돕니다: ${[...ring, ring[0]].join(' → ')}`, 'on과 by가 한쪽으로만 이어지게 하세요. 여럿을 함께 이끌려면 값만 갖는 관절 하나를 만들고 모두 그것을 따르게 합니다.'); }
+  return well;
+}
+export function nodesOf(info, nodes, say) {
+  for (const j of Array.isArray(info.joints) ? info.joints : []) { if (!three(j?.at)) continue; const n = nodes.find(n => n.name === j.name), where = `joints의 ${j.name}: `;
+    if (n?.mesh == null) { say(where + 'GLB에 같은 이름의 노드나 메시가 없습니다', '노드 하나를 뿌리 바로 아래에 두고 LOD0의 메시를 다세요. 다른 관절에 붙은 것도 노드는 뿌리 아래입니다(붙는 것은 on이 말합니다).'); continue; }
+    if (!n.extras?.joint) say(where + '노드에 extras.joint가 없습니다', '노드의 extras에 { "joint": { "axis": […], "limits": […] } }을 적으세요. 우리 도구(glb.py)는 적어 줍니다.'); const t = n.translation ?? [0, 0, 0]; if (t.some((x, i) => Math.abs(x - j.at[i]) > 1e-3)) say(where + `노드의 자리 ${JSON.stringify(t)}와 at ${JSON.stringify(j.at)}이 다릅니다`, '같은 값이어야 하고, 메시의 점은 그 자리를 원점으로 만듭니다.'); if (n.rotation?.some((x, i) => Math.abs(x - (i === 3 ? 1 : 0)) > 1e-3)) say(where + '노드가 돌아가 있습니다', '돌리지 않은 노드에 지은 자세 그대로의 메시를 다세요. 그 자세가 0입니다.'); }
+  const has = new Set((info.joints ?? []).map(j => j?.name)); for (const n of nodes) if (n.extras?.joint && !has.has(n.name) && !OURS.test(n.name ?? '')) say(`${n.name} 노드에 extras.joint가 있는데 json의 joints에 없습니다`, 'joints에 적거나, 움직이지 않는 것이면 body의 메시에 합치세요.');
+}

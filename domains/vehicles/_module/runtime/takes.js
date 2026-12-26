@@ -1,0 +1,11 @@
+// The recordings a car brings with it (docs/values.md 26 to 29): their names, and what the names we have a meaning for are joined to. No import: the game, the list of cars, the check and the registration all ask here.
+//   filesOf(info)        every file it names, each once: beep.ogg, in the folder sounds/ of the car
+//   wired(sound, info)   the sound with what it follows; one with a name of BUILT that says nothing itself follows what we follow with ours
+const list = v => v === undefined || v === null ? [] : [v].flat(), all = of => ({ by: { of, table: [[0, 0], [1, 1]] }, rise: .015, fall: .015 });
+/** name -> what it follows. A car that brings one of these is heard with it instead of with ours */
+export const BUILT = { horn: () => all('horn'), reverse: () => all('reverse'), door: info => ({ after: (info.doors ?? []).map(d => d.name).filter(n => /^door_/.test(n)).map(n => n + '.shuts') }), start: () => ({ after: 'starts' }), pop: () => ({ after: 'pops' }) };
+export const wired = (s, info) => s.by === undefined && s.after === undefined && Object.hasOwn(BUILT, s.name) ? { ...BUILT[s.name](info), ...s } : s;
+export const filesOf = info => [...new Set([...list(info?.sounds), ...list(info?.engine)].flatMap(s => list(s?.file)).filter(f => typeof f === 'string'))];
+/** those that go round and round: their seam is looked at */
+export const looping = info => new Set([...list(info?.sounds).filter(s => s && wired(s, info).by !== undefined), ...list(info?.engine)].flatMap(s => list(s?.file)));
+/** what such a file may be called */ export const FILE = /^[a-z0-9][a-z0-9-]{0,40}\.ogg$/;

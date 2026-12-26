@@ -1,0 +1,37 @@
+# 보낸 것을 검사한다. 남이 보낸 파일을 다루므로:
+#   - pull_request 사건만 쓴다. 갈래(fork)에서 온 PR에는 비밀값이 주어지지 않고 권한은 읽기뿐이다. pull_request_target으로 바꾸지 않는다.
+#   - 검사하는 코드는 우리 가지(base/)의 것이다. 보낸 쪽(pr/)의 파일은 읽기만 하고 설치하거나 실행하지 않는다.
+#   - PR의 제목이나 가지 이름을 run 안에 끼워 넣지 않는다.
+name: 검사
+on: pull_request
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 검사하는 코드 (우리 것)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: 보낸 것 (읽기만 한다)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pr
+          fetch-depth: 0 # 커밋마다 서명이 있는지 보려고 기록은 모두 받고,
+          filter: blob:none # 옛 파일의 내용은 받지 않는다
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: base
+      - name: 검사
+        run: node base/tools/contribute/check.mjs --from pr --since HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # pipefail이 켜진다: 검사가 틀리면 이 단계도 틀린다

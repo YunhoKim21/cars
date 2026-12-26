@@ -1,0 +1,40 @@
+import { read, relativeFile } from '../../../../core/schema/asset.mjs';
+import { validate } from './validate.mjs';
+
+// The fleet is a site policy. Model measurements and provenance belong to
+// the selected revision. Keep the documented v1 vehicle JSON on the wire.
+export function fleet(site, {verify=false}={}) {
+  const config = site.site.fleet;
+  const files = new Map();
+  if (!config) return {list:null, files};
+  const {version, frame, classes, standing} = config;
+  const notes = site.mounts.has('world/cars/sources.json') ? read(site.resource('world/cars/sources.json')) : {};
+  const kinds = {};
+  for (const [id, {asset:ref, share}] of Object.entries(config.kinds)) {
+    if (!Number.isFinite(share) || share < 0 || !/^[a-z0-9_-]+$/.test(id)) throw Error('invalid fleet entry ' + id);
+    const {asset:a} = site.catalog.get(ref);
+    if (a.kind !== 'vehicle') throw Error(id + ' is not a vehicle');
+    if (verify) site.catalog.verify(ref,{require:['driving','lod'],validate});
+    const {class:category, name, size, mass, placeholder, import:settings, driving:told} = a.data.config;
+    const model = 'models/' + id + '.glb';
+    const {title,author,authorUrl,license:licence,licenseUrl:licenceUrl,url,via,changes} = a.source;
+    const source = {title,author,authorUrl,licence,licenceUrl,url,via,changes};
+    kinds[id] = {class:category, name, size, share, mass, model, placeholder, source, import:settings};
+    files.set(model,site.catalog.resolve(ref,'model'));
+    const measured = site.catalog.resolve(ref,'measurements'), driving = read(measured).driving ?? told;
+    if (driving) kinds[id].driving = driving; // the engine and the gearbox, when the file says them, or who gave the car (tools/contribute: about.json). runtime/driving.js
+    files.set(model.replace(/\.glb$/,'.json'),measured);
+    const takes = Object.keys(a.files).filter(r => r.startsWith('sound-')); if (takes.length) kinds[id].sounds = Object.fromEntries(takes.map(role => { const name = role.slice(6) + '.ogg', at = `models/${id}-${name}`; files.set(at,site.catalog.resolve(ref,role)); return [name,at]; })); // the recordings it brings, read when somebody sits down at its wheel (runtime/voices.js)
+    if (a.files.near) { // the level right in front of the eye: read when one of them comes close (runtime/front.js)
+      kinds[id].near = Object.fromEntries([['body','near'],['head','head'],['tail','tail']].map(([part,role]) => { const at = `models/${id}-${role}.glb`; files.set(at,site.catalog.resolve(ref,role)); return [part,at]; }));
+    }
+  }
+  for (const c of standing ?? []) if (!c.id || ![...(c.at ?? []), c.dir].every(Number.isFinite) || c.at?.length !== 2 || (c.kind && !kinds[c.kind])) throw Error('invalid standing car ' + c.id);
+  const list = {_설명:notes._설명,version,frame,classes,kinds,standing,_earlier:notes._earlier};
+  function file(name) {
+    const found = files.get(relativeFile(name));
+    if (!found) throw Error('unknown vehicle resource ' + name);
+    return found;
+  }
+  return {list,files,file};
+}

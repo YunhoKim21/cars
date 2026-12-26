@@ -1,0 +1,22 @@
+{
+ "name": "cars",
+ "version": "0.1.0",
+ "private": true,
+ "type": "module",
+ "license": "SEE LICENSE IN LICENSE.md",
+ "description": "현실의 지도 위에서 달릴 차를 만들어 보내는 꾸러미",
+ "engines": {
+  "node": ">=22"
+ },
+ "scripts": {
+  "start": "node tools/contribute/serve.mjs",
+  "check": "node tools/contribute/check.mjs",
+  "look": "node tools/contribute/look.mjs",
+  "sounds": "node tools/contribute/sounds.mjs"
+ },
+ "dependencies": {
+  "ajv": "8.20.0",
+  "gltf-validator": "2.0.0-dev.3.10",
+  "three": "0.187.0"
+ }
+}

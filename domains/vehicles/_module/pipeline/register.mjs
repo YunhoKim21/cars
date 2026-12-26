@@ -1,0 +1,105 @@
+// Register a measured glTF without rewriting any original buffer, extras or LOD.
+// A car we make may have a level right in front of the eye: three more files beside its model (<model>-near.glb, <model>-head.glb, <model>-tail.glb), all or none.
+import fs from 'node:fs';
+import path from 'node:path';
+import { nextRevision, updateSelection } from '../../../../core/schema/update.mjs';
+import { read, digest, jsonBytes, register, refOf } from '../../../../core/schema/asset.mjs';
+import { plan, produce } from '../../../../core/schema/generator.mjs';
+import { readGlb } from '../../../../core/kit/binary.mjs';
+import { validate, roleOf, doorRoles } from '../schema/validate.mjs';
+import { filesOf } from '../runtime/takes.js';
+
+/** a recording it brings: role sound-<name>, beside its model as <model>-<file> (docs/values.md 26 to 29) */ const SOUND = 'sound-', sounds = (file, measured) => filesOf(read(measured)).map(f => [SOUND + f.replace(/\.ogg$/,''), file.replace(/\.glb$/,'-' + f)]);
+const NEAR = ['near','head','tail'];
+export function vehicleCandidate({ id, revision, inputs }, embedded) {
+  const file = inputs.glb.file, measured = inputs.measurements?.file, raw = embedded ?? read(measured);
+  const {source, ...config} = inputs.definition;
+  const {licence: license, licenceUrl: licenseUrl, ...credit} = source;
+  const { json } = readGlb(file);
+  const bindings = { body:'body' };
+  const wheels = raw.wheels.map(({name, right, at, radius, steer, drive, width, ...more}) => { // more: what docs/values.md lets it say besides
+    const role = roleOf(name);
+    if (bindings[role]) throw Error('missing wheel ' + role);
+    bindings[role] = name;
+    return { role, at, radius, steer, drive, width, ...more };
+  });
+  for (const door of raw.doors ?? []) bindings[doorRoles[door.name]] = door.name;
+  if (raw.steering && json.nodes.some(n => n.name === 'steering')) bindings.steeringWheel = 'steering';
+  const files = { model:{path:'model.glb', from:file}, measurements:{path:'measurements.json', ...(embedded ? {bytes:jsonBytes(embedded)} : {from:measured})} };
+  for (const role of NEAR) if (inputs[role]) files[role] = {path:role + '.glb', from:inputs[role].file};
+  for (const role in inputs) if (role.startsWith(SOUND)) files[role] = {path:'sounds/' + role.slice(SOUND.length) + '.ogg', from:inputs[role].file};
+  const asset = {
+    schemaVersion:1, id, revision, kind:'vehicle', source: { ...credit, license, licenseUrl, sha256:inputs.glb.sha256 },
+    capabilities:['static','driving','lod',...(raw.doors?.length ? ['doors'] : [])], frame:{units:'m', up:'+y', forward:'+z', origin:'ground-center'},
+    dependencies:[], bindings, data:{
+      length:raw.size.length, width:raw.size.width, height:raw.size.height, massKg:raw.mass,
+      wheelbase:raw.wheelbase, steerRad:raw.steer * Math.PI / 180, wheels,
+      lod:json.nodes.find(n => n.name === 'body').extras.MSFT_screencoverage,
+      config,
+    },
+  };
+  return { asset, files };
+}
+export const measuredGlb = { name:'measured-glb', domain:'vehicles', version:'1', adapterVersion:'1',
+  inputs:['glb','measurements','definition'], outputs:['model','measurements'], capabilities:['static','driving','lod','doors'], run:vehicleCandidate };
+
+export function request(dir, name, definition, revision = '1') {
+  const kind = structuredClone(definition);
+  delete kind.share; delete kind.near;
+  const file = path.join(dir, kind.model), measured = file.replace(/\.glb$/,'.json');
+  const beside = NEAR.map(role => [role, file.replace(/\.glb$/,`-${role}.glb`)]).filter(([, f]) => fs.existsSync(f));
+  if (beside.length % NEAR.length) throw Error(`${name}: 바로 앞 단계는 ${NEAR.join(', ')} 셋이 한 벌입니다. 있는 것: ${beside.map(([role]) => role)}`);
+  return {id:'vehicles/' + name, revision, require:['driving','lod'], inputs:{
+    glb:{ file, sha256:digest(file) }, measurements:{file:measured, sha256:digest(measured)}, definition:kind,
+    ...Object.fromEntries([...beside, ...sounds(file, measured)].map(([role, f]) => [role, {file:f, sha256:digest(f)}])),
+  }};
+}
+
+export async function importFleet(dir, domains, revision = '1') {
+  const list = read(path.join(dir,'vehicles.json')), refs = {};
+  const tasks = Object.entries(list.kinds).filter(([, kind]) => kind.model).map(([name,kind]) => request(dir,name,kind,revision));
+  for (const step of plan(tasks,[measuredGlb],{defaults:{vehicles:measuredGlb.name}})) {
+    const candidate = await produce(step);
+    const doc = register(domains, candidate, {require:step.req.require, validate});
+    refs[doc.id.split('/').at(-1)] = refOf(doc);
+  }
+  return refs;
+}
+
+// Import only the requested kinds and keep every other site's selection fixed.
+export async function storeFleet(dir,domains,site,ids,list) {
+  const selection = structuredClone(site.site), jobs = [];
+  for (const id of ids) {
+    // A kind which this site has not selected yet starts from its next free revision.
+    const slot = selection.fleet.kinds[id] ??= {asset:null,share:list.kinds[id].share};
+    const prior = slot.asset && site.catalog.get(slot.asset).asset;
+    const ref = nextRevision(site.catalog,prior?.id ?? 'vehicles/' + id);
+    const job = {...request(dir,id,list.kinds[id]),...ref};
+    // a new shape without its near level would lose the one it had, or wear one that no longer fits
+    if (prior?.files.near && !job.inputs.near && list.kinds[id].near !== false) throw Error(`${id}: 지금 판에는 바로 앞 단계가 있습니다. 새 모양의 -near.glb, -head.glb, -tail.glb를 함께 두거나, 빼려면 near: false를 주세요`);
+    if (prior && NEAR.every(role => prior.files[role]?.sha256 === job.inputs[role]?.sha256) && prior.files.model.sha256 === job.inputs.glb.sha256 &&
+        prior.files.measurements.sha256 === job.inputs.measurements.sha256 &&
+        JSON.stringify(prior.data.config) === JSON.stringify((({source,...rest})=>rest)(job.inputs.definition))) continue;
+    slot.asset = ref;
+    jobs.push(job);
+  }
+  if (!jobs.length) return [];
+  return updateSelection({domains, site, selection, generate:async stage => {
+    const result = [];
+    for (const step of plan(jobs,[measuredGlb],{defaults:{vehicles:measuredGlb.name}}))
+      result.push(register(stage,await produce(step),{require:step.req.require,validate}));
+    return result;
+  }});
+}
+
+// Direct glTF intake for providers which include the physical measurements in
+// the root node. Do not infer wheel radii or mass from arbitrary meshes.
+export const embeddedGlb = {
+  ...measuredGlb, name:'embedded-glb', inputs:['glb','definition'],
+  run(req) {
+    const {json} = readGlb(req.inputs.glb.file);
+    const numbers = json.nodes[json.scenes[json.scene ?? 0].nodes[0]]?.extras?.vehicle;
+    if (!numbers) throw Error('missing extras.vehicle');
+    return vehicleCandidate(req, numbers);
+  },
+};
