@@ -29,7 +29,7 @@
 
 `.json`의 값: `size` {length, width(거울을 뺀 폭), height, mirrors(거울을 넣은 폭)}, `wheels` [{name, at, radius, width, steer, drive, right, look}], `wheelbase`, `track` [앞, 뒤], `box` {centre, half}, `mass`, `drive`(`front` `rear` `all`), `steer`(도), `doors` [{name, side, row, at, axis, limits, grips: {out, in}}], `steering` {at, rest, axis, radius}, `seats` [{name, side, door, hip, floor, feet}], `driving`, `triangles`. `grips`는 손이 잡는 자리로, 사람이 문을 여는 동작이 여기에 닿는다.
 
-**운전 값** `driving`: 엔진과 기어. 이것이 있으면 코드를 고치지 않고 몰 수 있다. 새 차에는 꼭 있어야 한다(먼저 있던 차들은 `runtime/earlier.js`의 표에 있다). 기여하는 차는 `about.json`의 `car.driving`에 같은 이름과 단위로 적는다. 둘 다 있으면 `.json`을 쓴다.
+**운전 값** `driving`: 엔진과 기어. 이것이 있으면 코드를 고치지 않고 몰 수 있다. 차마다 꼭 있어야 한다. 기여하는 차는 `about.json`의 `car.driving`에 같은 이름과 단위로 적는다. 둘 다 있으면 `.json`을 쓴다.
 
 | 이름 | 뜻 | 예 (중형 세단, 휘발유 2.0) | 예 (전기차, 뒷바퀴에 모터 하나) |
 |---|---|---|---|

@@ -21,8 +21,9 @@ export function fleet(site, {verify=false}={}) {
     const source = {title,author,authorUrl,licence,licenceUrl,url,via,changes};
     kinds[id] = {class:category, name, size, share, mass, model, placeholder, source, import:settings};
     files.set(model,site.catalog.resolve(ref,'model'));
-    const measured = site.catalog.resolve(ref,'measurements'), driving = read(measured).driving ?? told;
+    const measured = site.catalog.resolve(ref,'measurements'), said = read(measured), driving = said.driving ?? told;
     if (driving) kinds[id].driving = driving; // the engine and the gearbox, when the file says them, or who gave the car (tools/contribute: about.json). runtime/driving.js
+    if (said.clusters) kinds[id].clusters = said.clusters; // the inside of its lamps, wanted before its shape is there: diodes or bulbs (runtime/lenses.js)
     files.set(model.replace(/\.glb$/,'.json'),measured);
     const takes = Object.keys(a.files).filter(r => r.startsWith('sound-')); if (takes.length) kinds[id].sounds = Object.fromEntries(takes.map(role => { const name = role.slice(6) + '.ogg', at = `models/${id}-${name}`; files.set(at,site.catalog.resolve(ref,role)); return [name,at]; })); // the recordings it brings, read when somebody sits down at its wheel (runtime/voices.js)
     if (a.files.near) { // the level right in front of the eye: read when one of them comes close (runtime/front.js)

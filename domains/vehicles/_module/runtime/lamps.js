@@ -55,14 +55,14 @@ export const madeSignals = [
   { role: -11, bit: LAMP.tail, side: 0, zone: ALL, colour: RED, day: .1, night: .1 },
 ];
 
-/** kinds with reflectors in the rear bumper large enough to be taken for a part of the lamps: up to which height (m) they reach. In other kinds what is in the bumper is a lamp */
-const REFLECTORS = {  };
-/** the box of the front and of the rear cluster of one side, from [x, y, weight, half the car's width] of what they are drawn with; a tenth of the area at each end (a reflector low in the bumper, a third brake lamp) does not count */
-export function clusters(rows, kind) {
-  const out = {}; for (const role of ['lamp', 'tail']) { const L = (rows[role] || []).filter(q => Math.abs(q[0]) > q[3] * 0.35 && (role !== 'tail' || q[1] > (REFLECTORS[kind] ?? 0))); if (!L.length) continue; if (role === 'lamp') main(L);
+const SIDE = { lamp: 'front', tail: 'rear' };
+/** the box of the front and of the rear cluster of one side, from [x, y, weight, half the car's width] of what they are drawn with; a tenth of the area at each end (a reflector low in the bumper, a third brake lamp) does not count.
+ *  own: what the car's file says of them (docs/values.md 14-10). above (m): reflectors in the bumper reach up to there and are no part of the lamps; edges 'straight': of lamps that are a few large faces, along which v would bend from corner to corner */
+export function clusters(rows, own) {
+  const out = {}; for (const role of ['lamp', 'tail']) { const L = (rows[role] || []).filter(q => Math.abs(q[0]) > q[3] * 0.35 && q[1] > (own?.[SIDE[role]]?.above ?? (role === 'tail' ? 0 : -Infinity))); if (!L.length) continue; if (role === 'lamp') main(L);
     const span = k => { const S = L.map(q => [k ? q[1] : Math.abs(q[0]), q[2]]).sort((a, b) => a[0] - b[0]), all = S.reduce((s, q) => s + q[1], 0), at = share => { let w = 0; for (const q of S) if ((w += q[1]) >= share * all) return q[0]; return S.at(-1)[0]; }; return [at(k ? 0.1 : 0.03), at(k ? 0.9 : 0.97)]; };
     const [x0, x1] = span(0), [y0, y1] = span(1), pad = (y1 - y0) * 0.12, c = out[role] = { inner: x0, outer: x1 + 0.01, low: y0 - pad, high: y1 + pad };
-    const far = (y1 - y0) * 0.35; c.edge = edges(L.filter(q => q[1] >= y0 - far && q[1] <= y1 + far), c, kind); c.cover = shell(L.filter(q => q[1] >= y0 - far && q[1] <= y1 + far), c, role === 'lamp' ? 1 : -1); } // the ends of a lamp that rises lie outside its box; the third brake lamp and a reflector lie further off
+    const far = (y1 - y0) * 0.35; c.edge = edges(L.filter(q => q[1] >= y0 - far && q[1] <= y1 + far), c, own?.[SIDE[role]]?.edges === 'straight'); c.cover = shell(L.filter(q => q[1] >= y0 - far && q[1] <= y1 + far), c, role === 'lamp' ? 1 : -1); } // the ends of a lamp that rises lie outside its box; the third brake lamp and a reflector lie further off
   return out;
 }
 /** the smooth cover over a cluster, z = c0 + c1 u + c2 v + c3 u² + c4 v² + c5 uv in metres out of the car (core/render/materials/lens.js): through the points that stand out furthest, by least squares */
@@ -80,12 +80,10 @@ function main(L) {
 }
 /** the lower and the upper edge of a cluster in STEPS steps from its outer end to its inner one: of each step the span of what is drawn there (a twentieth of the area at each end left out), smoothed over the neighbours */
 const STEPS = 10;
-/** kinds whose lamps are a few large faces: v would bend from corner to corner, so their edges are straight lines */
-const STRAIGHT = new Set([]);
-function edges(L, c, kind) {
+function edges(L, c, straight) {
   const B = Array.from({ length: STEPS }, () => []); for (const q of L) { const u = (c.outer - Math.abs(q[0])) / Math.max(0.05, c.outer - c.inner); if (u >= 0 && u <= 1) B[Math.min(STEPS - 1, Math.floor(u * STEPS))].push(q); }
   const E = B.map(b => { if (!b.length) return null; const S = b.sort((p, q) => p[1] - q[1]), all = S.reduce((s, q) => s + q[2], 0), at = share => { let w = 0; for (const q of S) if ((w += q[2]) >= share * all) return q[1]; return S.at(-1)[1]; }; return [at(0.05), at(0.95)]; });
-  if (STRAIGHT.has(kind)) { const I = E.flatMap((e, i) => e ? [i] : []), n = I.length, mi = I.reduce((s, i) => s + i, 0) / n, F = [0, 1].map(k => { const m = I.reduce((s, i) => s + E[i][k], 0) / n, b = I.reduce((s, i) => s + (i - mi) * (E[i][k] - m), 0) / Math.max(1e-6, I.reduce((s, i) => s + (i - mi) ** 2, 0)); return i => m + b * (i - mi); }); return E.map((_, i) => [F[0](i), Math.max(F[0](i) + .04, F[1](i))]); }
+  if (straight) { const I = E.flatMap((e, i) => e ? [i] : []), n = I.length, mi = I.reduce((s, i) => s + i, 0) / n, F = [0, 1].map(k => { const m = I.reduce((s, i) => s + E[i][k], 0) / n, b = I.reduce((s, i) => s + (i - mi) * (E[i][k] - m), 0) / Math.max(1e-6, I.reduce((s, i) => s + (i - mi) ** 2, 0)); return i => m + b * (i - mi); }); return E.map((_, i) => [F[0](i), Math.max(F[0](i) + .04, F[1](i))]); }
   const full = E.map((e, i) => { if (e) return e; for (let k = 1; k < STEPS; k++) for (const j of [i - k, i + k]) if (E[j]) return E[j]; return [c.low, c.high]; });
   return full.map((_, i) => [0, 1].map(k => { const v = j => full[Math.max(0, Math.min(STEPS - 1, j))][k]; return (v(i - 1) + 2 * v(i) + v(i + 1)) / 4; }));
 }

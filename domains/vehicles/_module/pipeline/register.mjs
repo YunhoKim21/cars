@@ -46,7 +46,8 @@ export const measuredGlb = { name:'measured-glb', domain:'vehicles', version:'1'
 export function request(dir, name, definition, revision = '1') {
   const kind = structuredClone(definition);
   delete kind.share; delete kind.near;
-  const file = path.join(dir, kind.model), measured = file.replace(/\.glb$/,'.json');
+  const file = path.join(dir, kind.model), measured = file.replace(/\.glb$/,'.json'), said = read(measured);
+  for (const k of ['driving','clusters']) if (said[k]) delete kind[k]; // the car's own file says it: not a second time beside it
   const beside = NEAR.map(role => [role, file.replace(/\.glb$/,`-${role}.glb`)]).filter(([, f]) => fs.existsSync(f));
   if (beside.length % NEAR.length) throw Error(`${name}: 바로 앞 단계는 ${NEAR.join(', ')} 셋이 한 벌입니다. 있는 것: ${beside.map(([role]) => role)}`);
   return {id:'vehicles/' + name, revision, require:['driving','lod'], inputs:{

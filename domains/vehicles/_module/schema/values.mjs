@@ -2,6 +2,7 @@
 //   faultsOf(info, driving)     info: the .json of the car, driving: its engine and gearbox (from the .json, or about.json)
 import { axlesOf, specOf } from '../../../../engines/vehicle-physics/api.mjs';
 import { looksOf, LOOKS } from '../runtime/wheels.js';
+import { clustersOf } from './clusters.mjs';
 import { exhaustsOf } from './exhausts.mjs';
 import { jointsOf } from './joints.mjs';
 import { lightsOf } from './lights.mjs';
@@ -20,7 +21,7 @@ const ASK = 'PR의 "게임에 바라는 것"에 글로 적으세요.';
 const LATER = { tracks: '궤도', 'driving.grip.wet': '젖은 길의 마찰' };
 const later = (k, say) => say(`${k}(${LATER[k]})는 규칙만 정해졌고 아직 게임이 읽지 않습니다`, `빼세요. 어떻게 되기를 바라는지는 ${ASK}`);
 /** what stands at the top of a car's file: measured by the tool that writes it, or said by who makes it */
-const TOP = new Set(['form', 'kind', 'made', 'file', 'size', 'scale', 'wheels', 'wheelbase', 'track', 'box', 'mass', 'drive', 'steer', 'lifted', 'triangles', 'materials', 'pictures', 'source', 'doors', 'steering', 'seats', 'sounds', 'engine', 'levels', 'joints', 'controls', 'lights', 'ahead', 'driving', 'middle', 'pieces', 'exhausts', 'pops', 'boost']);
+const TOP = new Set(['form', 'kind', 'made', 'file', 'size', 'scale', 'wheels', 'wheelbase', 'track', 'box', 'mass', 'drive', 'steer', 'lifted', 'triangles', 'materials', 'pictures', 'source', 'doors', 'steering', 'seats', 'sounds', 'engine', 'levels', 'joints', 'controls', 'lights', 'ahead', 'clusters', 'driving', 'middle', 'pieces', 'exhausts', 'pops', 'boost']);
 function top(info, say) {
   for (const k of Object.keys(info)) if (LATER[k]) later(k, say); else if (!TOP.has(k)) say(`${k}는 모르는 이름입니다`, `오타가 아니면 빼세요. 게임이 새로 해 주기를 바라는 것은 ${ASK}`);
   if (info.form !== undefined && info.form !== 1) say(`form이 ${JSON.stringify(info.form)}입니다`, '지금은 1뿐입니다. 안 적어도 됩니다.');
@@ -57,7 +58,7 @@ function driving(v, say) {
   return well;
 }
 export function faultsOf(info, engine = info.driving) {
-  const out = [], say = (what, fix) => { out.push({ what, fix }); }, W = wheels(info, say), D = driving(engine, say); top(info, say); if (W) { jointsOf(info, say); lightsOf(info, say); soundsOf(info, say); exhaustsOf(info, engine, say); }
+  const out = [], say = (what, fix) => { out.push({ what, fix }); }, W = wheels(info, say), D = driving(engine, say); top(info, say); if (W) { jointsOf(info, say); lightsOf(info, say); clustersOf(info, say); soundsOf(info, say); exhaustsOf(info, engine, say); }
   if (W && D && info.size && num(info.mass) && num(info.steer)) try { specOf({ ...info.size, massKg: info.mass, steerRad: info.steer * Math.PI / 180, wheels: info.wheels }, engine); } catch (e) { const [, what, fix] = REFUSED.find(([re]) => re.test(e.message)) ?? [, '이 값으로는 몰 수 없습니다: ' + e.message, 'docs/values.md의 바퀴와 힘을 보세요.']; say(what, fix); }
   return out;
 }

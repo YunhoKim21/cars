@@ -3,15 +3,15 @@
 import fs from 'fs';
 const SIZE = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }, TYPE = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }, NORM = { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 };
 
-/** { json, bin, read(accessor) -> Float32Array or Uint32Array (indices), image(i) -> { bytes, mime } } */
+/** file: its path, or its bytes -> { json, bin, read(accessor) -> Float32Array or Uint32Array (indices), image(i) -> { bytes, mime } } */
 export function readGlb(file) {
-  const b = fs.readFileSync(file);
+  const b = Buffer.isBuffer(file) ? file : fs.readFileSync(file);
   if (b.length < 20 || b.readUInt32LE(0) !== 0x46546c67 || b.readUInt32LE(4)!==2 || b.readUInt32LE(8)!==b.length)
-    throw Error('invalid binary glTF 2.0 ' + file);
+    throw Error('invalid binary glTF 2.0 ' + (Buffer.isBuffer(file) ? 'bytes' : file));
   let o = 12, json = null, bin = null;
   while (o < b.length) {
     const len = b.readUInt32LE(o), type = b.readUInt32LE(o + 4);
-    if (len%4 || o+len+8>b.length) throw Error('invalid glTF chunk ' + file);
+    if (len%4 || o+len+8>b.length) throw Error('invalid glTF chunk ' + (Buffer.isBuffer(file) ? 'bytes' : file));
     const d = b.subarray(o + 8, o + 8 + len);
     if (type === 0x4e4f534a) json = JSON.parse(d.toString('utf8'));
     else if (type === 0x004e4942) bin = d;
