@@ -1,0 +1,79 @@
+{
+  "kind": "car",
+  "name": "여울",
+  "made": {
+    "by": "YunhoKim21",
+    "url": "https://github.com/YunhoKim21",
+    "with": [
+      "Codex",
+      "Python",
+      "NumPy",
+      "C++"
+    ]
+  },
+  "licence": "CC-BY-4.0",
+  "source": [
+    {
+      "what": "모델",
+      "from": "BMW 3 Series G20 2019 · canaquino · CC-BY-4.0 · https://sketchfab.com/3d-models/bmw-3-series-g20-2019-d696275f625b4e41a4f73d16ceacc8fc",
+      "title": "BMW 3 Series G20 2019",
+      "author": "canaquino",
+      "url": "https://sketchfab.com/3d-models/bmw-3-series-g20-2019-d696275f625b4e41a4f73d16ceacc8fc",
+      "licence": "CC-BY-4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Body adapted, reduced and refinished. New wheels, cabin, glazing cuts, plates, bumpers, lamp and grille detail, animation pivots and LODs."
+    },
+    {
+      "what": "치수",
+      "from": "같은 차급의 가솔린 차량을 가정한 게임용 추정치. 축간거리와 바퀴 위치를 기준으로 길이 보정."
+    },
+    {
+      "what": "모양",
+      "from": "사용자가 제공한 정면과 사선 사진, 실루엣과 도어 수 참고. 사진 미포함."
+    }
+  ],
+  "changed": [
+    [
+      "그릴",
+      "한 덩어리의 가로 바와 사다리꼴 끝단"
+    ],
+    [
+      "앞등",
+      "눈썹 모양 주간등과 짧은 하향등, 양끝 방향지시등"
+    ],
+    [
+      "뒷등",
+      "양옆으로 꺾어지는 두 줄 미등과 외측 방향지시등"
+    ],
+    [
+      "범퍼",
+      "새로운 하단 검은 립과 금속 띠, 무문자 번호판"
+    ],
+    [
+      "휠",
+      "7갈래 분기형 스포크와 무표식 허브"
+    ]
+  ],
+  "car": {
+    "driving": {
+      "powerKw": 135,
+      "torqueNm": 300,
+      "redline": 6700,
+      "idle": 750,
+      "gears": [
+        5.25,
+        3.36,
+        2.17,
+        1.72,
+        1.316,
+        1,
+        0.822,
+        0.64
+      ],
+      "reverse": 3.71,
+      "final": 2.81,
+      "drag": 0.26,
+      "frontShare": 0.51
+    }
+  }
+}
