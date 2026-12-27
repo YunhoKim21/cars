@@ -1,0 +1,280 @@
+{
+  "kind": "bulsae",
+  "size": {
+    "length": 5.505,
+    "width": 2.012,
+    "height": 0.95,
+    "mirrors": 2.012
+  },
+  "wheelbase": 3.6,
+  "track": [
+    1.66,
+    1.6
+  ],
+  "box": {
+    "centre": [
+      0,
+      0.51,
+      0
+    ],
+    "half": [
+      1,
+      0.43,
+      2.749
+    ]
+  },
+  "mass": 805,
+  "drive": "rear",
+  "steer": 23,
+  "wheels": [
+    {
+      "name": "wheel_FL",
+      "at": [
+        0.83,
+        0.36,
+        1.8
+      ],
+      "radius": 0.36,
+      "width": 0.3,
+      "steer": true,
+      "drive": false,
+      "right": false,
+      "look": "wheel_FL",
+      "brake": 3.0,
+      "spring": {
+        "hz": 4.5,
+        "damping": 0.66,
+        "rises": 0.13
+      }
+    },
+    {
+      "name": "wheel_FR",
+      "at": [
+        -0.83,
+        0.36,
+        1.8
+      ],
+      "radius": 0.36,
+      "width": 0.3,
+      "steer": true,
+      "drive": false,
+      "right": true,
+      "look": "wheel_FL",
+      "brake": 3.0,
+      "spring": {
+        "hz": 4.5,
+        "damping": 0.66,
+        "rises": 0.13
+      }
+    },
+    {
+      "name": "wheel_RL",
+      "at": [
+        0.8,
+        0.36,
+        -1.8
+      ],
+      "radius": 0.36,
+      "width": 0.4,
+      "steer": false,
+      "drive": true,
+      "right": false,
+      "look": "wheel_RL",
+      "brake": 2.64,
+      "spring": {
+        "hz": 4.5,
+        "damping": 0.66,
+        "rises": 0.13
+      }
+    },
+    {
+      "name": "wheel_RR",
+      "at": [
+        -0.8,
+        0.36,
+        -1.8
+      ],
+      "radius": 0.36,
+      "width": 0.4,
+      "steer": false,
+      "drive": true,
+      "right": true,
+      "look": "wheel_RL",
+      "brake": 2.64,
+      "spring": {
+        "hz": 4.5,
+        "damping": 0.66,
+        "rises": 0.13
+      }
+    }
+  ],
+  "doors": [],
+  "seats": [
+    {
+      "name": "driver",
+      "side": "centre",
+      "hip": [
+        0,
+        0.174,
+        0.345
+      ],
+      "floor": 0.088,
+      "feet": {
+        "l": [
+          0.08,
+          0.29,
+          1.09
+        ],
+        "r": [
+          -0.08,
+          0.29,
+          1.09
+        ]
+      }
+    }
+  ],
+  "steering": {
+    "at": [
+      0.0,
+      0.6,
+      0.665
+    ],
+    "rest": [
+      0.130526192,
+      0,
+      0,
+      0.991444861
+    ],
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "radius": 0.149
+  },
+  "joints": [
+    {
+      "name": "drs_flap",
+      "at": [
+        0.0,
+        0.93,
+        -2.671
+      ],
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "limits": [
+        0,
+        0.42
+      ],
+      "speed": 2.4,
+      "by": {
+        "hand": "drs"
+      },
+      "gives": {
+        "drag": [
+          [
+            0,
+            0
+          ],
+          [
+            0.42,
+            -0.1
+          ]
+        ],
+        "down": [
+          [
+            0,
+            0
+          ],
+          [
+            0.42,
+            -0.48
+          ]
+        ]
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "drs",
+      "says": "DRS",
+      "kind": "switch"
+    }
+  ],
+  "lights": [],
+  "pieces": [
+    {
+      "name": "shell"
+    },
+    {
+      "name": "bumper_F"
+    },
+    {
+      "name": "bumper_R"
+    },
+    {
+      "name": "wheel_FL"
+    },
+    {
+      "name": "wheel_FR"
+    },
+    {
+      "name": "wheel_RL"
+    },
+    {
+      "name": "wheel_RR"
+    }
+  ],
+  "driving": {
+    "powerKw": 735,
+    "torqueNm": 680,
+    "redline": 13500,
+    "idle": 1500,
+    "gears": [
+      4.8,
+      3.65,
+      2.94,
+      2.48,
+      2.16,
+      1.93,
+      1.74,
+      1.58
+    ],
+    "reverse": 10,
+    "final": 3.3,
+    "drag": 0.98,
+    "frontShare": 0.45,
+    "centre": [
+      0,
+      0.23,
+      -0.18
+    ],
+    "down": {
+      "area": 3.4,
+      "front": 0.44
+    },
+    "grip": {
+      "dry": 1.65,
+      "loose": 0.5
+    }
+  },
+  "triangles": {
+    "body": [
+      9257,
+      4623,
+      1885,
+      100
+    ],
+    "wheel": [
+      1080,
+      352
+    ],
+    "lod0": 13577,
+    "lod1": 6031,
+    "lod2": 1885,
+    "lod3": 100
+  }
+}
