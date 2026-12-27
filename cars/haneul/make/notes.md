@@ -4,7 +4,7 @@
    `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/haneul/make/make.py`
    모양만 빨리 보려면 뒤에 `shade=0`. 스크립트에서 처음부터 다시 만들려면 `fresh`(손으로 고친 것이 사라진다).
 2. **손으로 고친다**: Blender에서 `cars/haneul/make/parts.glb`를 열어 고치고 같은 자리에 쓴 다음 1을 한다. 부품과 재질의 이름은 `cars/daon/make/notes.md`와 같다.
-3. `npm run sounds -- cars/haneul`, `npm run check -- cars/haneul`, `npm run look -- cars/haneul`.
+3. `npm run check -- cars/haneul`, `npm run look -- cars/haneul`.
 
 ## 무엇이 어디에
 
@@ -21,4 +21,4 @@
 
 ## 아직 거친 것
 
-실내(다온의 것을 자리만 맞췄다), 뒷등의 속, 뒤 어깨가 뒷등과 만나는 곳, 소리.
+실내(다온의 것을 자리만 맞췄다), 뒷등의 속, 뒤 어깨가 뒷등과 만나는 곳. 엔진 소리는 `about.json`의 `driving.motor`에서 `npm run engine -- cars/haneul`이 만든다. 관의 길이는 어림이다.

@@ -1,6 +1,6 @@
 1. **열기**: Blender에서 File > Import > glTF 2.0으로 `cars/science-festa/make/parts.glb`를 연다. 부품이 이름대로 따로 들어 있다.
 2. **바꾸기**: 부품을 고친 뒤 File > Export > glTF 2.0(형식 glTF Binary `.glb`, Compression은 끄고)로 **같은 파일에** 덮어쓴다. 부품의 이름은 그대로 둔다.
-3. **돌리기**: 저장소 맨 위 폴더에서 `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/science-festa/make/make.py` 한 줄이면 모든 단계가 새로 나온다(모양만 빨리 보려면 끝에 `shade=0`을 붙인다: 구석의 그늘이 빠진다). 이어서 `npm run sounds -- cars/science-festa`, `npm run check -- cars/science-festa`, `npm run look -- cars/science-festa`.
+3. **돌리기**: 저장소 맨 위 폴더에서 `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/science-festa/make/make.py` 한 줄이면 모든 단계가 새로 나온다(모양만 빨리 보려면 끝에 `shade=0`을 붙인다: 구석의 그늘이 빠진다). 이어서 `npm run check -- cars/science-festa`, `npm run look -- cars/science-festa`.
 
 # 사이언스 페스타
 
@@ -78,14 +78,13 @@
 | `panels.py` | 겉면에서 오리는 윤곽(문, 창, 등, 그릴)과 옆면의 주름, 바퀴 둘레 |
 | `parts.py` | 그릴의 격자, 루프랙, 스포일러, 휠, 거울, 손잡이, 실내 |
 | `make.py` | 재질, 등, 문이 움직이는 길, 무게, 운전 값 |
-| `sounds.py` | 엔진과 배기의 소리 |
 | `cut.py`, `alter.py` | 오리는 도구, `parts.glb`를 쓰고 읽는 도구. 이 차만의 것이 아니다 |
 
 스크립트를 고친 뒤에는 `make.py fresh`로 돌린다. `parts.glb`를 스크립트대로 새로 쓰므로 **손으로 고친 것은 사라진다**. 손으로 고친 뒤에는 `fresh`를 붙이지 않는다.
 
 ## 소리
 
-`sounds/`의 열여섯 개는 녹음이 아니라 `sounds.py`가 크랭크 각도를 따라 셈해 만들었다. 실제 차의 소리와 견주지 못했다. json이 새로 써지므로 지을 때마다 `npm run sounds -- cars/science-festa`를 다시 한다.
+`sounds/`의 열다섯 개는 녹음이 아니라 `make.py`의 `DRIVING`에 적은 `motor`(직렬 4기통 2.2 디젤 터보, 관의 길이)에서 `npm run engine -- cars/science-festa`가 만들었다. 실제 차의 소리와 견주지 못했다. `motor`를 바꾸면 다시 부른다.
 
 ## 뒷문을 열면 속이 어둡다
 

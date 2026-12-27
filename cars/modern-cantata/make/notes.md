@@ -55,7 +55,7 @@
 2. 고친 뒤 같은 이름으로 glTF Binary(.glb)로 내보낸다.
 3. 저장소 맨 위 폴더에서
    `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/modern-cantata/make/make.py`
-   그다음 `npm run sounds -- cars/modern-cantata`, `npm run check -- cars/modern-cantata`, `npm run look -- cars/modern-cantata`.
+   그다음 `npm run check -- cars/modern-cantata`, `npm run look -- cars/modern-cantata`.
 
 스크립트를 고쳤으면 `make.py` 뒤에 `fresh`를 붙인다. `parts.glb`를 새로 쓰므로 손으로 고친 것은 사라진다. `shade=0`은 그늘을 굽지 않고 빨리 볼 때만 쓴다.
 
@@ -66,11 +66,10 @@
 | `panels.py` | 겉면에서 오리는 윤곽과 작은 접힘 |
 | `parts.py` | 그릴, 띠, 거울, 손잡이, 휠, 실내 |
 | `parts.glb` | 이름 붙은 부품 43개. 짓기가 다시 쓴다 |
-| `sound.py` | 엔진 소리. 녹음이 아니라 폭발 순서에서 계산한 것 |
 | `make.py` | 모두 합쳐 쓴다. 등과 문, 운전 값 |
 | `cut.py` `alter.py` | 단계를 오리고, 손으로 고친 부품을 넣는 도구(`cars/yeoul/make/`에서 그대로) |
 
-`bpy`, `sound.py`에는 ffmpeg가 있어야 한다. 사진은 저장소에 없고 주소가 `about.json`에 있다.
+엔진 소리는 `make.py`의 `motor`에서 `npm run engine -- cars/modern-cantata`가 만든다(ffmpeg가 있어야 한다). 다시 지어도 남고, `motor`를 바꿨을 때만 다시 부른다. 사진은 저장소에 없고 주소가 `about.json`에 있다.
 
 ## 보는 법에서 헷갈렸던 것
 

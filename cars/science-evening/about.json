@@ -38,7 +38,11 @@
   },
   {
    "what": "도구",
-   "from": "이 저장소의 made/ 도구로 처음부터 새로 지었다(make/). cut.py와 alter.py는 cars/yeoul/make/에서, 소리를 합성하는 법은 cars/daon/make/sound.py에서 가져왔다. cars/yeoul과 cars/daon은 YunhoKim21이 만들었고 CC BY 4.0이다"
+   "from": "이 저장소의 made/ 도구로 처음부터 새로 지었다(make/). cut.py와 alter.py는 cars/yeoul/make/에서 가져왔다. cars/yeoul과 cars/daon은 YunhoKim21이 만들었고 CC BY 4.0이다"
+  },
+  {
+   "what": "도구",
+   "from": "엔진 소리는 녹음이 아니라 엔진의 값(driving.motor)에서 npm run engine이 계산한 것. 기통 수와 배기량, 터보, 디젤은 제원이고 관의 길이는 어림이다"
   }
  ],
  "changed": [],
@@ -57,72 +61,76 @@
    "reverse": 2.48,
    "final": 4.336,
    "drag": 0.32,
-   "frontShare": 0.62
+   "frontShare": 0.62,
+   "motor": {
+    "cylinders": 3,
+    "litres": 1,
+    "pipe": 1.3,
+    "open": 0.1,
+    "tail": 0.6,
+    "intake": 0.3
+   }
   },
   "sounds": {
-   "engine-1500-off.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-1500-on.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-2500-off.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-2500-on.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-3700-off.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-3700-on.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-5000-off.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-5000-on.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-6300-off.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
-   "engine-6300-on.ogg": {
-    "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
-   },
    "engine-700-off.ogg": {
     "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
    "engine-700-on.ogg": {
     "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-1800.ogg": {
+   "engine-1190-off.ogg": {
     "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-3500.ogg": {
+   "engine-1190-on.ogg": {
     "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-5800.ogg": {
+   "engine-2060-off.ogg": {
     "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "engine-2060-on.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "engine-3570-off.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "engine-3570-on.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "engine-6180-off.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "engine-6180-on.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
    "exhaust-700.ogg": {
     "from": "직접",
-    "how": "make/sound.py: 직렬 3기통이 240도마다 터지는 것을 크랭크 각도 위에 펼쳐 합성했다. 녹음을 쓰지 않았다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "exhaust-1190.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "exhaust-2060.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "exhaust-3570.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "exhaust-6180.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    }
   }
  }

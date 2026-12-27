@@ -2,7 +2,7 @@
 
 1. **열기**: Blender에서 File > Import > glTF 2.0으로 `cars/science-evening/make/parts.glb`를 연다. 부품이 이름대로 따로 들어 있다. 왼쪽과 오른쪽에 같이 있는 것은 왼쪽 반만 들어 있다.
 2. **바꾸기**: 부품을 고친 뒤 File > Export > glTF 2.0(`.glb`, Compression은 끄고)로 같은 파일에 덮어쓴다. 부품의 이름은 그대로 둔다.
-3. **돌리기**: `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/science-evening/make/make.py`. 끝에 `shade=0`을 붙이면 그늘을 빼고 빨리 짓는다. 이어서 `npm run sounds`, `npm run check`, `npm run look -- cars/science-evening`.
+3. **돌리기**: `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/science-evening/make/make.py`. 끝에 `shade=0`을 붙이면 그늘을 빼고 빨리 짓는다. 이어서 `npm run check`, `npm run look -- cars/science-evening`.
 
 스크립트를 고친 뒤에는 `make.py fresh`로 돌린다. `parts.glb`를 새로 쓰므로 손으로 고친 것은 사라진다.
 
@@ -12,7 +12,6 @@
 | `panels.py` | 겉면에서 오리는 윤곽과 접힌 선 |
 | `parts.py` | 입의 살, 휠, 거울, 손잡이, 와이퍼, 실내 |
 | `make.py` | 재질, 등이 켜지는 법, 문의 축, 무게, 운전 값 |
-| `sound.py` | 엔진 소리의 합성 |
 | `cut.py`, `alter.py` | 여울의 것을 그대로 베꼈다 |
 
 ## 어느 차인가 (섞지 않는다)
@@ -50,4 +49,4 @@
 
 - 겉면은 읽은 점에서 가운뎃값 3.7 mm, 가장 큰 곳(앞 기둥의 발치, 보닛 모서리)은 41 mm 벗어난다.
 - 앞등 속은 칸마다 렌즈 둘과 선으로 줄였다. 사진의 반사경과 렌즈의 결은 없다.
-- 어림한 값: 공기저항 .32, 앞바퀴의 몫 .62, 최대 회전 6500, 공회전 700, 바퀴가 꺾이는 각 36도, 보이지 않는 배기 끝, 실내의 치수, 안개등 선이 주간등과 함께 켜지는 것, 엔진 소리(녹음이 아니라 3기통의 점화 차례로 합성).
+- 어림한 값: 공기저항 .32, 앞바퀴의 몫 .62, 최대 회전 6500, 공회전 700, 바퀴가 꺾이는 각 36도, 보이지 않는 배기 끝, 실내의 치수, 안개등 선이 주간등과 함께 켜지는 것, 엔진의 관 길이(`make.py`의 `motor`. 소리는 여기서 `npm run engine -- cars/science-evening`이 만든다).

@@ -93,7 +93,11 @@
   },
   {
    "what": "도구",
-   "from": "이 저장소의 made/ 도구로 새로 지었다(make/). 만드는 스크립트의 짜임은 cars/yeoul/make, 엔진 소리를 셈하는 법은 cars/daon/make에서 본떴고, 겉면의 점과 윤곽은 모두 이 차의 사진에서 새로 읽었다. cars/yeoul과 cars/daon은 YunhoKim21이 만들었고 CC BY 4.0이다"
+   "from": "이 저장소의 made/ 도구로 새로 지었다(make/). 만드는 스크립트의 짜임은 cars/yeoul/make에서 본떴고, 겉면의 점과 윤곽은 모두 이 차의 사진에서 새로 읽었다. cars/yeoul과 cars/daon은 YunhoKim21이 만들었고 CC BY 4.0이다"
+  },
+  {
+   "what": "도구",
+   "from": "엔진 소리는 녹음이 아니라 엔진의 값(driving.motor)에서 npm run engine이 계산한 것. 기통 수와 배기량, 터보, 디젤은 제원이고 관의 길이는 어림이다"
   }
  ],
  "changed": [],
@@ -116,72 +120,75 @@
    "reverse": 2.55,
    "final": 5.15,
    "drag": 0.28,
-   "frontShare": 0.6
+   "frontShare": 0.6,
+   "motor": {
+    "cylinders": 4,
+    "litres": 1.6,
+    "pipe": 1.9,
+    "tail": 0.7,
+    "intake": 0.6
+   }
   },
   "sounds": {
    "engine-700-off.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
    "engine-700-on.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-1500-off.ogg": {
+   "engine-1190-off.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-1500-on.ogg": {
+   "engine-1190-on.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-2500-off.ogg": {
+   "engine-2080-off.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-2500-on.ogg": {
+   "engine-2080-on.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-3700-off.ogg": {
+   "engine-3640-off.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-3700-on.ogg": {
+   "engine-3640-on.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-5000-off.ogg": {
+   "engine-6370-off.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-5000-on.ogg": {
+   "engine-6370-on.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
-   },
-   "engine-6400-off.ogg": {
-    "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
-   },
-   "engine-6400-on.ogg": {
-    "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
    "exhaust-700.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-1800.ogg": {
+   "exhaust-1190.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-3500.ogg": {
+   "exhaust-2080.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-5900.ogg": {
+   "exhaust-3640.ogg": {
     "from": "직접",
-    "how": "직렬 4기통 1.6 자연흡기의 폭발 순서에서 계산해 만든 소리(make/sounds.py). 녹음이 아니다"
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "exhaust-6370.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    }
   }
  }

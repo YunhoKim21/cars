@@ -77,4 +77,4 @@
 
 ## 소리
 
-`sounds/`의 열여섯 개는 `sound.py`가 직렬 4기통 1.6 터보의 폭발 순서에서 계산한 것이다. 녹음이 아니다. 다시 지은 뒤에는 `npm run sounds -- cars/science-5`로 크기를 다시 잰다.
+`sounds/`의 열다섯 개는 `make.py`의 `DRIVING`에 적은 `motor`(직렬 4기통 1.6 터보, 관의 길이)에서 `npm run engine -- cars/science-5`가 만든 것이다. 녹음이 아니다. `motor`를 바꾸면 다시 부른다. 다시 짓기만 했으면 그대로 남는다.

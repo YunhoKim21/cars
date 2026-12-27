@@ -66,16 +66,15 @@
 - 공기저항 0.28은 2023년 2.0의 값이다. 앞뒤로 내민 길이는 그 차의 비에서 어림했다.
 - 뒷등의 맑은 칸에서 바깥이 지시등이고 안쪽이 후진등이라는 것.
 - 실내는 사진 한 장(중국판)을 보고 큰 덩이만 지었다. 바닥 밑은 보지 못했다.
-- 엔진 소리: 녹음이 아니라 4기통의 폭발 순서에서 셈한 소리다(`sounds.py`). 실제 차의 소리와 견주지 못했다.
+- 엔진의 관 길이(`make.py`의 `motor`). 소리는 녹음이 아니라 여기서 `npm run engine -- cars/modern-andante`가 만든다. 실제 차의 소리와 견주지 못했다.
 
 ## 다시 짓기
 저장소 맨 위에서:
 
 ```
 uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/modern-andante/make/make.py
-npm run sounds -- cars/modern-andante
 npm run check -- cars/modern-andante
 ```
 
 `parts.glb`를 Blender로 고친 것은 스크립트를 다시 돌려도 남는다. 스크립트를 고쳐 부품을 새로 뽑으려면 `make.py fresh`. 그늘 없이 빨리 지으려면 `shade=0`.
-소리의 크기(`levels`)는 지을 때마다 json이 새로 쓰이므로 `npm run sounds`를 다시 한다.
+소리는 다시 지어도 그대로 남는다. `motor`를 바꿨을 때만 `npm run engine`을 다시 부른다.

@@ -14,7 +14,6 @@ import glb
 import hull
 import panels
 import parts
-import sounds
 from cut import X, Y, View
 from sheet import Sheets
 
@@ -29,7 +28,7 @@ glb.ROLE.update(shadow=((.050, .051, .054), .42, .35, 0), housing=((.060, .061, 
                 light_drl=((.62, .62, .63), .22, 0, 1), light_low=(CLEAR, .06, 0, 1), light_high=(CLEAR, .06, 0, 1), light_front_L=((.56, .56, .57), .22, 0, 1), light_rear_L=((.130, .006, .009), .18, 0, 1), light_reverse=((.24, .24, .245), .18, 0, 1), light_tail=((.30, .006, .010), .22, 0, 1), light_brake=((.20, .008, .012), .16, 0, 1), light_stop=((.16, .010, .012), .20, 0, 1))
 glb.AS.update(shadow='trim', housing='trim', slat='trim', marker='trim', seal='trim', cutface='rim', barrel='wheel', iron='wheel', cover='trim', ridge='trim', tank='trim', felt='trim', carpet='trim', field='interior', seat='interior'); glb.ROLE.update({k[:-1] + 'R': v for k, v in glb.ROLE.items() if k.startswith('light_') and k.endswith('_L')})
 GAP = .0031  # half as wide as the gaps between the panels look. The metal ends 3.5 to 4 mm apart, and beside that each edge is rolled over and mirrors the dark of the gap; the game draws them 4.4 mm wide, and from 8 m the line round a door was gone
-DRIVING = dict(powerKw=143, torqueNm=441, redline=4500, idle=750, gears=[4.808, 2.901, 1.864, 1.424, 1.219, 1, .799, .648], reverse=3.425, final=3.51, drag=.33, frontShare=.57)
+DRIVING = dict(powerKw=143, torqueNm=441, redline=4500, idle=750, gears=[4.808, 2.901, 1.864, 1.424, 1.219, 1, .799, .648], reverse=3.425, final=3.51, drag=.33, frontShare=.57, motor={'cylinders': 4, 'litres': 2.2, 'diesel': True, 'turbo': True, 'pipe': 2.6, 'tail': 1.3, 'intake': 0.66})
 MASS, STEER = 2095, 38
 TRAVEL, OUT = .80, .082  # how far a sliding door goes back, and how far it comes out before that
 r3 = lambda v: round(float(v), 3)
@@ -157,10 +156,10 @@ def main(folder, fresh=False, own=None, shade=True):
     else: was = L; L, rims = altered(L, rims, hubs, own); points = points if L is was else np.concatenate([p['P'][p['F']].reshape(-1, 3) for p in L[0] if p['role'] in ('paint', 'glass') and p.get('piece') is None and p.get('part') is None])
     W = [dict(name=f'wheel_{e}{s}', at=[r3(HALF * (1 if s == 'L' else -1)), r3(RADIUS), r3(ax[e])], radius=RADIUS, width=TYRE, steer=e == 'F', drive=e == 'F', right=s == 'R') for e in 'FR' for s in 'LR']
     skin = [p for p in L[0] if p.get('piece') not in ('mirror', 'plate') and p.get('part') != 'exhaust']; most = lambda A, i, f=max: f(getattr(p['P'][:, i], f.__name__)() for p in A); size = dict(length=r3(most(skin, 2) - most(skin, 2, min)), width=r3(2 * most(skin, 0)), mirrors=r3(2 * most(L[0], 0)), height=r3(most([p for p in L[0] if p['name'] != 'fin'], 1)))
-    old = here.parent / (NAME + '.json'); measured = json.loads(old.read_text(encoding='utf-8')).get('levels') if old.exists() else None  # how loud the recordings are (npm run sounds): still true while they are the same files
+    old = here.parent / (NAME + '.json'); had = json.loads(old.read_text(encoding='utf-8')) if old.exists() else {}; kept = {k: had[k] for k in ('engine', 'levels') if k in had}  # the sounds: npm run engine makes them out of driving.motor and writes them there
     J, slides = moving(S, mid); lamps = glares(L[0]); x, y, z, radius, lean = parts.CABIN['wheel']; steer = dict(at=car.at((x, y, z), mid), rest=[round(float(np.sin(lean / 2)), 5), 0, 0, round(float(np.cos(lean / 2)), 5)], axis=[0, 0, 1], radius=radius)
     info = dict(kind='made-' + NAME, size=size, wheels=W, wheelbase=WHEELBASE, track=[2 * HALF, 2 * HALF], mass=MASS, drive='front', steer=STEER, driving=DRIVING, middle=round(mid, 4), pieces=[dict(name=n, **(dict(on=o) if o else {})) for n, o in PIECES.items()], box=dict(centre=[0, r3((.08 + size['height']) / 2), 0], half=[r3(size['mirrors'] / 2), r3((size['height'] - .08) / 2), r3(size['length'] / 2)]),
-                lights=lamps, ahead=ahead(lamps), exhausts=EXHAUSTS(mid), engine=sounds.ENGINE, **({'levels': measured} if measured else {}), controls=CONTROLS, joints=[{k: v for k, v in d.items() if k != 'of'} for d in slides], doors=[{k: v for k, v in d.items() if k != 'of'} for d in J], steering=steer, seats=[dict(s, hip=car.at(s['hip'], mid), feet=dict(zip('lr', (car.at(f, mid) for f in s['feet'])))) for s in parts.SEATS]); hinged = [dict(name='cabin', at=[0, 0, 0], of=[('cabin', None)]), dict(steer, name='steering', of=[('steering', None)]), *J, *(dict({k: j[k] for k in ('name', 'at', 'axis', 'limits', 'of')}) for j in slides if 'at' in j)]
+                lights=lamps, ahead=ahead(lamps), exhausts=EXHAUSTS(mid), **kept, controls=CONTROLS, joints=[{k: v for k, v in d.items() if k != 'of'} for d in slides], doors=[{k: v for k, v in d.items() if k != 'of'} for d in J], steering=steer, seats=[dict(s, hip=car.at(s['hip'], mid), feet=dict(zip('lr', (car.at(f, mid) for f in s['feet'])))) for s in parts.SEATS]); hinged = [dict(name='cabin', at=[0, 0, 0], of=[('cabin', None)]), dict(steer, name='steering', of=[('steering', None)]), *J, *(dict({k: j[k] for k in ('name', 'at', 'axis', 'limits', 'of')}) for j in slides if 'at' in j)]
 
     def parted(A):
         """what moves, each in the frame of its hinge, and the rest"""
