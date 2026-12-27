@@ -316,10 +316,10 @@ def build(S, level, roof='gloss', drawn=None):
     for n in lamps_r: name = 'lid' if n.endswith('lid') else 'side'; cut('dark', 'ring', r[n], name, deep, piece='lamp'); (None if whole else wall('dark', 'ring', r[n], deep, name, 'lamp'))
     for n in (*lamps_f, *lamps_r) if not whole else (): K.cover('ring', r[n].simplify(thin), 'front' if n in lamps_f else 'lid' if n.endswith('lid') else 'side', .001, 0 if level else .004)  # the clear covers
     for n in lamps_f:
-        I = R['inner'][n]; beam = 'low' if n == 'headU' else 'high'
-        if whole: cut(beam, 'ring', unary_union([I['eye0'], I['eye1']]).convex_hull, 'front', .003, piece='lamp', own=thin)
+        I = R['inner'][n]; beams = dict(zip('01', ('low', 'low') if n == 'headU' else ('high', 'low')))  # two rows, and both of them shine with the low beam: the outer lens of the lower one does, the inner one is the high beam
+        if whole: cut('low', 'ring', unary_union([I['eye0'], I['eye1']]).convex_hull, 'front', .003, piece='lamp', own=thin)
         else:
-            for k in '01': (cut('silver', 'ring', I['cup' + k] - I['cup' + k].buffer(-.0024, join_style='mitre'), 'front', .008, piece='lamp', own=thin * .6) if not level else None); cut(beam, 'ring', I['eye' + k], 'front', .012, piece='lamp', own=thin)
+            for k in '01': (cut('silver', 'ring', I['cup' + k] - I['cup' + k].buffer(-.0024, join_style='mitre'), 'front', .008, piece='lamp', own=thin * .6) if not level else None); cut(beams[k], 'ring', I['eye' + k], 'front', .012, piece='lamp', own=thin)
         cut('day', 'ring', I['day'], 'front', .0035 if not whole else .001, piece='lamp', own=thin)
     for n in ('tailU', 'tailL'):
         I = R['inner'][n]

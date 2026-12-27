@@ -70,7 +70,7 @@ INFO = dict(size=dict(width=2.5, mirrors=2.88), wheels=wheels(), wheelbase=round
             joints=[dict(name='bed', at=TIPS, axis=[-1, 0, 0], limits=[0, .87], speed=.07, by=dict(hand='bed'), when=dict(of='speed', to=1.5)),
                     dict(name='gate', on='bed', at=HANGS, axis=[1, 0, 0], limits=[0, .87], by=dict(joint='bed', table=[[0, 0], [.12, 0], [.3, .3], [.87, .87]])),  # shut until the bed is well up, then it hangs straight down
                     dict(name='beep', limits=[0, 1], by=[dict(of='reverse', table=[[0, 0], [1, 1]]), dict(joint='bed', table=[[0, 0], [.01, 1]])], every=1, beat=[[0, 1], [.5, 1], [.501, 0], [1, 0]])],  # the beat of the lamps and the warner, while it backs up or the bed is raised
-            lights=[dict(name='warn', colour=[1, .42, .04], power=[4, 4], by=dict(joint='beep', table=[[0, 0], [1, 1]]), glare=[dict(at=[x, 2.99, 3.40], cd=220) for x in (.78, -.78)])],
+            lights=[dict(name='warn', colour=[1, .42, .04], power=[4, 4], by=dict(joint='beep', table=[[0, 0], [1, 1]]), glare=[dict(at=[x, 3.04, 3.40], cd=220) for x in (.78, -.78)])],
             sounds=[dict(name='beep', file='beep.ogg', at=[0, .8, -4.2], by=dict(joint='beep', table=[[0, 0], [1, 1]]))],  # make/beep.py
             exhausts=[dict(at=[1.02, 2.62, 2.14], to=[0, 1, 0], radius=.065, smoke=.5)],
             driving=dict(torque=[[600, 900], [1100, 1700], [1500, 1700], [2100, 1200]], idle=550, redline=2300, gears=[9.0, 6.2, 4.3, 3.1, 2.1, 1.5, 1.0, .78], reverse=8.6, final=5.4, drag=.7, centre=[0, 1.25, -.4]))
