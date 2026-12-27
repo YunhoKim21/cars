@@ -8,6 +8,7 @@ readings.json:
     "photos": { "front": { "file": "w03.jpg", "from": [35, 7], "points": { "lamp_out.L": [812, 655], "lamp_out.R": [1290, 640], "badge": [1010, 700], "hubF.L": [640, 820] } } } }
   places  a rough place in metres (x back from the front axle, y up, z to the car's left) and how far off it may be. A place on one side is written once, for the left: .L and .R are its two pictures in the mirror. A place with z 0 has no ending
   from    where the camera stood, roughly: degrees round the car (0 in front, 90 on its left, 180 behind, 270 on its right) and metres
+  lens    not needed: millimetres as on 35 mm film, where one knows them. What the camera wrote into the photograph `find` has kept in lens.json; it holds for a whole photograph only (4:3 or 3:2), so it is not taken for any other. "lens": 0 where a photograph was cut to that shape all the same
   car=    knows hubF hubR (the middle of the wheel as one sees it) and groundF groundR (where the tyre stands) from the measurements of the car
 Six points and more in each photograph, not all on one side of the car; the same places in as many photographs as possible, a picture straight from the side among them: from one alone, near and wide cannot be told from far and narrow. Whole photographs are best (4:3 or 3:2): in one that was cut the middle is not the middle of the lens, and the car comes out a few pixels beside itself.
 numpy, scipy and pillow."""
@@ -52,10 +53,13 @@ def solve(readings, car=None, say=print):
         W, H = Image.open(here / q['file']).size; P = list(q['points'].items()); i = np.array([names.index(p.split('.')[0]) for p, _ in P]); s = np.array([-1 if p.endswith('.R') else 1 for p, _ in P])
         if len(P) < 6: say(f'{k}: only {len(P)} points; six are the least, ten are good')
         photos.append(dict(name=k, W=W, H=H, i=i, s=s, px=np.array([v for _, v in P], float), points=[p for p, _ in P], frm=q['from']))
+    kept = here / 'lens.json'; kept = json.loads(kept.read_text(encoding='utf-8')) if kept.exists() else {}
+    for q in photos:
+        j = J['photos'][q['name']]; a = max(q['W'], q['H']) / min(q['W'], q['H']); mm = j.get('lens', kept.get(j['file'], 0) if min(abs(a - 4 / 3), abs(a - 1.5)) < .015 else 0); q['f0'], q['sure'] = (mm / 43.27 * np.hypot(q['W'], q['H']), .02) if mm else (1.3 * q['W'], 1.5)
     seen = lambda q, X: X[q['i']] * np.c_[np.ones((len(q['i']), 2)), q['s']]
     def camera(v, base): return dict(eye=v[3:6], R=turned(v[:3]) @ base, f=np.exp(v[6]))
     def off(q, v, X): return ((project(camera(v, q['base']), seen(q, X), q['W'], q['H']) - q['px']) / (SEES * q['W'])).ravel()
-    lens = lambda q, v: [(v[6] - np.log(1.3 * q['W'])) / 1.5]  # some lens a photographer has: only decides where the points do not
+    lens = lambda q, v: [(v[6] - np.log(q['f0'])) / q['sure']]  # the one the camera said, else some lens a photographer has: that only decides where the points do not
     for q in photos:  # each by itself first, against the rough places, from several distances
         a, d = np.radians(q['frm'][0]), q['frm'][1]; mid = seen(q, X0).mean(0); best = None
         for far in (.6, 1, 1.7, 3):
@@ -105,15 +109,18 @@ def find(folder, asked, most=40, say=print):
         return {}
     for q in asked:
         R = ask(action='query', list='categorymembers', cmtitle=q, cmtype='file', cmlimit=most).get('categorymembers', []) if q.startswith('Category:') else ask(action='query', list='search', srsearch=q, srnamespace=6, srlimit=most).get('search', []); titles += [r['title'] for r in R if r['title'].lower().endswith(('.jpg', '.jpeg', '.png')) and r['title'] not in titles]
-    n = len(list(d.glob('w*.jpg')))
+    n = len(list(d.glob('w*.jpg'))); kept = d / 'lens.json'; mm = json.loads(kept.read_text(encoding='utf-8')) if kept.exists() else {}
     with open(d / 'list.txt', 'a', encoding='utf-8') as L:
         for k in range(0, len(titles[:most]), 20):
-            for p in ask(action='query', titles='|'.join(titles[:most][k:k + 20]), prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=1920).get('pages', {}).values():
+            for p in ask(action='query', titles='|'.join(titles[:most][k:k + 20]), prop='imageinfo', iiprop='url|size|extmetadata|commonmetadata', iiurlwidth=1920).get('pages', {}).values():
                 if 'imageinfo' not in p: continue
                 i = p['imageinfo'][0]
                 try: b = get(i.get('thumburl') or i['url'])
                 except OSError: continue
-                n += 1; (d / f'w{n:02d}.jpg').write_bytes(b); t = f"w{n:02d}.jpg | {p['title']} | {i['width']}x{i['height']} | {i['extmetadata'].get('LicenseShortName', {}).get('value')} | {i['descriptionurl']}"; say(t); L.write(t + '\n'); time.sleep(.5)
+                n += 1; (d / f'w{n:02d}.jpg').write_bytes(b); v = {x['name']: x['value'] for x in i.get('commonmetadata') or []}.get('FocalLengthIn35mmFilm')
+                if str(v or '').isdigit() and int(v): mm[f'w{n:02d}.jpg'] = int(v)
+                t = f"w{n:02d}.jpg | {p['title']} | {i['width']}x{i['height']} | {str(mm.get(f'w{n:02d}.jpg', '?'))} mm | {i['extmetadata'].get('LicenseShortName', {}).get('value')} | {i['descriptionurl']}"; say(t); L.write(t + '\n'); time.sleep(.5)
+    kept.write_text(json.dumps(mm, indent=1), encoding='utf-8')
     if n: sheet(d)
     else: say('nothing found: try the English name with the year, or the category of the car ("Category:Hyundai Grandeur (GN7)")')
 

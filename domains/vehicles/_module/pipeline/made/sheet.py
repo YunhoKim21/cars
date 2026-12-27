@@ -93,7 +93,9 @@ class Sheets:
             for l in (g.geoms if hasattr(g, 'geoms') else [g]):
                 if l.length > 1e-3: a = np.array(l.coords); out.append(max((Polygon(np.vstack([a, (a + w)[::-1]])).buffer(1e-5) for w in ([by, 0], [-by, 0], [0, by])), key=lambda p: p.difference(d).area))
         return unary_union(out), d
-    def narrowed(s, chart, poly, by): c = getattr(s.S, chart); w, d = s.over(c, poly); return w.buffer(-by, quad_segs=6) & poly
+    def narrowed(s, chart, poly, by):
+        """an outline drawn in by that much all round, but not where it ends in the middle of the car: there its other half goes on. poly.buffer(-by) draws it in there too, and leaves a mark across a grille or a band of light"""
+        c = getattr(s.S, chart); w, d = s.over(c, poly); return w.buffer(-by, quad_segs=6) & poly
     def frame(s, c, q):
         """points, normals and the slopes d P / d u, d P / d v at places of a chart"""
         P, N = c.at(q); T, W, _ = c.cell(q); return P, N, (c.Pu.reshape(-1, 3)[T] * W[..., None]).sum(1), (c.Pv.reshape(-1, 3)[T] * W[..., None]).sum(1)
@@ -196,7 +198,7 @@ class Sheets:
     def cover(s, chart, poly, name='', at=.0012, edge=.0045):
         """the clear plastic over the inside of a lamp (role clear), `at` metres behind the skin, so that the skin goes on where it ends; under its rim the dark edge it is glued on with, that broad. The hollow itself: cut() its floor deeper, wall() its sides. What lies between the skin and the two is dark as well: they are drawn with half the care of the skin"""
         flat = dict(gap=0, edge=0, skirt=0, corner=0, follow=False, name=name); n, sag = len(s.parts), s.sag; poly = poly.simplify(max(s.fine, .0015)); s.sag = sag and sag * 2; s.cut('clear', chart, poly, depth=at, **flat)
-        if edge: s.sag = sag and sag * 4; s.cut('dark', chart, poly - poly.buffer(-edge, join_style='mitre'), depth=at + .0016, size=edge, **flat)
+        if edge: s.sag = sag and sag * 4; c = getattr(s.S, chart); s.cut('dark', chart, poly - s.over(c, poly)[0].buffer(-edge, join_style='mitre'), depth=at + .0016, size=edge, **flat)
         s.sag = sag; s.parts[n:] = [dict(p, piece='lamp') for p in s.parts[n:]]
 
     def grid(s, role, P, N, name=''):

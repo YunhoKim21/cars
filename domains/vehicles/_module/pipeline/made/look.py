@@ -3,7 +3,7 @@
 import numpy as np
 from cage import normals, triangles
 def shoot(F, P, eye, at, fov=30, size=(800, 450), kind='clay', N=None, over=2, more=(), lens=None, tint=None):
-    """F faces of four corners, P points (x back, y up, z left). more: polylines [(points, colour)] drawn on top. lens: (rotation, eye, focal length in pixels, width, height) of a photograph instead of eye, at, fov"""
+    """F faces of four corners, P points (x back, y up, z left). more: polylines [(points, colour)] drawn on top. lens: (R, eye, focal length in pixels, width, height) of a photograph instead of eye, at, fov; the rows of R are what is right, down and ahead for the camera, as photo.py solves them (with up instead of down one sees the car inside out)"""
     W, H = size[0] * over, size[1] * over; eye = np.array(eye, float); f = np.array(at, float) - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0.]); r /= np.linalg.norm(r); u = np.cross(r, f); k = H / 2 / np.tan(np.radians(fov / 2))
     if lens: (r, u, f), eye, k = (lens[0][0], -lens[0][1], lens[0][2]), np.array(lens[1], float), lens[2] * W / lens[3]
     N = normals(F, P) if N is None else N; T = triangles(F) if F.shape[1] == 4 else F

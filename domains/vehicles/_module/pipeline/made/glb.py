@@ -34,6 +34,10 @@ class File:
     def write(s, path):
         s.B.extend(b'\0' * (-len(s.B) % 4)); s.J['buffers'] = [dict(byteLength=len(s.B))]; j = json.dumps(s.J, separators=(',', ':'), ensure_ascii=False).encode(); j += b' ' * (-len(j) % 4); os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         open(path, 'wb').write(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(s.B), len(j), 0x4E4F534A) + j + struct.pack('<II', len(s.B), 0x004E4942) + bytes(s.B)); return os.path.getsize(path)
+def told(path, info):
+    """the measurements beside the car, written as sounds.mjs and shade.mjs write them too: 0 and not 0.0, lines as git keeps them. Else a car made anew looks changed all over"""
+    plain = lambda v: {k: plain(q) for k, q in v.items()} if isinstance(v, dict) else [plain(q) for q in v] if isinstance(v, (list, tuple)) else int(v) if isinstance(v, float) and v.is_integer() else v
+    with open(path, 'w', encoding='utf-8', newline='\n') as f: json.dump(plain(info), f, indent=1, ensure_ascii=False)
 def save(path, name, levels, info, wheel=None, moving=(), by='dizytal-twin', licence='CC0-1.0'):
     """info: { size, wheels ... }: what stands in measurements.json of the cars brought in; it is written beside the file as well. wheel: levels of the wheel, x out of the car. moving: [{ name, at, rest (quaternion), axis, limits, levels: [parts] }]: doors, lids, steering wheel, in the frame of their hinge; and the cabin, which only the near levels have"""
     looks = wheel if isinstance(wheel, dict) else {None: wheel}; look = lambda w: w.get('look') or next(iter(looks)); w0 = info['wheels'][0] # wheels of several shapes: { name of the wheel it is made for: levels }
@@ -44,4 +48,4 @@ def save(path, name, levels, info, wheel=None, moving=(), by='dizytal-twin', lic
     if moving and lods: none = f.node(name='none')
     for m in moving: far = [f.node(name=f"{m['name']}.LOD{i}", mesh=f.mesh(f"{m['name']}.LOD{i}", L)) for i, L in enumerate(m['levels']) if i]; kids.append(f.node(name=m['name'], translation=list(m['at']), **(dict(rotation=list(m['rest'])) if m.get('rest') else {}), mesh=f.mesh(m['name'] + '.LOD0', m['levels'][0]), **(dict(extensions=dict(MSFT_lod=dict(ids=far + [none] * (3 - len(far))))) if lods else {}), extras=dict(MSFT_screencoverage=COVER, **(dict(joint=dict(axis=m['axis'], limits=m.get('limits')) if m.get('axis') else {}) if m.get('axis') or m.get('joint') else {}))))
     n = lambda L: int(sum(len(p['F']) for p in L)); B = [n(L) + sum(n(m['levels'][i]) for m in moving if i < len(m['levels'])) for i, L in enumerate(levels)]; round_ = lambda i: sum(n(looks[look(w)][i]) for w in info['wheels']) if wheel and i < len(looks[look(w0)]) else 0; info = dict(info, triangles=dict(body=B, wheel=[n(L) for L in looks[look(w0)]] if wheel else [], **{f'lod{i}': b + round_(i) for i, b in enumerate(B)})); top = f.node(name=name, children=kids, extras=dict(kind=name, lod=LOD, vehicle=info)); f.J['scenes'][0]['nodes'] = [top]
-    size = f.write(path); json.dump(info, open(os.path.splitext(path)[0] + '.json', 'w'), indent=1); return dict(moving={m['name']: [n(L) for L in m['levels']] for m in moving}, bytes=size, **info['triangles'])
+    size = f.write(path); told(os.path.splitext(path)[0] + '.json', info); return dict(moving={m['name']: [n(L) for L in m['levels']] for m in moving}, bytes=size, **info['triangles'])

@@ -1,8 +1,7 @@
-"""Makes the car:   uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/daon/make/make.py [hand | parts] [folder] [cores=3] [shade=0]
+"""Makes the car:   uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/daon/make/make.py [folder] [fresh] [cores=3] [shade=0]
 Writes daon.glb and daon.json (into cars/daon when no folder is given).
-  (nothing)   from the scripts alone: shape.py is the skin, panels.py what is cut from it, parts.py and rims.py everything else
-  hand        the same, with what was changed by hand in parts.glb (hand.py; notes.md says how)
-  parts       writes parts.glb anew from the scripts: what was changed in it by hand is gone
+shape.py is the skin, panels.py what is cut from it, parts.py and rims.py everything else. What was changed by hand in parts.glb (hand.py; notes.md says how) takes the place of what they make.
+  fresh       what is in parts.glb does not count, it is written anew from the scripts: always after a change of them. With a folder it is written there, and the car's own stays
 At the end the light that reaches each corner is worked out (pipeline/shade.mjs, a few minutes); shade=0 leaves it out, for a quick look at the shape.
 The tools are in domains/vehicles/_module/pipeline/made."""
 import hashlib
@@ -106,6 +105,7 @@ def main(folder, fresh=False, cores=3, shade=1, levels=(0, 1, 2)):
     else:
         with ProcessPoolExecutor(cores) as pool: L = list(pool.map(made, levels))
     print('cut', round(time.time() - t, 1), 's'); W = {e: [rims.wheel(k, e) for k in range(3)] for e in 'FR'}; file = Path(__file__).with_name('parts.glb')
+    if fresh and Path(folder).resolve() != file.parents[1]: file = Path(folder) / 'parts.glb'; file.parent.mkdir(parents=True, exist_ok=True)  # a trial in another folder leaves the car's own alone
     outline = None
     if fresh or not file.exists(): print(file.name, hand.write(file, L[0], W, told(surface(), L[0])[0], glb.ROLE), 'bytes')
     else: objects = hand.read(file); L, new, outline = hand.altered(objects, L); L = [[tinted(p) for p in A] for A in L]; W, more = hand.wheels_of(objects, W); print('changed by hand:', *(new + more or ['nothing']))

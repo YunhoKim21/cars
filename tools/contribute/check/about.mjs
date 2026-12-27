@@ -2,11 +2,13 @@
 //   { kind, name, made: { by, url, with: [] }, licence, source: [{ what, from | title, author, licence, url }], changed: [[part, how]], <kind>: { ... } }
 //   paper(thing, tell)     looks at the common fields      words(thing, text, tell)  at names that are not ours, in `text`: whatever the thing carries inside
 //   asReal(about)         made like the real one and not altered yet (changed: []): it may stand in the garage, the game takes it once it is altered (../accept.mjs)
+//   still(about, kind)    of what was made after something real: the parts that carry its looks and have not been altered
 //   creditOf(about)        the source as the game's lists have it (domains/vehicles/_module/schema/fleet.mjs)
 import fs from 'node:fs'; import { KINDS } from './kinds.mjs';
 export const LICENCES = { 'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/', MIT: 'https://opensource.org/license/mit' }, WHAT = ['치수', '모양', '모델', '도구', '규칙', '상상'], USUAL = ['CC0-1.0', 'CC-BY-4.0'];
 const WORDS = JSON.parse(fs.readFileSync(new URL('./words.json', import.meta.url), 'utf8')), text = v => typeof v === 'string' && v.trim().length > 0;
 export const asReal = about => Array.isArray(about?.changed) && !about.changed.length;
+export const still = (about, kind) => asReal(about) || (about?.source ?? []).some(s => ['치수', '모양', '도구'].includes(s?.what)) ? (KINDS[kind]?.look ?? []).filter(p => !(Array.isArray(about?.changed) ? about.changed : []).some(c => Array.isArray(c) && String(c[0]).includes(p))) : [];
 export function creditOf(about) {
   const from = (about.source ?? []).find(s => s.what === '모델'); // made of somebody else's model: it carries his name and his terms
   return { title: from?.title ?? about.name, author: [from?.author, about.made?.by].filter(Boolean).join(', '), by: about.made?.by, ...(about.made?.url ? { authorUrl: about.made.url } : {}), licence: about.licence, licenceUrl: LICENCES[about.licence], url: from?.url ?? about.made?.url ?? '', via: '기여 (PR)', changes: (about.changed ?? []).map(c => c.join(': ')).join('; ') };
@@ -28,10 +30,11 @@ export function paper({ kind, about }, { bad, warn }) {
     else if (!text(s.from)) say(`source[${i}].from이 없습니다`, '어디서 보았는지 한 줄로 적으세요. 주소가 있으면 url에.');
   }
   // made after something real, or after a sample: first like it, then with looks of its own. The first step alone is told by an empty list
-  const table = Array.isArray(about.changed) && about.changed.every(c => Array.isArray(c) && c.length === 2 && c.every(text)) ? about.changed : null, copied = S.some(s => ['치수', '모양', '도구'].includes(s?.what)), open = (K.look ?? []).filter(p => !table?.some(([q]) => q.includes(p)));
+  const table = Array.isArray(about.changed) && about.changed.every(c => Array.isArray(c) && c.length === 2 && c.every(text)) ? about.changed : null, copied = S.some(s => ['치수', '모양', '도구'].includes(s?.what)), open = still(about, kind);
   if (about.changed && !table) say('changed의 꼴이 다릅니다', '[["그릴", "무엇을 어떻게 바꿨는지"], …]처럼 두 칸짜리 줄로 적으세요.');
   else if (K.look && asReal(about)) warn('about.json', '변형하기 전의 본모습입니다 (changed가 비어 있습니다)', `대기 차고까지는 이대로 갑니다. 게임에는 ${K.look.join(', ')}을 바꾸고 changed에 한 줄씩 적은 뒤에 들어갑니다.`);
-  else if (copied && open.length) say(`changed(바꾼 모양의 표)에 빠진 줄이 있습니다: ${open.join(', ')}`, `변형했으면 ${K.look.join(', ')}마다 한 줄씩 어떻게 바꿨는지 적으세요. 그 부품이 없으면 "없음"이라고 적습니다. 실제 차와 같게만 만들고 아직 변형하지 않았으면 "changed": []로 둡니다.`);
+  else if (copied && !about.changed) say(`changed(바꾼 모양의 표)가 없습니다`, `변형했으면 ${K.look.join(', ')}마다 한 줄씩 어떻게 바꿨는지 적으세요. 그 부품이 없으면 "없음"이라고 적습니다. 실제 차와 같게만 만들고 아직 변형하지 않았으면 "changed": []로 둡니다.`);
+  else if (open.length) warn('about.json', `아직 실제 차와 같은 곳이 있습니다: ${open.join(', ')}`, `대기 차고까지는 이대로 갑니다. 게임에는 ${K.look.join(', ')}을 모두 바꾸고 changed에 한 줄씩 적은 뒤에 들어갑니다. 그 부품이 없으면 "없음"이라고 적습니다.`);
   if (K.own && (!about[kind] || typeof about[kind] !== 'object')) say(`"${kind}" 칸이 없습니다`, `${K.word}만의 값이 들어가는 칸입니다. ${copy}`);
 }
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), anyOf = L => new RegExp(L.map(w => /^[\x20-\x7e]+$/.test(w) ? `(?<![a-z0-9])${escape(w)}(?![a-z0-9])` : escape(w)).join('|'), 'gi'), MARKS = anyOf([...WORDS.makers, ...WORDS.models]), NAMES = anyOf([...WORDS.makers, ...WORDS.models, ...WORDS.name]);

@@ -1,8 +1,8 @@
 // Faces of different parts of a vehicle file that lie on top of each other (closer than gap metres, facing the same way and overlapping): the depth buffer cannot tell
-// which is in front, so as the eye moves the two take turns (z-fighting, the flicker of decals and overlays). No browser: node domains/vehicles/_module/pipeline/coplanar.mjs [gap=0.003] [kind ...]
-// Prints per kind and level the area that fights, by pair of roles.
+// which is in front, so as the eye moves the two take turns (z-fighting, the flicker of decals and overlays). No browser: node domains/vehicles/_module/pipeline/coplanar.mjs [gap=0.003] [kind | file.glb ...]
+// Prints per kind and level the area that fights, by pair of roles; of a file also the places of the largest (left x, up y, ahead z).
 import { selected } from '../../../../core/site/assets.mjs'; import { fleet } from '../schema/fleet.mjs'; import * as THREE from 'three'; import { readGlb } from '../../../../core/kit/binary.mjs';
-const a = process.argv.slice(2), gap = +(a.find(x => x.startsWith('gap='))?.slice(4) || 0.003), only = a.filter(x => !x.includes('='));
+const a = process.argv.slice(2), gap = +(a.find(x => x.startsWith('gap='))?.slice(4) || 0.003), only = a.filter(x => !x.includes('=') && !x.endsWith('.glb')), files = a.filter(x => x.endsWith('.glb'));
 /** the triangles of one level of a vehicle file: { p: [a, b, c] (Vector3), n, role, area } */
 export function triangles(g, nodeName) {
   const J = g.json, out = [], node = J.nodes.findIndex(n => n.name === nodeName); if (node < 0) return out;
@@ -19,7 +19,10 @@ export function fights(T, gap) {
     const small = t.area < u.area ? t : u, big = small === t ? u : t, q = small.c.clone().addScaledVector(big.n, -small.c.clone().sub(big.p[0]).dot(big.n)); if (!inside(q, big)) continue; const k = [t.role, u.role].sort().join('+'); by[k] = (by[k] || 0) + small.area; total += small.area; seen.add(small === t ? i : j); pairs.push({ ...small, on: big, up: big.n, d: small.c.clone().sub(big.p[0]).dot(big.n) }); } });
   return { total, by, pairs }; // pairs: the smaller face of each pair, with up: the normal of the larger and d: how far in front of it the smaller lies (import.mjs lifts the smaller to 2 mm in front), and on: the larger
 }
-if (process.argv[1]?.endsWith('coplanar.mjs')) { const {list:V,file} = fleet(selected());
+if (process.argv[1]?.endsWith('coplanar.mjs')) for (const f of files) { const g = readGlb(f);
+  for (const name of ['body', 'body.LOD1', 'body.LOD2']) { const F = fights(triangles(g, name), gap), at = {}; for (const p of F.pairs) { const k = `${[p.role, p.on.role].sort().join(' + ')} (${[p.c.x, p.c.y, p.c.z].map(v => (Math.round(v * 5) / 5).toFixed(1)).join(', ')})`; at[k] = (at[k] ?? 0) + p.area; }
+    console.log(`${name.replace('body.', '').replace('body', 'LOD0')} ${(F.total * 1e4).toFixed(0)} cm2`); for (const [k, v] of Object.entries(at).sort((x, y) => y[1] - x[1]).slice(0, 8)) console.log(`  ${(v * 1e4).toFixed(0).padStart(5)} cm2  ${k}`); } }
+if (process.argv[1]?.endsWith('coplanar.mjs') && !files.length) { const {list:V,file} = fleet(selected());
   for (const [id, k] of Object.entries(V.kinds)) { if (!k.model || k.class === 'board' || only.length && !only.includes(id)) continue; const g = readGlb(file(k.model)), rows = [];
     for (const name of ['body', 'body.LOD1', 'body.LOD2', 'body.LOD3']) { const T = triangles(g, name), f = fights(T, gap); rows.push(`${name.replace('body', 'LOD0').replace('LOD0.', '')} ${(f.total * 1e4).toFixed(0)} cm2 (${Object.entries(f.by).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([r, v]) => `${r} ${(v * 1e4).toFixed(0)}`).join(', ')})`); }
     console.log(id.padEnd(10), `틈 ${gap * 1000} mm 안에 겹친 면:`, rows.join(' | ')); } }

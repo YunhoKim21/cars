@@ -34,7 +34,7 @@ bpy(블렌더를 파이썬에서 부르는 것)는 판을 삼각형으로 나누
 
 도구가 쓰는 축은 파일의 축과 다르다: **x가 뒤, y가 위, z가 왼쪽이고 앞바퀴의 축이 x = 0이다.** 파일로 쓰기 직전에 `car.py`의 `turn()`이 파일의 축(왼쪽 x, 위 y, 앞 z, 원점은 차의 가운데)으로 바꾼다. 왼쪽 반만 만들고 오른쪽은 뒤집는다.
 
-본보기는 도토리라는 작은 해치백이다(`tools/contribute/samples/cars/dotori/make/`, 네 파일 640줄). 짜임을 본뜨고 모양은 새로 짓는다. 새로 쓰는 것은 셋뿐이다: 겉면의 점(`shape.py`), 판의 윤곽(`panels.py`), 부품의 자리(`parts.py`). 트럭처럼 평평한 판으로 된 차는 겉면 없이 `blocks.py`의 상자와 원통만으로 짓는다(`tools/contribute/samples/cars/dump/make/`).
+본보기는 도토리라는 작은 해치백이다(`cars/dotori/make/`, 네 파일 640줄. 실제 차를 따라 자세히 지은 본은 `cars/daon/make/`다). 짜임을 본뜨고 모양은 새로 짓는다. 새로 쓰는 것은 셋뿐이다: 겉면의 점(`shape.py`), 판의 윤곽(`panels.py`), 부품의 자리(`parts.py`). 트럭처럼 평평한 판으로 된 차는 겉면 없이 `blocks.py`의 상자와 원통만으로 짓는다(`cars/dump/make/`).
 
 ### 1. 실물 재기
 1. 제원표에서 길이, 폭(거울을 뺀 것과 넣은 것), 높이, 축간 거리, 윤거, 타이어 치수, 무게를 적는다. 이 숫자가 끝까지 자가 된다.
@@ -76,7 +76,7 @@ python domains/vehicles/_module/pipeline/made/look.py <차>.glb out.png zebra si
 - 허브의 색을 단계마다 같게 둔다. 한 단계만 밝으면 멀어질 때 흰 원반이 나타난다.
 - 캘리퍼는 넣지 않는다. 바퀴와 함께 돌아 달릴 때 어색하다.
 - 바퀴집은 닫는다. 살 사이로 차 건너편이 보이면 안 된다. 타이어와 바퀴집 사이는 4~5 cm로 둔다.
-- 고무의 결과 휠의 비춤은 게임의 재질이 준다(`core/render/materials/wheel.js`). 역할만 `tyre`, `rim`, `wheel`로 적는다.
+- 고무의 결과 휠의 비춤은 게임의 재질이 준다. 역할만 `tyre`, `rim`, `wheel`로 적는다.
 
 ### 6. 등
 등이 차의 얼굴이다. 납작한 판에 색만 칠하면 어디서든 티가 난다.
@@ -84,7 +84,7 @@ python domains/vehicles/_module/pipeline/made/look.py <차>.glb out.png zebra si
 - 역할을 나눈다: `day` 주간등과 방향지시등, `low` `high` 하향등과 상향등, `band` 미등과 제동등, `slat` 뒤 방향지시등과 후진등, `silver` `dark`는 켜지지 않는 속. 켜고 끄는 것과 밤의 번짐은 게임이 한다. 번지는 빛은 그 역할의 면에서 나오므로, 빛이 나와야 하는 자리에 면을 둔다: 위아래로 두 줄인 앞등은 두 줄 모두.
 - 꺼졌을 때도 등의 모양이 읽혀야 한다. 어두운 바닥, 은색 테, 렌즈의 세 밝기를 둔다.
 - 트렁크가 뒷등을 가르면 뚜껑 쪽 조각은 `trunk`에 달고 틈을 맞춘다.
-- 코앞에서 볼 등(`head.glb`, `tail.glb`)은 `forms.py`로 부품을 하나하나 만들고 `build.py`로 켜진 빛이 속에 물드는 것을 굽는다. LOD0의 등은 이것을 줄이지 않고 같은 윤곽에서 따로 만든다.
+- 코앞에서 볼 등(`head.glb`, `tail.glb`)은 없어도 된다. 만드는 도구가 여기 들어 있지 않다. LOD0의 등은 그것을 줄이지 않고 같은 윤곽에서 따로 만든다.
 
 ### 7. 실내와 작은 것
 창 너머로 큰 덩어리만 보인다. `cabin.py`가 좌석, 계기판, 핸들, 바닥, 천장을 준다. 좌석의 자리만 차에 맞춘다. 핸들은 `steering` 노드로 따로 둔다(돈다). 거울, 손잡이, 와이퍼, 번호판 자리는 `bits.py`에 있다. 번호판은 520 × 110 mm 빈 판이고 글자는 게임이 쓴다.
@@ -108,7 +108,7 @@ python domains/vehicles/_module/pipeline/made/look.py <차>.glb far.png level=2 
 ```
 
 4. 약속 검사: `node domains/vehicles/_module/test/contract/check.mjs <차>.glb`. 틀린 것마다 까닭이 나온다.
-5. 게임의 칠로 본다: `/domains/vehicles/_module/viewer/car.html?car=<이름>`. 낮, 밤의 등, 문, 단계마다. 기여 꾸러미에서는 `npm run look`이 같은 그림을 찍는다.
+5. 게임의 칠로 본다: `npm start` 뒤의 `/cars/look?car=<이름>`. 낮, 밤의 등, 문, 단계마다. `npm run look`이 같은 그림을 찍는다.
 
 ## 자주 틀리는 것
 
@@ -156,7 +156,8 @@ python domains/vehicles/_module/pipeline/made/look.py <차>.glb far.png level=2 
 | `bits.py` `wheels.py` `cabin.py` | 손잡이·거울·와이퍼·번호판 / 바퀴 / 실내 | |
 | `hull.py` | 가장 먼 단계 | |
 | `blocks.py` | 상자와 원통으로 짓는 차. 겉면을 그리기 전에 바퀴, 관절, 등을 시험할 때와 트럭. 본보기는 `cars/dump` | |
-| `forms.py` `blend.py` `build.py` | 코앞에서 볼 등의 부품, 굽기 | 쓴다 |
+| `cut.py` | 겉면을 한쪽에서 보며 윤곽을 그리고, 이웃한 판이 같은 점을 쓰게 나눈다 | |
+| `alter.py` | 부품을 이름 붙여 `make/parts.glb`로 내고, 손으로 고친 것을 읽어 온다 | |
 | `glb.py` `car.py` | 파일 쓰기, 합치기 | |
 | `look.py` | 브라우저 없이 보기, 법선과 구멍 세기 | |
-| `fit.py` `trace.py` | 사진 여러 장에서 겉면과 선을 푼다. 사진의 카메라를 풀 줄 알 때만. 처음 짓는 차에는 권하지 않는다 | |
+| `photo.py` | 사진을 찾고, 찍은 자리와 렌즈를 풀고, 우리 차를 겹쳐 본다 | |

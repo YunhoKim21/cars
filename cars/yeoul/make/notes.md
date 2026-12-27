@@ -1,6 +1,6 @@
 1. **열기**: Blender에서 File > Import > glTF 2.0으로 `cars/yeoul/make/parts.glb`를 연다. 부품이 이름대로 따로 들어 있다.
 2. **바꾸기**: 부품을 고친 뒤 File > Export > glTF 2.0(형식 glTF Binary `.glb`, Compression은 끄고)로 **같은 파일에** 덮어쓴다. 부품의 이름은 그대로 둔다.
-3. **돌리기**: 저장소 맨 위 폴더에서 `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/yeoul/make/make.py` 한 줄이면 모든 단계가 새로 나온다(4~6분. 모양만 빨리 보려면 끝에 `shade=0`을 붙인다: 2분쯤이고 구석의 그늘이 빠진다). 이어서 `npm run check -- cars/yeoul`, `npm run look -- cars/yeoul`.
+3. **돌리기**: 저장소 맨 위 폴더에서 `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/yeoul/make/make.py` 한 줄이면 모든 단계가 새로 나온다(4~6분, 붐비는 컴퓨터에서는 15분. 모양만 빨리 보려면 끝에 `shade=0`을 붙인다: 2분쯤이고 구석의 그늘이 빠진다). 이어서 `npm run check -- cars/yeoul`, `npm run look -- cars/yeoul`.
 
 # 여울을 손으로 고치기
 
