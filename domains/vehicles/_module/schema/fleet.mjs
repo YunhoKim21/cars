@@ -21,17 +21,17 @@ export function fleet(site, {verify=false}={}) {
     kinds[id] = {class:'board', name, size, share, shared, mass:empty, model, source:{title,author,authorUrl,licence,licenceUrl,url}, ...colours && {colours}};
     files.set(model,site.catalog.resolve(ref,'parked')); files.set(model.replace(/\.glb$/,'.json'),measured);
   }
-  for (const [id, own] of Object.entries(config.kinds)) { const {asset:ref, share, colours} = own; // colours: a kind's own, as those of a class are written
+  for (const [id, own] of Object.entries(config.kinds)) { if (own.of) continue; const {asset:ref, share, colours} = own; // colours: a kind's own, as those of a class are written
     if (!Number.isFinite(share) || share < 0 || !/^[a-z0-9_-]+$/.test(id)) throw Error('invalid fleet entry ' + id);
     const {asset:a} = site.catalog.get(ref);
     if (a.kind === 'ride') { small(id, a, ref, own); continue; }
     if (a.kind !== 'vehicle') throw Error(id + ' is not a vehicle');
     if (verify) site.catalog.verify(ref,{require:['driving','lod'],validate});
-    const {class:category, name, size, mass, placeholder, import:settings, driving:told} = a.data.config;
+    const {class:category, maker, name:line, year, size, mass, placeholder, import:settings, driving:told} = a.data.config, name = [maker, line].filter(Boolean).join(' '), of = maker && {maker, line, year}; // who makes it, what it is called and its model year stand apart (about.json); name is what is shown
     const model = 'models/' + id + '.glb';
     const {title,author,by,authorUrl,license:licence,licenseUrl:licenceUrl,url,via,changes} = a.source;
     const source = {title,author,by,authorUrl,licence,licenceUrl,url,via,changes};
-    kinds[id] = {class:category, name, size, share, mass, model, placeholder, source, import:settings, ...colours && {colours}};
+    kinds[id] = {class:category, name, ...of, size, share, mass, model, placeholder, source, import:settings, ...colours && {colours}};
     files.set(model,site.catalog.resolve(ref,'model'));
     const measured = site.catalog.resolve(ref,'measurements'), said = read(measured), driving = said.driving ?? told;
     if (driving) kinds[id].driving = driving; // the engine and the gearbox, when the file says them, or who gave the car (tools/contribute: about.json). runtime/driving.js
@@ -42,6 +42,11 @@ export function fleet(site, {verify=false}={}) {
       kinds[id].near = Object.fromEntries([['body','near'],['head','head'],['tail','tail']].map(([part,role]) => { const at = `models/${id}-${role}.glb`; files.set(at,site.catalog.resolve(ref,role)); return [part,at]; }));
     }
   }
+  // a variation (docs/variations.md): the car it is made of, under a name, a class and colours of its own, and what it wears over it. Its model, its engine and its sounds are that car's: whoever has read the one has the other
+  for (const [id, k] of Object.entries(config.kinds)) { if (!k.of) continue; const base = kinds[k.of]; if (!/^[a-z0-9_-]+$/.test(id) || !base || config.kinds[k.of].of || base.class === 'board') throw Error(`${id}: 바탕 차 ${k.of}가 없거나 바탕이 될 수 없습니다`); if (!Number.isFinite(k.share) || k.share < 0) throw Error('invalid fleet entry ' + id);
+    const { asset: a } = site.catalog.get(k.asset); if (a.kind !== 'variation') throw Error(id + ' is no variation'); if (verify) { site.catalog.verify(k.asset, { validate }); if (a.data.config.of !== k.of) throw Error(`${id}: ${a.data.config.of}에 맞춘 것입니다`); }
+    const { class: category, maker, name: line, year, colours } = a.data.config, name = [maker, line].filter(Boolean).join(' '), { title, author, by, authorUrl, license: licence, licenseUrl: licenceUrl, url, via, changes } = a.source, { colours: _, import: __, ...same } = base, own = k.colours ?? colours, worn = 'models/' + id + '.glb';
+    kinds[id] = { ...same, class: category, name, maker, line, year, share: k.share, of: k.of, worn, source: { title, author, by, authorUrl, licence, licenceUrl, url, via, changes }, ...own && { colours: own } }; files.set(worn, site.catalog.resolve(k.asset, 'model')); }
   for (const c of standing ?? []) if (!c.id || ![...(c.at ?? []), c.dir].every(Number.isFinite) || c.at?.length !== 2 || (c.kind && !kinds[c.kind])) throw Error('invalid standing car ' + c.id);
   const list = {_설명:notes._설명,version,frame,classes,kinds,standing,_earlier:notes._earlier};
   function file(name) {

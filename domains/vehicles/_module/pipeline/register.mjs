@@ -68,10 +68,10 @@ export async function importFleet(dir, domains, revision = '1') {
   return refs;
 }
 
-/** the cars of all regions: what a region does not name itself comes from here (core/site/everywhere.mjs), so that the same cars stand and drive wherever a page began */ const EVERYWHERE = path.resolve(import.meta.dirname,'../everywhere.json');
-/** a new revision counts for all regions at once. A kind that is new comes with the share its site gives it; the share of one that is there is not touched */
+/** the cars of all regions: what a region does not name itself comes from here (core/site/everywhere.mjs), so that the same cars stand and drive wherever a page began */ export const EVERYWHERE = path.resolve(import.meta.dirname,'../everywhere.json');
+/** a new revision counts for all regions at once. A kind that is new comes with the share its site gives it; the share of one that is there is not touched. of: a variation, the kind it is made of (variations.mjs) */
 export function everywhere(file,kinds) {
-  const list = read(file); for (const [id,{asset,share}] of Object.entries(kinds)) list.kinds[id] = {...list.kinds[id],asset,share:list.kinds[id]?.share ?? share};
+  const list = read(file); for (const [id,{of,asset,share}] of Object.entries(kinds)) list.kinds[id] = {...of && {of},...list.kinds[id],asset,share:list.kinds[id]?.share ?? share};
   if (!fs.readFileSync(file).equals(jsonBytes(list))) writeAtomic(file,jsonBytes(list));
 }
 // Import only the requested kinds and keep every other site's selection fixed. A site without a list of its own stays without: only the list for all regions gets the new revision. common: the list for all regions; none for a store of its own (a test, a trial)

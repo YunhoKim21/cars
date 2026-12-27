@@ -1,0 +1,30 @@
+{
+ "kind": "car",
+ "maker": "사이언스",
+ "name": "5 택시",
+ "year": 2020,
+ "made": {
+  "by": "dizytal-twin",
+  "url": "",
+  "with": [
+   "Claude Code",
+   "npm run vary"
+  ]
+ },
+ "licence": "CC-BY-4.0",
+ "source": [
+  {
+   "what": "상상",
+   "from": "흰색과 은색에 지붕의 등만 단 택시. 대전의 택시는 거의 이렇게 다닌다"
+  }
+ ],
+ "car": {
+  "of": "science/5",
+  "use": "taxi",
+  "wears": [
+   {
+    "sign": "TAXI"
+   }
+  ]
+ }
+}
