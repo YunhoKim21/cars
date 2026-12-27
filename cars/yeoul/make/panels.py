@@ -162,7 +162,7 @@ even3 = dense
 
 
 # ---- the levels of the game. step: longest side of a triangle; fine: how far an outline may leave its curve; sag: how far a triangle may leave the skin; bend: how far the slope may be off; turn: the same along an outline
-LEVELS = [dict(step=.34, fine=.0010, sag=.0027, bend=.09, turn=.10, rows='all', cells=(.043, .031)), dict(step=.8, fine=.006, sag=.012, bend=.22, turn=.26, rows='few'), dict(step=1.2, fine=.015, sag=.026, bend=np.inf, rows='')]
+LEVELS = [dict(step=.34, fine=.0010, sag=.0031, bend=.09, turn=.10, rows='all', cells=(.043, .031)), dict(step=.8, fine=.006, sag=.012, bend=.22, turn=.26, rows='few'), dict(step=1.2, fine=.015, sag=.026, bend=np.inf, rows='')]
 
 
 def lines_of(S, rows):
@@ -251,6 +251,7 @@ def build(S, level, drawn):
     if not whole: cut('marker', 'ring', r['mark'], 'rear', size=.018); cut('void', 'ring', r['slot'], 'rear', .012 * near)
     if near: wall('void', 'ring', r['slot'], .012, 'rear'); wall('trim', 'body', b['cowl'], .010, 'cowl')
     # ---- the openings in front and the lamps. Near by they are hollow; from afar their floors lie in the skin itself, on the same outlines, so that no gap is left round them, and what is in them lies `out` metres before it
+    over, rim = (.0012, .0045) if near else (-.006, 0)  # the clear cover of a lamp: with the skin; from afar before all that lies in it
     out = (0, .003, .006)[level]; hollow = R['net_F'].simplify(thin)
     if near:
         cut('void', 'ring', wider(r['grille'], .010) & nose_, 'front', .070, own=.004); wall('void', 'ring', r['grille'].simplify(.007), .070, 'front'); cut('void', 'ring', wider(r['net'], .010) & nose_, 'front', .070, own=.004); wall('void', 'ring', r['net'].simplify(.004), .070, 'front')
@@ -258,11 +259,13 @@ def build(S, level, drawn):
         cut('housing', 'ring', wider(r['head'], .004) & nose_, 'front', .042, piece='lamp', own=.004); wall('dark', 'ring', r['head'], .042, 'front', 'lamp')
     else: cut('void', 'ring', r['grille'], 'front'); cut('void', 'ring', r['net'], 'front'); cut('gloss', 'ring', r['corner_F'] if whole else r['corner_F'] - hollow, 'front'); cut('housing', 'ring', r['head'], 'front', piece='lamp')
     if level == 1: cut('void', 'ring', hollow, 'front')
+    if not whole: K.cover('ring', r['head'].simplify(thin), 'front', over, rim)
     if not whole: cut('gloss', 'ring', R['strut'], 'front', .004 if near else -out, own=thin); cut('silver', 'ring', R['fog'], 'front', .012 if near else -out, piece='lamp', own=thin)
     for h, name, band, foot in (('tail', 'side', 'red_out', 'turn_out'), ('tail_lid', 'lid', 'red_in', 'turn_in')):  # behind there is red glass in the skin itself, with the light let into it, and a hollow only where the lamp is clear
         if whole: cut('marker', 'ring', r[h], name, piece='lamp'); cut('light_tail', 'ring', R[band], name, -out, piece='lamp', own=thin); cut('light_rear_L', 'ring', R[foot], name, -out, piece='lamp', own=.004); continue
         clear = biggest(R[h + '_clear'].simplify(thin) & r[h]); strip = biggest(R[band].simplify(thin) - clear); foot = biggest(R[foot].simplify(thin) & r[h]); cut('marker', 'ring', r[h] - clear - strip - foot, name, piece='lamp'); cut('light_tail', 'ring', strip, name, piece='lamp'); cut('light_rear_L', 'ring', foot, name, piece='lamp'); cut('dark', 'ring', wider(clear, .003) & tail_ if near else clear, name, .021 * near, piece='lamp')
         if near: wall('gloss', 'ring', clear, .021, name, 'lamp')
+        K.cover('ring', clear, name, over, 0)
     for role, k, name, at in [('light_drl', 'day_in', 'front', .010), ('light_drl', 'day_out', 'front', .010), ('light_front_L', 'turn_F', 'front', .006)] + [('light_brake', 'wink0', 'side', .010)] + [('light_reverse', f'backing{i}', 'lid', .010) for i in range(2)] + ([] if whole else [('silver', 'cup_in', 'front', .014), ('silver', 'cup_out', 'front', .014)]) + ([('silver', 'edge_F', 'front', .012)] if near else []):
         if whole and k == 'backing1': continue
         cut(role, 'ring', R[k], name, at if near else -out, piece='lamp', own=thin * (.6 if near else 1), size=.010 if role == 'light_drl' else None)

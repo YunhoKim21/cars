@@ -328,7 +328,7 @@ def build(S, level, roof='paint', drawn=None):
     deep = (.030, .022, .010)[level]; thin = (.0010, .0026, .006)[level]
     for h, name in (('head', 'front'), ('tail', 'corner')):
         cut('dark', 'ring', r[h].buffer(.012) if whole else r[h], name, deep, piece='lamp')
-        if not whole: wall('dark', 'ring', r[h], deep, name, 'lamp')
+        if not whole: wall('dark', 'ring', r[h], deep, name, 'lamp'); K.cover('ring', r[h].simplify(thin), name, .001, 0 if level else .004)
     shine = [('low', 'head_low', 'front', .72), ('day', 'head_day', 'front', .25), ('band', 'tail_band', 'corner', .25), ('band', 'tail_loop', 'corner', .35), ('slat', 'tail_slat', 'corner', .6)] + ([] if whole else [('silver', 'head_ring', 'front', .55), ('high', 'head_high', 'front', .7)])
     for role, k, name, at in shine: cut(role, 'ring', R[k], name, deep * at, piece='lamp', own=thin)
     return K

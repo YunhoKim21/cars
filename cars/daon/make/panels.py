@@ -314,6 +314,7 @@ def build(S, level, roof='gloss', drawn=None):
     deep = (.030, .022, .008)[level]
     for n in lamps_f: cut('dark', 'ring', r[n], 'front', deep, piece='lamp'); (None if whole else wall('gloss', 'ring', r[n], deep, 'front', 'lamp'))
     for n in lamps_r: name = 'lid' if n.endswith('lid') else 'side'; cut('dark', 'ring', r[n], name, deep, piece='lamp'); (None if whole else wall('dark', 'ring', r[n], deep, name, 'lamp'))
+    for n in (*lamps_f, *lamps_r) if not whole else (): K.cover('ring', r[n].simplify(thin), 'front' if n in lamps_f else 'lid' if n.endswith('lid') else 'side', .001, 0 if level else .004)  # the clear covers
     for n in lamps_f:
         I = R['inner'][n]; beam = 'low' if n == 'headU' else 'high'
         if whole: cut(beam, 'ring', unary_union([I['eye0'], I['eye1']]).convex_hull, 'front', .003, piece='lamp', own=thin)

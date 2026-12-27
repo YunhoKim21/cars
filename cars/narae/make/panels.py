@@ -176,7 +176,7 @@ METAL = dict(body=['hood', 'fender', 'roof', 'lid', 'door', 'side', 'sill'], rin
 
 
 # ---- the levels of the game. step: longest side of a triangle; fine: how far an outline may leave its curve; sag: how far a triangle may leave the skin; bend: how far the slope may be off; turn: the same along an outline
-LEVELS = [dict(step=.34, fine=.0010, sag=.0027, bend=.108, turn=.13, rows='all', cells=(.052, .042)), dict(step=.8, fine=.005, sag=.012, bend=.30, turn=.36, rows='few'), dict(step=1.2, fine=.015, sag=.026, bend=np.inf, rows='')]
+LEVELS = [dict(step=.34, fine=.0010, sag=.0031, bend=.108, turn=.13, rows='all', cells=(.052, .042)), dict(step=.8, fine=.005, sag=.012, bend=.30, turn=.36, rows='few'), dict(step=1.2, fine=.015, sag=.026, bend=np.inf, rows='')]
 FEW = ('hood_outer', 'shoulder', 'bumper', 'lid_upper', 'door_upper')  # the folds that are still followed on the second level
 
 
@@ -284,6 +284,7 @@ def build(S, level, drawn):
             if k in r: cut('void', 'ring', r[k], 'front')
         cut('gloss', 'ring', r['corner'] if whole else r['corner'] - net, 'front'); cut('housing', 'ring', r['head'], 'front', piece='lamp')
         if not whole: cut('void', 'ring', net, 'front')
+    if not whole: K.cover('ring', r['head'].simplify(thin), 'front', *((.0012, .0045) if near else (-.006, 0)))  # the clear cover: with the skin; from afar before all that lies in the lamp
     for h, name, pieces in (('tail', 'side', [('light_tail', 'red_out'), ('light_rear_L', 'turn_out'), ('light_brake', 'stop_out')]), ('tail_lid', 'lid', [('light_tail', 'red_in'), ('light_rear_L', 'turn_in'), ('light_brake', 'stop_in'), ('light_reverse', 'backing')])):  # all of it is one smooth cover: what is lit lies in it
         if whole: cut('marker', 'ring', r[h], name, piece='lamp'); [cut(role, 'ring', R[k], name, -out, piece='lamp', own=.004) for role, k in pieces[:2]]; continue
         G = [(role, biggest(R[k].simplify(thin) & r[h])) for role, k in pieces]; cut('marker', 'ring', r[h] - unary_union([g for _, g in G]), name, piece='lamp'); [cut(role, 'ring', g, name, piece='lamp') for role, g in G]
