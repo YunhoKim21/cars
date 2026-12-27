@@ -30,7 +30,7 @@ const RED = [1, 0.05, 0.03], AMBER = [1, 0.36, 0.03], WHITE = [1, 0.93, 0.82], M
 const zone = (u0, u1, v0, v1) => [MID - 1 - u1, MID - 1 - u0, v0, v1];
 /** role (list.js ROLES), bit (any of them), unless (none of these), side (1 left, -1 right, 0 both), zone [u from, to, v from, to] (u counted from 0 at the outer end), colour, how bright by day and by night */
 export const signals = [
-  { role: 7, bit: LAMP.tail, side: 0, zone: zone(-1, 99, LOW, 9), colour: RED, day: 0.35, night: 2.2 },
+  { role: 7, bit: LAMP.tail, side: 0, zone: zone(-1, 99, LOW, 2), colour: RED, day: 0.35, night: 2.2 }, // not the third brake lamp, high above the cluster: it burns for the brake alone
   { role: 7, bit: LAMP.brake, side: 0, zone: zone(-1, 99, LOW, 99), colour: RED, day: 2.6, night: 5 },
   { role: 7, bit: LAMP.reverse, side: 0, zone: zone(0.6, 1.02, -0.5, LOW), colour: WHITE, day: 2, night: 4 },
   { role: 6, bit: LAMP.tail, side: 0, zone: zone(0.2, 99, -9, 9), colour: WHITE, day: 0, night: 6 },

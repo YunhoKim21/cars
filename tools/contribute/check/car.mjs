@@ -25,6 +25,7 @@ const ADVICE = [
   [/_LOD|MSFT_lod/, `body 노드의 extensions.MSFT_lod.ids에 body.LOD1, body.LOD2, body.LOD3 노드 셋을 적으세요. ${CONTRACT}의 "단계와 예산".`],
   [/역할 .*모름/, `재질의 extras.role을 약속에 있는 역할로 적으세요. ${CONTRACT}의 "재질은 역할" 표.`],
   [/삼각형 \d+ >/, '그 단계를 같은 윤곽선에서 더 성기게 다시 뽑으세요. 완성한 메시를 줄이지 마세요. 작은 부품(볼트, 그릴의 살, 안쪽 면)부터 LOD1에서 뺍니다.'],
+  [/의 빛이 .*에서 나오/, '빛은 그 등의 켜지는 면에서 나와야 합니다. 역할을 준 등(low, reverse 따위)은 게임이 면에서 스스로 찾고, light_<이름> 등은 json의 glare[].at과 ahead.at을 위의 자리로 고치세요. 등을 옮겼으면 이 값도 다시 잽니다: node domains/vehicles/_module/pipeline/shining.mjs cars/<이름>/<이름>.glb'],
   [/겹친 면/, '두 부품의 면이 1.5 mm 안에 나란히 있어 번쩍거립니다. 하나를 3 mm 띄우거나 아래 깔린 면을 지우세요.'],
   [/법선/, '넓이가 0인 삼각형이나 겹친 점에서 나온 0인 법선입니다. 넓이가 없는 삼각형을 지우고 법선을 다시 계산해 길이를 1로 맞추세요. 그대로 두면 그 자리가 새까맣게 그려집니다.'],
   [/부분의 번호|부분 번호/, `메시 조각의 extras.pieces [[번호, 삼각형 수], …]의 합이 삼각형 수와 같아야 합니다. ${CONTRACT}의 "떨어질 수 있는 부분".`],
@@ -75,6 +76,7 @@ export async function examine({ name, dir, about, files: there = [], path: place
   // the contract, by its own checker
   const p = spawnSync(process.execPath, [CHECKER, glb], { cwd: root, encoding: 'utf8', env: { ...process.env, GOOSE_SITE: fs.existsSync(path.join(root, 'site.json')) ? root : process.env.GOOSE_SITE ?? path.join(root, 'sites/kaist') } }), out = p.stdout + ''; let told = told0.length;
   for (const m of out.matchAll(/^ {2}틀림 [^:]*: (.*)$/gm)) { if (told0.some(f => m[1].startsWith(f.what))) continue; /* said above, in the same words */ told++; bad('contract', m[1], ADVICE.find(([re]) => re.test(m[1]))?.[1] ?? `${CONTRACT}에서 이 말을 찾아보세요.`); }
+  for (const m of out.matchAll(/^ {2}경고 [^:]*: (.*)$/gm)) warn('contract', m[1], ADVICE.find(([re]) => re.test(m[1]))?.[1] ?? '고치는 편이 낫습니다. 그대로도 보낼 수 있습니다.');
   if (p.status && !told) bad('contract', '약속의 검사기가 끝까지 가지 못했습니다: ' + (p.stderr.match(/^\w*Error.*$/m)?.[0] ?? '까닭을 모름'), `파일의 꼴이 본보기와 크게 다릅니다. cars/dotori/dotori.glb과 노드 이름, 메시, 재질을 견주어 보세요. ${CONTRACT}`); facts.contract = out.split('\n').find(l => l.startsWith(name + ':'))?.slice(name.length + 2);
   facts.line = `삼각형 ${facts.triangles.join('/')}${facts.near ? `, 바로 앞 ${facts.near}` : ''}, ${(facts.bytes / MB).toFixed(1)} MB`; if (about && LICENCES[about.licence] && !tell.has('values', 'glb', 'doors', 'contract', 'triangles')) rehearse(dir, name, about, info, bad);
 }
