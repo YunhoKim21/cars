@@ -1,6 +1,6 @@
 # 차 소리의 출처
 
-`runtime/sound.js`가 쓰는 녹음 42개 가운데 `road`와 `dirt`는 2026-12-24부터 쓰지 않는다. 노면과 바람 소리(`noise-*.ogg`)와 배기의 터짐(`pop-*.ogg`)은 우리가 계산으로 만든 것이라 출처가 없다(`pipeline/noises.mjs`, `pipeline/pops.mjs`, `core/sound/noise.js`). 배포할 때 이 문서를 함께 둔다.
+`runtime/sound.js`가 쓰는 녹음 42개 가운데 `road`와 `dirt`는 2026-12-24부터 쓰지 않는다. 노면과 바람 소리(`noise-*.ogg`)와 배기의 터짐(`pop-*.ogg`)은 우리가 계산으로 만든 것이라 출처가 없다(`pipeline/noises.mjs`, `pipeline/pops.mjs`, `core/sound/noise.js`). 지나가는 차의 두 소리(`pass-three.ogg`, `pass-diesel.ogg`)와 녹음이 없는 차의 엔진 소리는 엔진의 값에서 계산했다(`pipeline/engine`). 계산에 쓴 engine-sim(AngeTheGreat, MIT)은 만들 때만 돌고 게임에는 들어가지 않는다. 배포할 때 이 문서를 함께 둔다.
 
 ## 엔진: `i4-{es,ex}-*.ogg`
 

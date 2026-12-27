@@ -113,5 +113,204 @@
    "depth": 0.045
   },
   "source": "diode"
+ },
+ "engine": [
+  {
+   "file": "engine-700-off.ogg",
+   "rpm": 700,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "engine-700-on.ogg",
+   "rpm": 700,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "engine-1190-off.ogg",
+   "rpm": 1190,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "engine-1190-on.ogg",
+   "rpm": 1190,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "engine-2060-off.ogg",
+   "rpm": 2060,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "engine-2060-on.ogg",
+   "rpm": 2060,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "engine-3570-off.ogg",
+   "rpm": 3570,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "engine-3570-on.ogg",
+   "rpm": 3570,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "engine-6180-off.ogg",
+   "rpm": 6180,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "engine-6180-on.ogg",
+   "rpm": 6180,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "exhaust-700.ogg",
+   "rpm": 700,
+   "load": 1,
+   "from": "exhaust"
+  },
+  {
+   "file": "exhaust-1190.ogg",
+   "rpm": 1190,
+   "load": 1,
+   "from": "exhaust"
+  },
+  {
+   "file": "exhaust-2060.ogg",
+   "rpm": 2060,
+   "load": 1,
+   "from": "exhaust"
+  },
+  {
+   "file": "exhaust-3570.ogg",
+   "rpm": 3570,
+   "load": 1,
+   "from": "exhaust"
+  },
+  {
+   "file": "exhaust-6180.ogg",
+   "rpm": 6180,
+   "load": 1,
+   "from": "exhaust"
+  }
+ ],
+ "levels": {
+  "engine-700-off.ogg": {
+   "loud": 0.05775,
+   "seconds": 1.886,
+   "jump": 0.055,
+   "gap": 0,
+   "of": "387430e645d739f7"
+  },
+  "engine-700-on.ogg": {
+   "loud": 0.09301,
+   "seconds": 1.886,
+   "jump": 0.28,
+   "gap": 0,
+   "of": "034eb5011dc53de0"
+  },
+  "engine-1190-off.ogg": {
+   "loud": 0.05851,
+   "seconds": 1.916,
+   "jump": 0.14,
+   "gap": 0,
+   "of": "0de7ad7ed9f3e55c"
+  },
+  "engine-1190-on.ogg": {
+   "loud": 0.05095,
+   "seconds": 1.916,
+   "jump": 0.0056,
+   "gap": 0,
+   "of": "c050065c9654d7b8"
+  },
+  "engine-2060-off.ogg": {
+   "loud": 0.05638,
+   "seconds": 1.981,
+   "jump": 0.16,
+   "gap": 0,
+   "of": "baa0c056c63f14a0"
+  },
+  "engine-2060-on.ogg": {
+   "loud": 0.05882,
+   "seconds": 1.981,
+   "jump": 0.11,
+   "gap": 0,
+   "of": "bde8caf09d71733f"
+  },
+  "engine-3570-off.ogg": {
+   "loud": 0.0591,
+   "seconds": 1.95,
+   "jump": 0.36,
+   "gap": 0,
+   "of": "c91f3e8c7009e56d"
+  },
+  "engine-3570-on.ogg": {
+   "loud": 0.06214,
+   "seconds": 1.95,
+   "jump": 0.39,
+   "gap": 0,
+   "of": "f5eb7c73aa682e93"
+  },
+  "engine-6180-off.ogg": {
+   "loud": 0.05273,
+   "seconds": 1.981,
+   "jump": 0.066,
+   "gap": 0,
+   "of": "4fb25c89675ec5a1"
+  },
+  "engine-6180-on.ogg": {
+   "loud": 0.06253,
+   "seconds": 1.981,
+   "jump": 0.25,
+   "gap": 0,
+   "of": "10c69ccae9f8b9c1"
+  },
+  "exhaust-700.ogg": {
+   "loud": 0.04014,
+   "seconds": 1.886,
+   "jump": 0.4,
+   "gap": 0,
+   "of": "917b55b58380f6c9"
+  },
+  "exhaust-1190.ogg": {
+   "loud": 0.02939,
+   "seconds": 1.916,
+   "jump": 0.32,
+   "gap": 0,
+   "of": "90a01115702757b9"
+  },
+  "exhaust-2060.ogg": {
+   "loud": 0.04421,
+   "seconds": 1.981,
+   "jump": 0.21,
+   "gap": 0,
+   "of": "2b3880bc7290c57f"
+  },
+  "exhaust-3570.ogg": {
+   "loud": 0.04167,
+   "seconds": 1.95,
+   "jump": 0.057,
+   "gap": 0,
+   "of": "e04c3c53ca292bee"
+  },
+  "exhaust-6180.ogg": {
+   "loud": 0.05578,
+   "seconds": 1.981,
+   "jump": 0.34,
+   "gap": 0,
+   "of": "18ba859727841601"
+  }
  }
 }

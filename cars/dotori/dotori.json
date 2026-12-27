@@ -176,12 +176,12 @@
  "controls": [
   {
    "name": "wing",
-   "says": "\ub4b7\ub0a0\uac1c",
+   "says": "뒷날개",
    "kind": "switch"
   },
   {
    "name": "glow",
-   "says": "\ubc14\ub2e5 \ub4f1",
+   "says": "바닥 등",
    "kind": "switch"
   }
  ],
@@ -190,7 +190,7 @@
    "name": "wing",
    "on": "trunk",
    "at": [
-    0.0,
+    0,
     1.3896,
     -1.3139
    ],
@@ -287,7 +287,7 @@
    },
    "flow": {
     "from": [
-     0.0,
+     0,
      1.345,
      -1.4769
     ],
@@ -326,7 +326,7 @@
    },
    "flow": {
     "from": [
-     0.0,
+     0,
      1.345,
      -1.4769
     ],
@@ -446,7 +446,7 @@
    "side": "centre",
    "row": "hood",
    "at": [
-    0.0,
+    0,
     0.985,
     0.8831
    ],
@@ -461,12 +461,12 @@
    ],
    "grips": {
     "out": [
-     0.0,
+     0,
      0.765,
      1.7381
     ],
     "in": [
-     0.0,
+     0,
      0.745,
      1.6981
     ]
@@ -477,7 +477,7 @@
    "side": "centre",
    "row": "trunk",
    "at": [
-    0.0,
+    0,
     1.412,
     -1.3099
    ],
@@ -492,12 +492,12 @@
    ],
    "grips": {
     "out": [
-     0.0,
+     0,
      0.625,
      -1.7869
     ],
     "in": [
-     0.0,
+     0,
      0.61,
      -1.7419
     ]
@@ -648,5 +648,139 @@
   "lod1": 5976,
   "lod2": 1940,
   "lod3": 98
+ },
+ "engine": [
+  {
+   "file": "motor-700-off.ogg",
+   "rpm": 700,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-700-on.ogg",
+   "rpm": 700,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "motor-2000-off.ogg",
+   "rpm": 2000,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-2000-on.ogg",
+   "rpm": 2000,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "motor-3300-off.ogg",
+   "rpm": 3300,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-3300-on.ogg",
+   "rpm": 3300,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "motor-6270-off.ogg",
+   "rpm": 6270,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-6270-on.ogg",
+   "rpm": 6270,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "motor-9900-off.ogg",
+   "rpm": 9900,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-9900-on.ogg",
+   "rpm": 9900,
+   "load": 1,
+   "from": "engine"
+  }
+ ],
+ "levels": {
+  "motor-700-off.ogg": {
+   "loud": 0.05691,
+   "seconds": 1.714,
+   "jump": 0.27,
+   "gap": 0,
+   "of": "a9bbc9977eee97b9"
+  },
+  "motor-700-on.ogg": {
+   "loud": 0.05701,
+   "seconds": 1.714,
+   "jump": 0.095,
+   "gap": 0,
+   "of": "b84b05326a57b2cd"
+  },
+  "motor-2000-off.ogg": {
+   "loud": 0.08271,
+   "seconds": 1.71,
+   "jump": 0.26,
+   "gap": 0,
+   "of": "a5200236dbb57b16"
+  },
+  "motor-2000-on.ogg": {
+   "loud": 0.0795,
+   "seconds": 1.71,
+   "jump": 0.18,
+   "gap": 0,
+   "of": "93bed342811104d1"
+  },
+  "motor-3300-off.ogg": {
+   "loud": 0.1036,
+   "seconds": 1.709,
+   "jump": 0.077,
+   "gap": 0,
+   "of": "71089ea5d265830c"
+  },
+  "motor-3300-on.ogg": {
+   "loud": 0.1006,
+   "seconds": 1.709,
+   "jump": 0.0045,
+   "gap": 0,
+   "of": "340723ca0b5b252d"
+  },
+  "motor-6270-off.ogg": {
+   "loud": 0.1099,
+   "seconds": 1.703,
+   "jump": 0.043,
+   "gap": 0,
+   "of": "8a83696f7ccb816f"
+  },
+  "motor-6270-on.ogg": {
+   "loud": 0.1079,
+   "seconds": 1.703,
+   "jump": 0.025,
+   "gap": 0,
+   "of": "0ae4c06a8ef83012"
+  },
+  "motor-9900-off.ogg": {
+   "loud": 0.114,
+   "seconds": 1.703,
+   "jump": 0.02,
+   "gap": 0,
+   "of": "dbc542268446f09e"
+  },
+  "motor-9900-on.ogg": {
+   "loud": 0.1141,
+   "seconds": 1.703,
+   "jump": 0.2,
+   "gap": 0,
+   "of": "41b5002024bfbc16"
+  }
  }
 }

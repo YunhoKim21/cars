@@ -37,7 +37,59 @@
    "final": 10.65,
    "drag": 0.29,
    "frontShare": 0.5,
-   "electric": true
+   "electric": true,
+   "motor": {
+    "poles": 8,
+    "teeth": 23,
+    "hum": [
+     196,
+     294,
+     392,
+     587
+    ]
+   }
+  },
+  "sounds": {
+   "motor-700-off.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-700-on.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-2000-off.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-2000-on.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-4500-off.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-4500-on.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-8550-off.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-8550-on.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-13500-off.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "motor-13500-on.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   }
   }
  }
 }

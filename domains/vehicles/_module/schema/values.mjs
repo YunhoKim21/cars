@@ -6,6 +6,7 @@ import { clustersOf } from './clusters.mjs';
 import { exhaustsOf } from './exhausts.mjs';
 import { jointsOf } from './joints.mjs';
 import { lightsOf } from './lights.mjs';
+import { motorOf } from './motor.mjs';
 import { soundsOf } from './sounds.mjs';
 const num = v => typeof v === 'number' && Number.isFinite(v), within = (v, [a, b]) => num(v) && v >= a && v <= b, list = v => Array.isArray(v), three = v => list(v) && v.length === 3 && v.every(num), round = v => +v.toFixed(3);
 /** names that a thing may have, each with what it must be: [test, in words] */
@@ -14,7 +15,7 @@ const WHEEL = { name: [v => /^wheel_\w{1,16}$/.test(v), 'wheel_로 시작하는 
 const SPRING = { hz: range(.5, 8, 'Hz'), damping: range(.05, 2), rises: range(.01, 1, 'm') };
 const GRIP = { dry: [.4, 2.2], loose: [.2, 1.2] };
 const DRIVING = { powerKw: range(2, 2000), torqueNm: range(5, 20000), redline: range(1000, 25000), idle: range(1, 1500), reverse: range(.5, 30), final: range(.8, 30), drag: range(.1, 2), frontShare: range(.2, .8), gears: [v => list(v) && v.length > 0 && v.every((g, i) => g > 0 && !(i && g >= v[i - 1])), '1단부터 차례로 작아지는 기어비'], electric: flag, down: [v => v && typeof v === 'object' && !list(v) && within(v.area, [0, 12]) && within(v.front, [0, 1]) && Object.keys(v).length === 2, '{ "area": 누르는 힘의 넓이 0~12 m², "front": 앞 축의 몫 0~1 }'], torque: [v => list(v) && v.length > 1 && v.every((q, i) => list(q) && q.length === 2 && q.every(num) && q[0] >= 0 && q[1] >= 0 && !(i && q[0] <= v[i - 1][0])), '회전수가 커지는 차례의 [[rpm, Nm], …], 둘 이상'], centre: place,
-  locks: range(0, 1), abs: flag, stable: flag, gearbox: [v => v === 'auto' || v === 'manual', '"auto"나 "manual"'], limiter: range(4, 40, 'Hz'), grip: [v => v && typeof v === 'object' && !list(v) && Object.keys(v).length > 0 && Object.entries(v).every(([k, x]) => k in GRIP && within(x, GRIP[k])), '{ "dry": 마른 길 0.4~2.2, "loose": 풀밭과 자갈 0.2~1.2 }. 보통 타이어는 0.95와 0.5'] };
+  locks: range(0, 1), abs: flag, stable: flag, gearbox: [v => v === 'auto' || v === 'manual', '"auto"나 "manual"'], limiter: range(4, 40, 'Hz'), motor: [v => v !== null && typeof v === 'object', '엔진의 소리를 만드는 값. docs/values.md 27-2'], grip: [v => v && typeof v === 'object' && !list(v) && Object.keys(v).length > 0 && Object.entries(v).every(([k, x]) => k in GRIP && within(x, GRIP[k])), '{ "dry": 마른 길 0.4~2.2, "loose": 풀밭과 자갈 0.2~1.2 }. 보통 타이어는 0.95와 0.5'] };
 /** what may be asked for: a thing of the game itself is not made here, it is asked for in words (the form of a pull request has a place for it) */
 const ASK = 'PR의 "게임에 바라는 것"에 글로 적으세요.';
 /** the names docs/values.md has settled and the game does not read yet. One moves up from here when it does */
@@ -53,6 +54,7 @@ function driving(v, say) {
   if (!v || typeof v !== 'object') return say('driving이 없음 (엔진, 기어, 공기저항)', 'about.json의 car.driving에 적습니다.'); let well = true; const bad = (what, fix) => { well = false; say(what, fix); };
   if (v.grip?.wet !== undefined) { later('driving.grip.wet', bad); return false; }
   told(v, DRIVING, ['redline', 'idle', 'gears', 'reverse', 'final', 'drag', ...(v.torque ? [] : ['powerKw', 'torqueNm']), ...(v.centre ? [] : ['frontShare'])], 'driving.', bad); if (!well) return false;
+  if (v.motor !== undefined && !motorOf(v.motor, !!v.electric, say)) well = false;
   if (v.torque) { const end = v.torque.at(-1)[0]; if (v.torque[0][0] > v.idle * 1.5 || end < v.redline * .7) bad(`driving.torque가 ${v.torque[0][0]}~${end} rpm만 말합니다`, `공회전 ${v.idle}에서 최고 회전 ${v.redline}까지 적으세요. 그 밖은 끝 값을 씁니다.`); }
   else { const end = v.powerKw * 1000 / (v.torqueNm * v.redline * Math.PI / 30); if (end < .2 || !v.electric && end > 1.15) bad(`driving: 최고 회전에서 남는 힘이 최대 토크의 ${end.toFixed(2)}배입니다`, '출력, 토크, 회전수 가운데 하나가 맞지 않습니다.'); }
   return well;

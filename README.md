@@ -12,7 +12,7 @@
 
 ## 새 컴퓨터에서 시작하기
 
-깔 것은 넷입니다: [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22 이상, [uv](https://docs.astral.sh/uv/)(파이썬을 알아서 받아 줍니다), Chrome이나 Edge. Blender는 없어도 됩니다.
+깔 것은 넷입니다: [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22 이상, [uv](https://docs.astral.sh/uv/)(파이썬을 알아서 받아 줍니다), Chrome이나 Edge. Blender는 없어도 됩니다. 엔진 소리를 만들 때만 ffmpeg이 더 있어야 합니다(`winget install Gyan.FFmpeg`, `brew install ffmpeg`).
 
 ```
 winget install Git.Git OpenJS.NodeJS.LTS astral-sh.uv      Windows

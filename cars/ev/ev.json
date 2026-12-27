@@ -138,5 +138,139 @@
    ]
   },
   "source": "diode"
+ },
+ "engine": [
+  {
+   "file": "motor-700-off.ogg",
+   "rpm": 700,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-700-on.ogg",
+   "rpm": 700,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "motor-2000-off.ogg",
+   "rpm": 2000,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-2000-on.ogg",
+   "rpm": 2000,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "motor-4500-off.ogg",
+   "rpm": 4500,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-4500-on.ogg",
+   "rpm": 4500,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "motor-8550-off.ogg",
+   "rpm": 8550,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-8550-on.ogg",
+   "rpm": 8550,
+   "load": 1,
+   "from": "engine"
+  },
+  {
+   "file": "motor-13500-off.ogg",
+   "rpm": 13500,
+   "load": 0,
+   "from": "engine"
+  },
+  {
+   "file": "motor-13500-on.ogg",
+   "rpm": 13500,
+   "load": 1,
+   "from": "engine"
+  }
+ ],
+ "levels": {
+  "motor-700-off.ogg": {
+   "loud": 0.05239,
+   "seconds": 1.714,
+   "jump": 0.15,
+   "gap": 0,
+   "of": "94910e89ec7fa21c"
+  },
+  "motor-700-on.ogg": {
+   "loud": 0.05289,
+   "seconds": 1.714,
+   "jump": 0.13,
+   "gap": 0,
+   "of": "c1186f2496ef0874"
+  },
+  "motor-2000-off.ogg": {
+   "loud": 0.08371,
+   "seconds": 1.71,
+   "jump": 0.03,
+   "gap": 0,
+   "of": "5732b282449fcd6a"
+  },
+  "motor-2000-on.ogg": {
+   "loud": 0.08721,
+   "seconds": 1.71,
+   "jump": 0.13,
+   "gap": 0,
+   "of": "80e9f6b4060d0d1b"
+  },
+  "motor-4500-off.ogg": {
+   "loud": 0.1119,
+   "seconds": 1.707,
+   "jump": 0.02,
+   "gap": 0,
+   "of": "dfbd327afaeed812"
+  },
+  "motor-4500-on.ogg": {
+   "loud": 0.1132,
+   "seconds": 1.707,
+   "jump": 0.054,
+   "gap": 0,
+   "of": "6b41615f9fe70852"
+  },
+  "motor-8550-off.ogg": {
+   "loud": 0.1232,
+   "seconds": 1.698,
+   "jump": 0.28,
+   "gap": 0,
+   "of": "aa19251fccd13ab4"
+  },
+  "motor-8550-on.ogg": {
+   "loud": 0.123,
+   "seconds": 1.698,
+   "jump": 0.01,
+   "gap": 0,
+   "of": "bcb1bb48e619dea5"
+  },
+  "motor-13500-off.ogg": {
+   "loud": 0.1314,
+   "seconds": 1.702,
+   "jump": 0.13,
+   "gap": 0,
+   "of": "725e6d6d83c167ef"
+  },
+  "motor-13500-on.ogg": {
+   "loud": 0.132,
+   "seconds": 1.702,
+   "jump": 0.13,
+   "gap": 0,
+   "of": "fb97431e2eb2bbac"
+  }
  }
 }

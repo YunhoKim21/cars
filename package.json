@@ -12,7 +12,8 @@
   "start": "node tools/contribute/serve.mjs",
   "check": "node tools/contribute/check.mjs",
   "look": "node tools/contribute/look.mjs",
-  "sounds": "node tools/contribute/sounds.mjs"
+  "sounds": "node tools/contribute/sounds.mjs",
+  "engine": "node tools/contribute/engine.mjs"
  },
  "dependencies": {
   "ajv": "8.20.0",
