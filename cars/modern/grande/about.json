@@ -3,6 +3,9 @@
  "maker": "모던",
  "name": "그란데",
  "year": 2023,
+ "tags": ["large", "sedan"],
+ "says": "앞바퀴로 굴리는 준대형 세단이다. 2.5리터 4기통 엔진을 얹었다.",
+ "was": ["haneul"],
  "made": {
   "by": "dizytal-twin",
   "url": "",

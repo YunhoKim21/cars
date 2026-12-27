@@ -1,11 +1,11 @@
 // about.json: who made a thing, from what and under which terms. The same file, with the same fields, for every kind; what only its kind needs, and stands nowhere else, stands under the name of the kind ("car": { driving }; kinds.mjs `own`).
-//   { kind, [maker, year: of a kind that stands in the folders of its makers], name, made: { by, url, with: [] }, licence, source: [{ what, from | title, author, licence, url }], changed: [[part, how]], <kind>: { ... } }
+//   { kind, [maker, year, says, was, tags: of a kind that stands in the folders of its makers; the last three may be left out], name, made: { by, url, with: [] }, licence, source: [{ what, from | title, author, licence, url }], changed: [[part, how]], <kind>: { ... } }
 //   paper(thing, tell)     looks at the common fields      words(thing, text, tell)  at names that are not ours, in `text`: whatever the thing carries inside
 //   asReal(about)         made like the real one and not altered yet (changed: []): it may stand in the garage, the game takes it once it is altered (../accept.mjs)
 //   still(about, kind)    of what was made after something real: the parts that carry its looks and have not been altered
 //   creditOf(about, base)  the source as the game's lists have it (domains/vehicles/_module/schema/fleet.mjs); base: about.json of the car a variation is made of, whose maker is named with it
-import fs from 'node:fs'; import { KINDS } from './kinds.mjs'; import { titleOf } from '../../../domains/vehicles/_module/runtime/names.js';
-export const LICENCES = { 'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/', MIT: 'https://opensource.org/license/mit' }, WHAT = ['치수', '모양', '모델', '도구', '규칙', '상상'], USUAL = ['CC0-1.0', 'CC-BY-4.0'];
+import fs from 'node:fs'; import { KINDS } from './kinds.mjs'; import { titleOf } from '../../../domains/vehicles/_module/runtime/names.js'; import { missing, TAGS, TOLD } from '../../../domains/vehicles/_module/runtime/tags.js'; import { strangers } from '../../../core/entity/tags.js';
+export const LICENCES = { 'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/', MIT: 'https://opensource.org/license/mit' }, WHAT = ['치수', '모양', '모델', '도구', '규칙', '상상'], USUAL = ['CC0-1.0', 'CC-BY-4.0'], SAYS = [10, 160];
 const WORDS = JSON.parse(fs.readFileSync(new URL('./words.json', import.meta.url), 'utf8')), text = v => typeof v === 'string' && v.trim().length > 0;
 /** a car made of another one here (variation.mjs): its shape is that car's, so nothing is asked of its shape */ const varied = about => !!about?.car && Object.hasOwn(Object(about.car), 'of');
 export const asReal = about => !varied(about) && Array.isArray(about?.changed) && !about.changed.length;
@@ -22,6 +22,12 @@ export function paper({ kind, about }, { bad, warn }) {
   if (K.makers) {
     if (!text(about.maker) || about.maker.length > 16) say('maker(제조사)가 없거나 너무 깁니다', '우리가 지은 제조사의 이름을 16자 안으로 적으세요. 예: "maker": "모던", "name": "안단테". name에는 차 이름만 적습니다.'); else if (text(about.name) && about.name.startsWith(about.maker)) say(`name에 제조사의 이름이 들어 있습니다: ${about.name}`, 'name에는 차 이름만 적으세요. 화면에는 maker와 name을 이어서 적습니다.');
     if (about.year !== null && !(Number.isInteger(about.year) && about.year >= 1886 && about.year <= 2100)) say(`year(연식)가 ${about.year === undefined ? '없습니다' : `"${about.year}"입니다`}`, '네 자리 해를 적으세요. 실제 차의 치수나 모양을 따랐으면 그 차의 연식, 상상으로 지었으면 지은 해, 알 수 없으면 null입니다. 예: "year": 2020');
+    // for the book of cars (도감): a line or two, and the folders it stood in before, so that what somebody has collected still finds it
+    if (about.says !== undefined && !(text(about.says) && about.says.length >= SAYS[0] && about.says.length <= SAYS[1] && !/[\n<>]/.test(about.says))) say(`says(도감의 글)가 ${text(about.says) ? `${about.says.length}자이거나 줄이 나뉘어 있습니다` : '비어 있습니다'}`, `어떤 차인지 사실만 적은 한두 문장을 ${SAYS[0]}자에서 ${SAYS[1]}자로, 줄을 나누지 않고 적으세요. 아직 없으면 그 칸을 뺍니다.`);
+    if (about.was !== undefined && !(Array.isArray(about.was) && about.was.every(w => typeof w === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(w)) && new Set(about.was).size === about.was.length)) say('was(예전 폴더 이름)의 꼴이 다릅니다', '예전 폴더를 <제조사>-<차>로 하나씩 적으세요. 예: "was": ["modern-old"]. 폴더를 옮긴 적이 없으면 그 칸을 뺍니다.');
+    // what the car is, by the table of the game: what its values tell already is not written a second time
+    if (about.tags !== undefined) { const T = Array.isArray(about.tags) ? about.tags : null, odd = strangers(TAGS, about.tags), told = (T ?? []).filter(id => TOLD.includes(id)); if (odd.length) say(`tags(태그): ${odd.join(', ')}`, `안내서의 태그 표에 있는 ID만 적으세요: ${Object.keys(TAGS).filter(id => !TOLD.includes(id)).join(', ')}. 맞는 것이 없으면 빼고 PR의 "게임에 바라는 것"에 글로 적으세요.`); if (told.length) say(`tags(태그)에 게임이 스스로 아는 것이 있습니다: ${told.map(id => `${id}(${TAGS[id].name})`).join(', ')}`, '빼세요. 택시와 경찰은 쓰임(use)에서, 동력은 car.driving에서 나옵니다.'); }
+    if (!varied(about)) for (const [of, n] of missing(Array.isArray(about.tags) ? about.tags : [])) { const may = Object.entries(TAGS).filter(([, t]) => t.of === of).map(([id, t]) => `${id}(${t.name})`).join(', '); if (n) say(`tags(태그)에 ${of}: ${n}개가 적혀 있습니다`, `하나만 적으세요: ${may}`); else warn('about.json', `tags(태그)에 빠진 것: ${of}`, `하나를 고르세요: ${may}. 맞는 것이 없으면 그대로 두고 PR에 적으세요.`); }
   }
   if (!text(about.made?.by)) say('made.by(만든 사람)가 없습니다', '이름이나 별명, GitHub 아이디 가운데 공개해도 되는 것을 적으세요. 게임의 만든 이 목록에 이대로 나옵니다.');
   // these become links on the page of sources, for everybody who plays
@@ -46,8 +52,8 @@ export function paper({ kind, about }, { bad, warn }) {
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), anyOf = L => new RegExp(L.map(w => /^[\x20-\x7e]+$/.test(w) ? `(?<![a-z0-9])${escape(w)}(?![a-z0-9])` : escape(w)).join('|'), 'gi'), MARKS = anyOf([...WORDS.makers, ...WORDS.models]), NAMES = anyOf([...WORDS.makers, ...WORDS.models, ...WORDS.name]);
 const PLATE = /(?<!\d)\d{2,3}\s?[가-힣]\s?\d{4}(?!\d)/g, HOME = /[A-Za-z]:[\\/]+Users[\\/]|\/(?:home|Users)\/\w|[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
 export function words({ in: name, about }, inside, { bad }) {
-  const hits = [...new Set([...(inside.replace(/_/g, ' ').match(MARKS) ?? []), ...(`${name.replace(/[-/]/g, ' ')} ${titleOf(about)}`.match(NAMES) ?? [])])];
-  if (hits.length) bad('names', `실제 상표나 제품의 이름이 들어 있습니다: ${hits.join(', ')}`, 'about.json의 maker와 name, 폴더 이름, 파일 속의 노드·메시·재질 이름에서 빼고 우리가 지은 이름으로 바꾸세요. 무엇의 치수를 따랐는지는 about.json의 source에 적어도 됩니다.');
+  const hits = [...new Set([...(`${inside.replace(/_/g, ' ')} ${text(about?.says) ? about.says : ''}`.match(MARKS) ?? []), ...(`${name.replace(/[-/]/g, ' ')} ${titleOf(about)}`.match(NAMES) ?? [])])];
+  if (hits.length) bad('names', `실제 상표나 제품의 이름이 들어 있습니다: ${hits.join(', ')}`, 'about.json의 maker, name, says, 폴더 이름, 파일 속의 노드·메시·재질 이름에서 빼고 우리가 지은 이름으로 바꾸세요. 무엇의 치수를 따랐는지는 about.json의 source에 적어도 됩니다.');
   const plates = [...new Set((inside + titleOf(about)).match(PLATE) ?? [])]; if (plates.length) bad('plate', `번호판의 글자로 보이는 것이 있습니다: ${plates.join(', ')}`, '번호는 게임이 씁니다. plate 역할의 빈 판(520 × 110 mm)만 두세요.');
   if (HOME.test(inside + JSON.stringify(about ?? ''))) bad('private', '전자 우편이나 컴퓨터의 폴더 경로가 들어 있습니다', '파일의 extras, 노드 이름, json, about.json에서 그것을 빼세요. 공개 저장소에 올라가면 누구나 봅니다.');
 }

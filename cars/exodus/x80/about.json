@@ -3,6 +3,9 @@
   "maker": "엑소더스",
   "name": "X80",
   "year": 2021,
+  "tags": ["large", "sedan"],
+  "says": "뒷바퀴로 굴리는 준대형 세단이다. 앞등과 뒷등이 위아래 두 줄로 나뉘어 있다.",
+  "was": ["daon"],
   "made": {
     "by": "YunhoKim21",
     "url": "https://github.com/YunhoKim21",

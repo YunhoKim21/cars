@@ -3,6 +3,8 @@
  "maker": "사이언스",
  "name": "5",
  "year": 2020,
+ "tags": ["midsize", "sedan"],
+ "says": "앞바퀴로 굴리는 중형 세단이다. 1.6리터 4기통 엔진을 얹었다.",
  "made": {
   "by": "psb0623",
   "url": "https://github.com/psb0623",

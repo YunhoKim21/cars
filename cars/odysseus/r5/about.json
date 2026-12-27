@@ -3,6 +3,9 @@
  "maker": "오디세우스",
  "name": "R5",
  "year": 2019,
+ "tags": ["compact", "coupe"],
+ "says": "네 바퀴를 모두 굴리는 고성능 쿠페다. 문은 두 개다.",
+ "was": ["narae"],
  "made": {
   "by": "YunhoKim21",
   "url": "https://github.com/YunhoKim21",

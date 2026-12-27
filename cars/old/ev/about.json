@@ -3,6 +3,7 @@
  "maker": "옛 차",
  "name": "전기차",
  "year": null,
+ "tags": ["compact-suv", "suv"],
  "made": {
   "by": "dizytal-twin",
   "url": "",

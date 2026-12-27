@@ -3,6 +3,7 @@
  "maker": "옛 차",
  "name": "세단",
  "year": null,
+ "tags": ["midsize", "sedan"],
  "made": {
   "by": "dizytal-twin",
   "url": "",

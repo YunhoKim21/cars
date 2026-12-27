@@ -14,7 +14,7 @@
 
 - `old/light`: 미등의 면이 작아 낮에 150 m 밖에서 희미하다. 멀리서 보이는 밝기는 켜지는 면의 넓이를 따른다: 뒷등의 `tail` 면을 넓히면 된다.
 - `old/light` `old/police`: 뒷문의 지붕선 조각이 앞문과 겹친다.
-- `old/`의 `suv` `hatch` `van` `mpv` `goose` `light` `police`: GLB가 1.5 MB를 넘는다. 조금씩 고치기보다 `cars/exodus/x80/make/`를 본으로 새로 짓는 편이 낫다.
+- `old/`의 `suv` `hatch` `van` `mpv` `light` `police`: GLB가 1.5 MB를 넘는다. 조금씩 고치기보다 `cars/exodus/x80/make/`를 본으로 새로 짓는 편이 낫다.
 - `modern/grande`: 어두운 휠이 8 m쯤에서 뭉개져 보인다.
 - `science/festa`: 미는 뒷문만 열면 실내가 어둡다. 관절로 움직이는 문은 "열린 문"의 빛을 받지 않는다. 게임 쪽이 할 일이다.
 - `exodus/x80`: 뒷유리 너머로 어두운 조각 하나가 비친다.

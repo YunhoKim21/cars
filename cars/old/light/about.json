@@ -3,6 +3,7 @@
  "maker": "옛 차",
  "name": "경차",
  "year": null,
+ "tags": ["city", "hatchback"],
  "made": {
   "by": "dizytal-twin",
   "url": "",

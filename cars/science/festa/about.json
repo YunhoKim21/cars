@@ -3,6 +3,8 @@
  "maker": "사이언스",
  "name": "페스타",
  "year": 2023,
+ "tags": ["people", "minivan"],
+ "says": "앞바퀴로 굴리는 미니밴이다. 2.2리터 4기통 엔진을 얹었다.",
  "made": {
   "by": "psb0623",
   "url": "https://github.com/psb0623",

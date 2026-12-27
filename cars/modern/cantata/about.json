@@ -3,6 +3,8 @@
  "maker": "모던",
  "name": "칸타타",
  "year": 2019,
+ "tags": ["midsize", "sedan"],
+ "says": "앞바퀴로 굴리는 중형 세단이다. 2리터 4기통 엔진을 얹었다.",
  "made": {
   "by": "psb0623",
   "url": "https://github.com/psb0623",

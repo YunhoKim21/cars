@@ -3,6 +3,8 @@
  "maker": "옛 차",
  "name": "순찰차",
  "year": null,
+ "tags": ["city", "hatchback"],
+ "says": "캠퍼스를 순찰하는 경찰차다. 앞바퀴로 굴리는 경차이고 지붕에 경광등이 있다.",
  "made": {
   "by": "dizytal-twin",
   "url": "",

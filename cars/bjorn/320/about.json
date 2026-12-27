@@ -3,6 +3,9 @@
  "maker": "비에른",
  "name": "320",
  "year": 2019,
+ "tags": ["compact", "sedan"],
+ "says": "뒷바퀴로 굴리는 준중형 세단이다. 문은 네 개다.",
+ "was": ["yeoul"],
  "made": {"by": "YunhoKim21", "url": "https://github.com/YunhoKim21", "with": ["domains/vehicles/_module/pipeline/made", "Claude Code"]},
  "licence": "CC-BY-4.0",
  "source": [

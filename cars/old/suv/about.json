@@ -3,6 +3,7 @@
  "maker": "옛 차",
  "name": "소형 SUV",
  "year": null,
+ "tags": ["midsize-suv", "suv"],
  "made": {
   "by": "dizytal-twin",
   "url": "",

@@ -3,6 +3,8 @@
  "maker": "사이언스",
  "name": "5 콜택시",
  "year": 2020,
+ "tags": ["call-taxi"],
+ "says": "사이언스 5로 만든 콜택시다. 옆면에 주황색 띠와 콜택시 이름이 있다.",
  "made": {
   "by": "dizytal-twin",
   "url": "",

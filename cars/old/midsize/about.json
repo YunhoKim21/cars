@@ -3,6 +3,7 @@
  "maker": "옛 차",
  "name": "중형 세단",
  "year": 2020,
+ "tags": ["midsize", "sedan"],
  "made": {
   "by": "dizytal-twin",
   "url": "",
