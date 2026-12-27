@@ -1,0 +1,117 @@
+{
+ "size": {
+  "length": 4.74,
+  "width": 1.823,
+  "height": 1.489,
+  "mirrors": 2.106
+ },
+ "wheels": [
+  {
+   "name": "wheel_FL",
+   "at": [
+    0.78,
+    0.343,
+    1.452
+   ],
+   "radius": 0.343,
+   "width": 0.225,
+   "steer": true,
+   "drive": true,
+   "right": false
+  },
+  {
+   "name": "wheel_FR",
+   "at": [
+    -0.78,
+    0.343,
+    1.452
+   ],
+   "radius": 0.343,
+   "width": 0.225,
+   "steer": true,
+   "drive": true,
+   "right": true
+  },
+  {
+   "name": "wheel_RL",
+   "at": [
+    0.78,
+    0.343,
+    -1.306
+   ],
+   "radius": 0.343,
+   "width": 0.225,
+   "steer": false,
+   "drive": false,
+   "right": false
+  },
+  {
+   "name": "wheel_RR",
+   "at": [
+    -0.78,
+    0.343,
+    -1.306
+   ],
+   "radius": 0.343,
+   "width": 0.225,
+   "steer": false,
+   "drive": false,
+   "right": true
+  }
+ ],
+ "wheelbase": 2.758,
+ "track": [
+  1.559,
+  1.559
+ ],
+ "box": {
+  "centre": [
+   0,
+   0.785,
+   0.003
+  ],
+  "half": [
+   1.053,
+   0.705,
+   2.37
+  ]
+ },
+ "mass": 1410,
+ "drive": "front",
+ "steer": 35,
+ "triangles": {
+  "body": [
+   3922,
+   3900,
+   1368,
+   92
+  ],
+  "wheel": [
+   1634,
+   411
+  ],
+  "lod0": 10458,
+  "lod1": 5544,
+  "lod2": 1368,
+  "lod3": 92
+ },
+ "clusters": {
+  "front": {
+   "pattern": "projector",
+   "inside": "drawn",
+   "depth": 0.06,
+   "beam": [
+    0.34,
+    0.52
+   ]
+  },
+  "rear": {
+   "pattern": "loop",
+   "inset": 0.016,
+   "strip": 0.34,
+   "inside": "drawn",
+   "depth": 0.045
+  },
+  "source": "diode"
+ }
+}

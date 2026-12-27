@@ -1,0 +1,98 @@
+{
+ "size": {
+  "length": 4.731,
+  "width": 1.823,
+  "height": 1.657,
+  "mirrors": 2.106
+ },
+ "wheels": [
+  {
+   "name": "wheel_FL",
+   "at": [
+    0.78,
+    0.343,
+    1.452
+   ],
+   "radius": 0.343,
+   "width": 0.225,
+   "steer": true,
+   "drive": true,
+   "right": false
+  },
+  {
+   "name": "wheel_FR",
+   "at": [
+    -0.78,
+    0.343,
+    1.452
+   ],
+   "radius": 0.343,
+   "width": 0.225,
+   "steer": true,
+   "drive": true,
+   "right": true
+  },
+  {
+   "name": "wheel_RL",
+   "at": [
+    0.78,
+    0.343,
+    -1.306
+   ],
+   "radius": 0.343,
+   "width": 0.225,
+   "steer": false,
+   "drive": false,
+   "right": false
+  },
+  {
+   "name": "wheel_RR",
+   "at": [
+    -0.78,
+    0.343,
+    -1.306
+   ],
+   "radius": 0.343,
+   "width": 0.225,
+   "steer": false,
+   "drive": false,
+   "right": true
+  }
+ ],
+ "wheelbase": 2.758,
+ "track": [
+  1.559,
+  1.559
+ ],
+ "box": {
+  "centre": [
+   0,
+   0.869,
+   -0.001
+  ],
+  "half": [
+   1.053,
+   0.789,
+   2.365
+  ]
+ },
+ "mass": 1450,
+ "drive": "front",
+ "steer": 35,
+ "triangles": {
+  "body": [
+   3194,
+   3194,
+   1383,
+   92
+  ],
+  "wheel": [
+   1634,
+   411
+  ],
+  "lod0": 9730,
+  "lod1": 4838,
+  "lod2": 1383,
+  "lod3": 92
+ }
+}

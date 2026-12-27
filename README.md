@@ -79,6 +79,7 @@ npm run check
 | `cars/dotori/` | 본보기. 겉면을 처음부터 지은 작은 차와 그 스크립트(`make/`) |
 | `cars/daon/`, `cars/narae/`, `cars/yeoul/` | 실제 차와 거의 같게 만든 세 대. [만든 기록](.claude/skills/make-car/references/worked.md) |
 | `cars/dump/` | 값의 본보기. 상자로 지은 여덟 바퀴 덤프트럭. 이런 상자 모양은 본보기라서 있는 것이고, 보내는 차는 [받는 기준](AGENTS.md#받는-기준)을 지켜야 합니다 |
+| 그 밖의 `cars/` | 게임에 있던 우리 차. [무엇이 있고 이름을 어떻게 바꾸나](AGENTS.md#지금-있는-차와-이름) |
 | `domains/vehicles/_module/docs/` | 차가 지킬 숫자와 이름 |
 | `domains/vehicles/_module/pipeline/made/` | 차를 만드는 파이썬 도구 |
 | `tools/contribute/` | 서버와 검사 |

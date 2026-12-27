@@ -1,0 +1,46 @@
+{
+ "kind": "car",
+ "name": "승합차",
+ "made": {
+  "by": "dizytal-twin",
+  "url": "",
+  "with": [
+   "Claude Code"
+  ]
+ },
+ "licence": "CC-BY-4.0",
+ "source": [
+  {
+   "what": "모델",
+   "from": "공개된 모델을 옮긴 것",
+   "title": "Ssangyong Rodius 2010",
+   "author": "arkviz",
+   "licence": "CC-BY-4.0",
+   "url": "https://sketchfab.com/3d-models/ssangyong-rodius-2010-31bc81ec74a04d52add496c9c3c9ea79"
+  },
+  {
+   "what": "도구",
+   "from": "바꾼 것: 문·본넷·트렁크·핸들을 움직이는 부분으로 나눔, 실내를 줄여 남김, 본넷 아래에 상자 엔진룸을 붙임, 엠블럼과 차 이름 글자를 뺌, 고르게 줄여 실제 차의 길이·높이에 맞춤, 바퀴를 넷으로 나눔, 단계별로 줄인 모양(LOD0~3)을 만듦, 재질을 역할별로 바꿈, 한국 번호판을 붙임"
+  }
+ ],
+ "changed": [],
+ "car": {
+  "driving": {
+   "powerKw": 121,
+   "torqueNm": 342,
+   "redline": 4500,
+   "idle": 750,
+   "gears": [
+    3.95,
+    2.42,
+    1.49,
+    1,
+    0.83
+   ],
+   "reverse": 3.15,
+   "final": 3.7,
+   "drag": 0.36,
+   "frontShare": 0.54
+  }
+ }
+}
