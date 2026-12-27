@@ -13,7 +13,7 @@
 //   4. A car we make (made/glb.py), or one that was sent in without them, also gets what import.mjs gives the others: the colour of what is round a corner from afar, and how thick its piece is (_FAR, _SIZE; around.mjs). In all of them a thin strip gets the mean of what lies round it: that it is drawn as where a pixel is wider.
 //   Wheels turn: theirs is what they see by themselves, all of one shape alike. What the arch takes from them depends on where a point of the wheel is at that moment: runtime, wheel.js.
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import * as THREE from 'three';
-import { readGlb } from '../../../../core/kit/binary.mjs'; import { isMain } from '../../../../core/site/site.mjs'; import { farColours, thickness, thinColours } from './around.mjs'; import { FILM } from '../runtime/roles.js';
+import { readGlb } from '../../../../core/kit/binary.mjs'; import { isMain } from '../../../../core/site/site.mjs'; import { farColours, thickness, thinColours } from './around.mjs'; import { FILM, PANES } from '../runtime/roles.js';
 const RAYS = 128, STEP = .03, START = .0012, GROUND = .22, REACH = [.004, .015, .045, .14], EVEN = .012, THROUGH = .02 /* as import.mjs */;
 const sky = y => (1 + 2 * y) / 3;
 
@@ -29,7 +29,7 @@ export function parts(g) {
   const swing = (n, M) => { const j = n.extras?.joint; if (!j?.axis || !leafOf(n.name)) return null; return M.clone().multiply(new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(...j.axis).normalize(), j.limits[1])).multiply(M.clone().invert()); };
   const take = (n, M, level, S = swing(n, M)) => { if (n.mesh == null) return; const wheel = /^wheel_/.test(n.name) ? n.name.slice(6) : null, NM = new THREE.Matrix3().getNormalMatrix(M), v = new THREE.Vector3();
     for (const p of J.meshes[n.mesh].primitives) { const P = g.read(p.attributes.POSITION), N = g.read(p.attributes.NORMAL), I = p.indices == null ? Uint32Array.from({ length: P.length / 3 }, (_, i) => i) : g.read(p.indices, true); for (let i = 0; i < P.length; i += 3) { v.fromArray(P, i).applyMatrix4(M).toArray(P, i); v.fromArray(N, i).applyMatrix3(NM).normalize().toArray(N, i); }
-      const r = role(p); L.push({ level, wheel, pane: r === 'glass', room: r === 'interior' || n.name === 'cabin' || /^steering/.test(n.name), role: kind(p), P, N, I, prim: p, id: id.get(p), leaf: S && leafOf(n.name), swing: S, tint: p.attributes._TINT == null ? null : g.read(p.attributes._TINT) }); } };
+      const r = role(p); L.push({ level, wheel, pane: r in PANES, clear: r === 'clear', room: r === 'interior' || n.name === 'cabin' || /^steering/.test(n.name), role: kind(p), P, N, I, prim: p, id: id.get(p), leaf: S && leafOf(n.name), swing: S, tint: p.attributes._TINT == null ? null : g.read(p.attributes._TINT) }); } };
   const walk = (i, M) => { const n = J.nodes[i], W = M.clone().multiply(local(n)); world[i] = W; take(n, W, 0); (n.extensions?.MSFT_lod?.ids ?? []).forEach((j, k) => { const f = J.nodes[j]; if (f.mesh != null) take({ ...f, name: n.name }, n.name === 'body' ? M.clone().multiply(local(f)) : W, k + 1); }); for (const c of n.children || []) walk(c, W); };
   for (const r of J.scenes[J.scene || 0].nodes) walk(r, new THREE.Matrix4()); return told(L);
 }
@@ -76,8 +76,8 @@ export class Tree {
 }
 /** the windows: how much of the light along a ray comes through those it meets */
 export function windows(L) {
-  const by = new Map(); for (const { P, I, tint } of L) for (let t = 0; t < I.length; t += 3) { const k = Math.round((tint?.[I[t]] ?? .8) * 100) / 100; if (!by.has(k)) by.set(k, { P: [], I: [] }); const { P: p, I: i } = by.get(k); for (let c = 0; c < 3; c++) { i.push(p.length / 3); p.push(P[I[t + c] * 3], P[I[t + c] * 3 + 1], P[I[t + c] * 3 + 2]); } }
-  const K = [...by].map(([tint, q]) => [(1 - tint) ** FILM, new Tree([q])]); return (ox, oy, oz, dx, dy, dz, far) => K.reduce((s, [through, tree]) => tree.meets(ox, oy, oz, dx, dy, dz, .002, far) ? s * through : s, 1);
+  const by = new Map(); for (const { P, I, tint, clear } of L) for (let t = 0; t < I.length; t += 3) { const dark = Math.round((tint?.[I[t]] ?? PANES[clear ? 'clear' : 'glass']) * 100) / 100, k = (1 - dark) ** (clear ? 1 : FILM); if (!by.has(k)) by.set(k, { P: [], I: [] }); const { P: p, I: i } = by.get(k); for (let c = 0; c < 3; c++) { i.push(p.length / 3); p.push(P[I[t + c] * 3], P[I[t + c] * 3 + 1], P[I[t + c] * 3 + 2]); } }
+  const K = [...by].map(([through, q]) => [through, new Tree([q])]); return (ox, oy, oz, dx, dy, dz, far) => K.reduce((s, [through, tree]) => tree.meets(ox, oy, oz, dx, dy, dz, .002, far) ? s * through : s, 1);
 }
 /** the light that reaches a place, as a share of what would without the car. solid: a tree, panes: windows(); ground(x, z): the light on the ground there, null: no ground, the same from everywhere (a wheel by itself) */
 export function light({ p, n, g }, solid, panes, ground, seed) {
@@ -201,8 +201,8 @@ export function faded(file) {
 const [first, ...rest] = process.argv.slice(2);
 if (isMain(import.meta.url) && first !== 'all') { const t = performance.now(), to = rest[0] ?? first, r = shade(first, to); console.log(path.basename(to), r.found.samples, 'samples', r.bytes, 'bytes', Math.round(performance.now() - t) / 1000, 's'); }
 else if (isMain(import.meta.url)) { // each kind in a process of its own, as many at once as the laptop has to spare
-  const { spawn } = await import('node:child_process'), { limits } = await import('../../../../core/site/limits.mjs'), { root } = await import('../../../../core/site/site.mjs'), { selected, domains } = await import('../../../../core/site/assets.mjs'), { fleet } = await import('../schema/fleet.mjs'), { storeFleet } = await import('./register.mjs');
-  const site = selected(), { list } = fleet(site), dir = path.join(root, '.cache/vehicle-shade'), ids = Object.keys(list.kinds).filter(k => list.kinds[k].model && (!rest.length || rest.includes(k))), jobs = ids.flatMap(id => { const { dir: from, asset } = site.catalog.get(site.site.fleet.kinds[id].asset), to = path.join(dir, list.kinds[id].model), beside = what => to.replace(/\.glb$/, what); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(from, 'measurements.json'), beside('.json'));
+  const { spawn } = await import('node:child_process'), { limits } = await import('../../../../core/site/limits.mjs'), { root } = await import('../../../../core/site/site.mjs'), { selected, domains } = await import('../../../../core/site/assets.mjs'), { fleet, chosen } = await import('../schema/fleet.mjs'), { storeFleet } = await import('./register.mjs');
+  const site = selected(), { list } = fleet(site), dir = path.join(root, '.cache/vehicle-shade'), ids = Object.keys(list.kinds).filter(k => list.kinds[k].model && list.kinds[k].class !== 'board' && (!rest.length || rest.includes(k))), jobs = ids.flatMap(id => { const { dir: from, asset } = site.catalog.get(chosen(site).kinds[id].asset), to = path.join(dir, list.kinds[id].model), beside = what => to.replace(/\.glb$/, what); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(from, 'measurements.json'), beside('.json'));
     for (const role of ['head', 'tail']) if (asset.files[role]) fs.copyFileSync(path.join(from, asset.files[role].path), beside(`-${role}.glb`)); // lamps give light themselves
     return [[path.join(from, 'model.glb'), to], ...(asset.files.near ? [[path.join(from, asset.files.near.path), beside('-near.glb')]] : [])]; }).sort((a, b) => fs.statSync(b[0]).size - fs.statSync(a[0]).size); // the longest first: else all wait for one at the end
   await Promise.all(Array.from({ length: limits().threads }, async () => { for (let j; (j = jobs.shift());) await new Promise((ok, no) => spawn(process.execPath, [import.meta.filename, ...j], { stdio: 'inherit' }).on('exit', c => c ? no(Error(j[0])) : ok())); }));

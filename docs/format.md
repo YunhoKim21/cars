@@ -1,7 +1,7 @@
 ## 차 약속
 차를 새로 만들거나 넣을 때는 이름, 등의 역할, 단계와 삼각형 예산을 한곳에 모은 [차의 약속](../domains/vehicles/_module/docs/contract.md)부터 읽는다.
 
-`sites/<현장>/assets.json`의 `fleet.kinds`가 `domains/vehicles/_module/assets/`에 등록한 판을 참조한다. 서버는 `/world/cars/vehicles.json`과 `/world/cars/models/`를 이 목록에서 구성한다. `domains/vehicles/_module/pipeline/export.mjs`가 목록과 치수인 `vehicles.json`, `models/<종류>.glb`, `instances/cars.json`을 내보낸다. 물리 기능의 범위는 설계 §7에 있다.
+차의 목록은 모든 지역에 하나다: `domains/vehicles/_module/everywhere.json`의 `kinds`가 `domains/vehicles/_module/assets/`에 등록한 판을 참조한다. 현장은 목록을 베껴 두지 않는다. 다른 차가 다니는 현장(서울의 화물차와 버스)만 `sites/<현장>/assets.json`의 `fleet`에 제 목록을 적는다. 서버는 `/world/cars/vehicles.json`과 `/world/cars/models/`를 이 목록에서 구성한다. `domains/vehicles/_module/pipeline/export.mjs`가 목록과 치수인 `vehicles.json`, `models/<종류>.glb`, `instances/cars.json`을 내보낸다. 물리 기능의 범위는 설계 §7에 있다.
 - **틀**: 미터, 위 +y, **앞 +z**, **왼쪽 +x**(오른쪽 -x), 오른손 좌표. 원점은 앞뒤·좌우의 가운데, 높이는 바퀴가 땅에 닿는 곳(0).
 - **노드**: 뿌리 노드 `<종류>`의 `extras.vehicle`에 차의 값(아래), `extras.source`에 원본. 그 아래 `body`(LOD0 메시, `MSFT_lod`로 LOD1·LOD2·LOD3 노드를 가리킴, `extras.MSFT_screencoverage`)와 바퀴 넷 `wheel_FL` `wheel_FR` `wheel_RL` `wheel_RR`(F 앞, R 뒤, L 왼쪽 +x). 바퀴 노드의 자리(translation)가 바퀴 가운데이고, 바퀴 메시는 그 자리를 원점으로 축이 x다. **오른쪽 바퀴는 왼쪽 바퀴를 y축으로 반 바퀴 돌린 것**(rotation [0, 1, 0, 0])이라 거울상이 아니다. 바퀴의 `MSFT_lod`는 [LOD1, 없음, 없음]: LOD2부터는 바퀴가 몸체에 붙어 있다. 승용차는 판 2부터 `door_FL` `door_FR` `door_RL` `door_RR` `hood` `trunk` `steering` `cabin` 노드(LOD0·1)가 더 있다. 문 노드의 원점은 경첩, `extras.joint` {axis, limits}는 도는 축과 [닫힘, 열림] 라디안이다. `MSFT_lod`를 모르는 엔진은 LOD0과 바퀴만 그리므로 그대로 맞는 모양이 된다.
 - **굴리기와 꺾기**: 바퀴의 회전각 = 달린 거리 / 반지름(축 x를 따라, 앞으로 갈 때 바퀴 위쪽이 +z로). 앞바퀴는 y축으로 꺾는다(+가 왼쪽). 바퀴 행렬 = 차 x 자리 x 꺾기(앞) x 회전 x (오른쪽이면 반 바퀴).

@@ -9,7 +9,7 @@ const WORDS = JSON.parse(fs.readFileSync(new URL('./words.json', import.meta.url
 export const asReal = about => Array.isArray(about?.changed) && !about.changed.length;
 export function creditOf(about) {
   const from = (about.source ?? []).find(s => s.what === '모델'); // made of somebody else's model: it carries his name and his terms
-  return { title: from?.title ?? about.name, author: [from?.author, about.made?.by].filter(Boolean).join(', '), ...(about.made?.url ? { authorUrl: about.made.url } : {}), licence: about.licence, licenceUrl: LICENCES[about.licence], url: from?.url ?? about.made?.url ?? '', via: '기여 (PR)', changes: (about.changed ?? []).map(c => c.join(': ')).join('; ') };
+  return { title: from?.title ?? about.name, author: [from?.author, about.made?.by].filter(Boolean).join(', '), by: about.made?.by, ...(about.made?.url ? { authorUrl: about.made.url } : {}), licence: about.licence, licenceUrl: LICENCES[about.licence], url: from?.url ?? about.made?.url ?? '', via: '기여 (PR)', changes: (about.changed ?? []).map(c => c.join(': ')).join('; ') };
 }
 export function paper({ kind, about }, { bad, warn }) {
   const K = KINDS[kind], say = (what, fix) => bad('about.json', what, fix), copy = `${K.example}이 본보기입니다.`;

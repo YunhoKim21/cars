@@ -1,7 +1,7 @@
 // The lamps a car says it has (docs/values.md 14): where they are and when they are lit. Numbers in, numbers out: which light is how bright, in which colour, and how far it has run. What draws them: the skin (materials light_<name>, forms.js and
 // core/render/materials/instance.js), glare and light on the road (shine.js), the light ahead (drivable.js).
 //   const O = lights(info)       of a car that is driven: null when it has none.        O.step(told, dt, stands) in every picture; told: told.js; stands: a wheel is on the ground
-//   const O = street(info)       of the cars of the street: they read their switches and the night, nothing that takes time (14-7).       O.at(night)
+//   const O = street(info)       of the cars of the street: they read their switches and the night, nothing that takes time (14-7).       O.at(night, dim)       dim: cars drive with their headlamps on (lamps.js, running)
 //   O.tone, O.flow               a row of four for each of LIGHTS lamps, as the skin reads them. tone: colour x power, how far it is lit. flow: the head, how soft, how long, 1 while it runs; a car of the street: two packed numbers, 0, -1 (packed())
 //   O.each[i]                    { colour, on: the joint it hangs on, serves: it follows a switch every car has, glares: [{ at, to, cd, t }], bands: [{ a, b, wide, much, ta, tb }] }       t: how far along its flow it lies
 //   O.start()                    as if nothing had ever been lit, for a bench
@@ -52,15 +52,15 @@ export function lights(info) {
 }
 /** eight numbers 0..1 in two, six bits each: how far a lamp is lit by each switch */ export const packed = g => [0, 4].map(o => [0, 1, 2, 3].reduce((s, i) => s + Math.round(clamp(g[o + i]) * 63) * 64 ** i, 0));
 export function street(info) {
-  if (!info?.lights?.length) return null; const O = base(info), { tone, flow, each } = O, gains = info.lights.map(() => new Float32Array(NAMES.length)); let was = null;
+  if (!info?.lights?.length) return null; const O = base(info), { tone, flow, each } = O, gains = info.lights.map(() => new Float32Array(NAMES.length)); let was = null, lit = null;
   // what it asks of its driver, of its joints or of its speed says nothing here: it is dark by that
   const said = b => b.of !== undefined && (b.of === 'night' || (b.of.replace(/^blink/, 'turn')) in SWITCHES), L = info.lights.map(l => { const by = list(l.by).filter(said); return { l, by, colour: shade(l.colour ?? WHITE), power: l.power ?? POWER }; });
-  const says = (s, night) => { const of = { night, ...Object.fromEntries((s === 'day' || s === 'tail' || s === 'low' ? [] : night > 0 ? ['tail', 'low'] : ['day']).map(k => [k, 1])), [s]: 1 }; if (s.startsWith('turn')) of['blink' + s.at(-1)] = 1; return { of, hands: {}, events: {} }; };
+  const says = (s, night, dim) => { const of = { night, ...Object.fromEntries((s === 'day' || s === 'tail' || s === 'low' ? [] : dim ? ['tail', 'low'] : ['day']).map(k => [k, 1])), [s]: 1 }; if (s.startsWith('turn')) of['blink' + s.at(-1)] = 1; return { of, hands: {}, events: {} }; };
   return Object.assign(O, { reaches: () => 1, span: () => [0, 1], beams: code => L.reduce((v, { l }, i) => l.beam ? Math.max(v, O.of(i, code)) : v, 0),
     of(i, code) { let v = 0; const { turn, brake } = levels(code), g = gains[i]; NAMES.forEach((s, k) => { if (code & SWITCHES[s]) v = Math.max(v, g[k] * (s === 'brake' ? brake : s.startsWith('turn') ? turn : 1)); }); return v; },
-    at(night) {
-      if (night === was) return; was = night; L.forEach(({ l, by, colour, power: [day, dark] }, i) => {
-        NAMES.forEach((s, k) => { gains[i][k] = by.length ? level({ by, when: l.when })(says(s, night), 1) : 0; }); const c = colour({ of: { night } }, 0), p = day + (dark - day) * night, k = i * 4; for (let j = 0; j < 3; j++) { each[i].colour[j] = c[j]; tone[k + j] = c[j] * p; }
+    at(night, dim = night > 0) {
+      if (night === was && dim === lit) return; was = night; lit = dim; L.forEach(({ l, by, colour, power: [day, dark] }, i) => {
+        NAMES.forEach((s, k) => { gains[i][k] = by.length ? level({ by, when: l.when })(says(s, night, dim), 1) : 0; }); const c = colour({ of: { night } }, 0), p = day + (dark - day) * night, k = i * 4; for (let j = 0; j < 3; j++) { each[i].colour[j] = c[j]; tone[k + j] = c[j] * p; }
         const [a, b] = packed(gains[i]); flow[k] = a; flow[k + 1] = b; flow[k + 3] = -1;
       });
     } });

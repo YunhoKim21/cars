@@ -20,4 +20,4 @@ import{A as E,B as f,D as h,F as m,eh as c,t as S,v as u}from"./part-LBC2TK5V.js
   }`;var N=e=>e<60;var I=`
 vec3 openDiffuse(float o,vec3 c){ vec3 a=2.0404*c-.3324,b=-4.7951*c+.6417,k=2.7552*c+.6903; return max(vec3(o),((o*a+b)*o+k)*o); }
 float openMirror(float o,float nv,float rough){ return saturate(pow(nv+o,exp2(-16.*rough-1.))-1.+o); }
-`;export{g as a,l as b,T as c,F as d,H as e,G as f,I as g,D as h,b as i,y as j,w as k,$ as l,k as m,q as n,N as o};
+`;export{g as a,l as b,T as c,R as d,F as e,H as f,G as g,I as h,D as i,b as j,y as k,w as l,$ as m,k as n,q as o,N as p};

@@ -9,7 +9,7 @@
 export const LAMP = { tail: 1, low: 2, high: 4, brake: 8, left: 16, right: 32, reverse: 64, day: 128, red: 262144, blue: 524288, leftWorks: 1048576, rightWorks: 2097152 }; // leftWorks: the left indicator is at work, though it may be dark at this moment (burn). red, blue: the light bar of a police car, above the two numbers below (TURN, BRAKE)
 // day: the running lights in front, by day, when nothing else is on
 export const bits = s => { let n = 0; for (const k in LAMP) if (s[k]) n |= LAMP[k]; return n; };
-/** what a car on the road has on without anybody asking */ export const running = night => night > 0 ? LAMP.tail | LAMP.low : LAMP.day;
+/** what a car on the road has on without anybody asking. dim (core/render/sky.js): it is night, or the sun is behind the clouds: headlamps and tail lamps; under a clear sky the day lamps */ export const running = dim => dim ? LAMP.tail | LAMP.low : LAMP.day;
 // Over the bits stand two numbers of 0 to 31, how much is missing of the indicator (of diodes: how far it still has to run outwards) and of the brake lamps: 0 is all of it, so that the bits alone mean lamps fully on
 const TURN = 256, BRAKE = 8192, FULL = 31;
 export const levels = code => ({ turn: code & 48 ? 1 - (code / TURN | 0) % 32 / FULL : 0, brake: code & 8 ? 1 - (code / BRAKE | 0) % 32 / FULL : 0 });

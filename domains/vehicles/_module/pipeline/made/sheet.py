@@ -193,6 +193,12 @@ class Sheets:
         for g in parts_of(poly & d):
             for hole, ring in enumerate((g.exterior, *g.interiors)):
                 q, mid = s.rim(c, ring); q, mid = (q[::-1], np.roll(mid[::-1], -1)) if hole else (q, mid); P, N, go = s.outward(c, q, mid); n = len(q); k = np.nonzero(mid == 0)[0]; k1 = (k + 1) % n; F = np.concatenate([np.stack([k, k1, k1 + n], 1), np.stack([k, k1 + n, k + n], 1)]); s.add(role, np.concatenate([P - N * top, P - N * floor]), np.tile(-unit(go + 1e-12), (2, 1)), F, name)
+    def cover(s, chart, poly, name='', at=.0012, edge=.0045):
+        """the clear plastic over the inside of a lamp (role clear), `at` metres behind the skin, so that the skin goes on where it ends; under its rim the dark edge it is glued on with, that broad. The hollow itself: cut() its floor deeper, wall() its sides. What lies between the skin and the two is dark as well: they are drawn with half the care of the skin"""
+        flat = dict(gap=0, edge=0, skirt=0, corner=0, follow=False, name=name); n, sag = len(s.parts), s.sag; poly = poly.simplify(max(s.fine, .0015)); s.sag = sag and sag * 2; s.cut('clear', chart, poly, depth=at, **flat)
+        if edge: s.sag = sag and sag * 4; s.cut('dark', chart, poly - poly.buffer(-edge, join_style='mitre'), depth=at + .0016, size=edge, **flat)
+        s.sag = sag; s.parts[n:] = [dict(p, piece='lamp') for p in s.parts[n:]]
+
     def grid(s, role, P, N, name=''):
         n, m = P.shape[:2]; i, j = np.meshgrid(np.arange(n - 1), np.arange(m - 1), indexing='ij'); a = (i * m + j).ravel(); F = np.concatenate([np.stack([a, a + m, a + m + 1], 1), np.stack([a, a + m + 1, a + 1], 1)]); s.add(role, P.reshape(-1, 3), N.reshape(-1, 3), F, name)
     def add(s, role, P, N, F, name='', **more):

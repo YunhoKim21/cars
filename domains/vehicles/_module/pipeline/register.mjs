@@ -71,15 +71,15 @@ export async function importFleet(dir, domains, revision = '1') {
 /** the cars of all regions: what a region does not name itself comes from here (core/site/everywhere.mjs), so that the same cars stand and drive wherever a page began */ const EVERYWHERE = path.resolve(import.meta.dirname,'../everywhere.json');
 /** a new revision counts for all regions at once. A kind that is new comes with the share its site gives it; the share of one that is there is not touched */
 export function everywhere(file,kinds) {
-  const list = read(file); for (const [id,{asset,share}] of Object.entries(kinds)) list.kinds[id] = {asset,share:list.kinds[id]?.share ?? share};
+  const list = read(file); for (const [id,{asset,share}] of Object.entries(kinds)) list.kinds[id] = {...list.kinds[id],asset,share:list.kinds[id]?.share ?? share};
   if (!fs.readFileSync(file).equals(jsonBytes(list))) writeAtomic(file,jsonBytes(list));
 }
-// Import only the requested kinds and keep every other site's selection fixed. common: the list for all regions; none for a store of its own (a test, a trial)
+// Import only the requested kinds and keep every other site's selection fixed. A site without a list of its own stays without: only the list for all regions gets the new revision. common: the list for all regions; none for a store of its own (a test, a trial)
 export async function storeFleet(dir,domains,site,ids,list,{common = path.resolve(domains) === path.resolve(own) ? EVERYWHERE : null} = {}) {
-  const selection = structuredClone(site.site), jobs = [];
+  const selection = structuredClone(site.site), jobs = [], kinds = selection.fleet?.kinds ?? (common ? read(common).kinds : null); if (!kinds) throw Error('이 현장에도 모두의 목록에도 차의 목록이 없습니다');
   for (const id of ids) {
     // A kind which this site has not selected yet starts from its next free revision.
-    const slot = selection.fleet.kinds[id] ??= {asset:null,share:list.kinds[id].share};
+    const slot = kinds[id] ??= {asset:null,share:list.kinds[id].share};
     const prior = slot.asset && site.catalog.get(slot.asset).asset;
     const ref = nextRevision(site.catalog,prior?.id ?? 'vehicles/' + id);
     const job = {...request(dir,id,list.kinds[id]),...ref};
@@ -98,7 +98,7 @@ export async function storeFleet(dir,domains,site,ids,list,{common = path.resolv
       result.push(register(stage,await produce(step),{require:step.req.require,validate}));
     return result;
   }});
-  if (common) everywhere(common,Object.fromEntries(jobs.map(({id}) => id.split('/').at(-1)).map(id => [id,selection.fleet.kinds[id]])));
+  if (common) everywhere(common,Object.fromEntries(jobs.map(({id}) => id.split('/').at(-1)).map(id => [id,kinds[id]])));
   return made;
 }
 

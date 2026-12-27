@@ -18,7 +18,8 @@ a,button,select,input{-webkit-tap-highlight-color:transparent;color:inherit;font
 a{text-decoration:none}
 button,select,input{cursor:pointer}
 button,select{background:white;border:1px solid #d8dfde;min-height:36px;border-radius:7px;transition:background .12s,border-color .12s;color:#334441;font-weight:600}
-button:not(:disabled):hover,select:hover{background:#f4f7f7;border-color:#a6b8b4}
+/* a game's HUD dresses its own buttons, white letters on dark; a phone keeps the last one a finger was on as hovered, and it stayed white under white letters */
+button:not(:disabled,.hud *,.hud-menu *,.touch *):hover,select:hover{background:#f4f7f7;border-color:#a6b8b4}
 button:disabled,input:disabled{cursor:default;opacity:.44}
 :focus-visible{outline:3px solid #138d80;outline-offset:2px}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none}

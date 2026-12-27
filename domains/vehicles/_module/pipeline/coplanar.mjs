@@ -20,6 +20,6 @@ export function fights(T, gap) {
   return { total, by, pairs }; // pairs: the smaller face of each pair, with up: the normal of the larger and d: how far in front of it the smaller lies (import.mjs lifts the smaller to 2 mm in front), and on: the larger
 }
 if (process.argv[1]?.endsWith('coplanar.mjs')) { const {list:V,file} = fleet(selected());
-  for (const [id, k] of Object.entries(V.kinds)) { if (!k.model || only.length && !only.includes(id)) continue; const g = readGlb(file(k.model)), rows = [];
+  for (const [id, k] of Object.entries(V.kinds)) { if (!k.model || k.class === 'board' || only.length && !only.includes(id)) continue; const g = readGlb(file(k.model)), rows = [];
     for (const name of ['body', 'body.LOD1', 'body.LOD2', 'body.LOD3']) { const T = triangles(g, name), f = fights(T, gap); rows.push(`${name.replace('body', 'LOD0').replace('LOD0.', '')} ${(f.total * 1e4).toFixed(0)} cm2 (${Object.entries(f.by).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([r, v]) => `${r} ${(v * 1e4).toFixed(0)}`).join(', ')})`); }
     console.log(id.padEnd(10), `틈 ${gap * 1000} mm 안에 겹친 면:`, rows.join(' | ')); } }

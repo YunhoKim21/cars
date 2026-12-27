@@ -1,12 +1,15 @@
 import { read, relativeFile } from '../../../../core/schema/asset.mjs';
 import { validate } from './validate.mjs';
 
+const ALL = new URL('../everywhere.json', import.meta.url);
+/** which cars there are: the one list of all regions, unless a site says its own (Seoul: trucks, buses). A region that says nothing never lags behind a new revision, and no commit of its own is needed for one */
+export const chosen = site => site.site.fleet ?? read(ALL);
+
 // The fleet is a site policy. Model measurements and provenance belong to
 // the selected revision. Keep the documented v1 vehicle JSON on the wire.
 export function fleet(site, {verify=false}={}) {
-  const config = site.site.fleet;
+  const config = chosen(site);
   const files = new Map();
-  if (!config) return {list:null, files};
   const {version, frame, classes, standing} = config;
   const notes = site.mounts.has('world/cars/sources.json') ? read(site.resource('world/cars/sources.json')) : {};
   const kinds = {};
@@ -18,7 +21,7 @@ export function fleet(site, {verify=false}={}) {
     kinds[id] = {class:'board', name, size, share, shared, mass:empty, model, source:{title,author,authorUrl,licence,licenceUrl,url}, ...colours && {colours}};
     files.set(model,site.catalog.resolve(ref,'parked')); files.set(model.replace(/\.glb$/,'.json'),measured);
   }
-  for (const [id, own] of Object.entries(config.kinds)) { const {asset:ref, share} = own;
+  for (const [id, own] of Object.entries(config.kinds)) { const {asset:ref, share, colours} = own; // colours: a kind's own, as those of a class are written
     if (!Number.isFinite(share) || share < 0 || !/^[a-z0-9_-]+$/.test(id)) throw Error('invalid fleet entry ' + id);
     const {asset:a} = site.catalog.get(ref);
     if (a.kind === 'ride') { small(id, a, ref, own); continue; }
@@ -26,9 +29,9 @@ export function fleet(site, {verify=false}={}) {
     if (verify) site.catalog.verify(ref,{require:['driving','lod'],validate});
     const {class:category, name, size, mass, placeholder, import:settings, driving:told} = a.data.config;
     const model = 'models/' + id + '.glb';
-    const {title,author,authorUrl,license:licence,licenseUrl:licenceUrl,url,via,changes} = a.source;
-    const source = {title,author,authorUrl,licence,licenceUrl,url,via,changes};
-    kinds[id] = {class:category, name, size, share, mass, model, placeholder, source, import:settings};
+    const {title,author,by,authorUrl,license:licence,licenseUrl:licenceUrl,url,via,changes} = a.source;
+    const source = {title,author,by,authorUrl,licence,licenceUrl,url,via,changes};
+    kinds[id] = {class:category, name, size, share, mass, model, placeholder, source, import:settings, ...colours && {colours}};
     files.set(model,site.catalog.resolve(ref,'model'));
     const measured = site.catalog.resolve(ref,'measurements'), said = read(measured), driving = said.driving ?? told;
     if (driving) kinds[id].driving = driving; // the engine and the gearbox, when the file says them, or who gave the car (tools/contribute: about.json). runtime/driving.js
