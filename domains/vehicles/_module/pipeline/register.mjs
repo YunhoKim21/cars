@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { nextRevision, updateSelection } from '../../../../core/schema/update.mjs';
-import { read, digest, jsonBytes, register, refOf } from '../../../../core/schema/asset.mjs';
+import { read, digest, jsonBytes, register, refOf, writeAtomic } from '../../../../core/schema/asset.mjs';
+import { domains as own } from '../../../../core/site/paths.mjs';
 import { plan, produce } from '../../../../core/schema/generator.mjs';
 import { readGlb } from '../../../../core/kit/binary.mjs';
 import { validate, roleOf, doorRoles } from '../schema/validate.mjs';
@@ -67,8 +68,14 @@ export async function importFleet(dir, domains, revision = '1') {
   return refs;
 }
 
-// Import only the requested kinds and keep every other site's selection fixed.
-export async function storeFleet(dir,domains,site,ids,list) {
+/** the cars of all regions: what a region does not name itself comes from here (core/site/everywhere.mjs), so that the same cars stand and drive wherever a page began */ const EVERYWHERE = path.resolve(import.meta.dirname,'../everywhere.json');
+/** a new revision counts for all regions at once. A kind that is new comes with the share its site gives it; the share of one that is there is not touched */
+export function everywhere(file,kinds) {
+  const list = read(file); for (const [id,{asset,share}] of Object.entries(kinds)) list.kinds[id] = {asset,share:list.kinds[id]?.share ?? share};
+  if (!fs.readFileSync(file).equals(jsonBytes(list))) writeAtomic(file,jsonBytes(list));
+}
+// Import only the requested kinds and keep every other site's selection fixed. common: the list for all regions; none for a store of its own (a test, a trial)
+export async function storeFleet(dir,domains,site,ids,list,{common = path.resolve(domains) === path.resolve(own) ? EVERYWHERE : null} = {}) {
   const selection = structuredClone(site.site), jobs = [];
   for (const id of ids) {
     // A kind which this site has not selected yet starts from its next free revision.
@@ -85,12 +92,14 @@ export async function storeFleet(dir,domains,site,ids,list) {
     jobs.push(job);
   }
   if (!jobs.length) return [];
-  return updateSelection({domains, site, selection, generate:async stage => {
+  const made = await updateSelection({domains, site, selection, generate:async stage => {
     const result = [];
     for (const step of plan(jobs,[measuredGlb],{defaults:{vehicles:measuredGlb.name}}))
       result.push(register(stage,await produce(step),{require:step.req.require,validate}));
     return result;
   }});
+  if (common) everywhere(common,Object.fromEntries(jobs.map(({id}) => id.split('/').at(-1)).map(id => [id,selection.fleet.kinds[id]])));
+  return made;
 }
 
 // Direct glTF intake for providers which include the physical measurements in

@@ -10,7 +10,7 @@ const CONTRACT = 'domains/vehicles/_module/docs/contract.md', VALUES = 'domains/
 export const BUDGET = (() => { const m = /BUDGET = \[([\d,\s]+)\]/.exec(fs.readFileSync(CHECKER, 'utf8')); if (!m) throw Error('약속의 검사기에서 삼각형 예산을 못 읽음'); return m[1].split(',').map(Number); })(), NEAR = 150000;
 /** what the contract asks of a car that is made new (its table of levels); the checker lets cars that were brought in have more */
 const ASKED = (() => { const T = fs.readFileSync(path.join(root, CONTRACT), 'utf8'), L = [0, 1, 2, 3].map(i => +(new RegExp(`^\\| LOD${i} \\|[^|]*\\| ([\\d,]+)`, 'm').exec(T)?.[1] ?? '').replaceAll(',', '')); if (L.some(n => !n)) throw Error('약속의 "단계와 예산" 표를 못 읽음'); return L; })();
-/** bytes: about twice what our own sedan has. Who drives past it on a phone loads it all */ const SIZE = { car: 1.5 * MB, near: 4 * MB, lamp: 1.2 * MB, folder: 10 * MB };
+/** bytes: about twice what our own sedan has. Who drives past it on a phone loads it all */ const SIZE = { car: 1.5 * MB, near: 4 * MB, lamp: 1.2 * MB, parts: 12 * MB, folder: 10 * MB /* without make/, which the game does not load */ };
 const num = (v, a, b) => typeof v === 'number' && v >= a && v <= b, r3 = v => v.map(x => +x.toFixed(3));
 const ENGINE = `about.json의 car.driving(엔진과 기어)에 적습니다. <이름>.json에 driving이 있으면 그것을 봅니다. 칸마다의 뜻은 ${VALUES}의 "힘"에 있습니다. 같은 급의 실제 차 제원에서 가져오세요(마력 × 0.7355 = kW). 전기차의 본: { "electric": true, "powerKw": 160, "torqueNm": 350, "redline": 15000, "idle": 1, "gears": [1], "reverse": 1, "final": 10.65, "drag": 0.29, "frontShare": 0.5 }.`;
 /** how a finding of the contract's checker is put right */
@@ -31,6 +31,8 @@ const ADVICE = [
   [/copyright/, 'GLB의 asset.copyright에 "만든 이, 이용 조건"을 적으세요.'],
   [/extras\.vehicle/, '뿌리 노드의 extras.vehicle에 json과 같은 값을 넣으세요. pipeline/made/glb.py의 save()가 그렇게 씁니다.'],
   [/검사기 오류/, 'glTF 파일의 꼴이 틀렸습니다. 직접 쓴 파일이면 accessor의 개수와 min/max, 인덱스의 범위를 보세요.'],
+  [/멀리서 제 색을 잃음/, '_FAR의 앞 셋은 칠이 아닌 것의 색, 넷째는 칠의 몫입니다. 칠한 면의 흰 바탕을 앞 셋에 넣으면 멀리서 차가 하얗게 됩니다. 모르겠으면 _FAR를 빼세요. 받을 때 우리가 굽습니다(LOD3에는 있어야 합니다).'],
+  [/그림을 입힌 면에 멀리서 본 색/, '멀리서는 그림을 읽지 않고 _FAR의 색으로 그립니다. 그 자리에서 본 그림의 평균 색(선형)을 _FAR에 적거나, 그림 대신 재질의 색(baseColorFactor)을 쓰세요.'],
   [/둘레의 색/, '_FAR 속성은 도색한 넓은 면에서 칠의 몫을 지켜야 합니다. 모르겠으면 _FAR를 빼도 됩니다(LOD3에는 있어야 합니다).'],
 ];
 /** the English of the registration (validate.mjs), in our words */
@@ -48,13 +50,16 @@ const REHEARSAL = [
 ];
 export const lighter = '삼각형을 줄이고, 한 점을 여러 삼각형이 나눠 쓰게(인덱스) 하고, 쓰지 않는 정점 속성과 그림을 빼세요. 그림이 있으면 그것이 대개 가장 큽니다.';
 const TAKE = /^sounds\/[a-z0-9-]+\.ogg$/;
-export function shape(name) { const own = new Set([`${name}.glb`, `${name}.json`, `${name}-near.glb`, `${name}-near.json`, 'head.glb', 'tail.glb']); return { need: [name + '.glb', name + '.json'], mine: f => own.has(f) || TAKE.test(f), most: f => TAKE.test(f) ? Infinity /* takesOf says it, in the words of a recording */ : f === name + '-near.glb' ? SIZE.near : /^(head|tail)\.glb$/.test(f) ? SIZE.lamp : SIZE.car, all: SIZE.folder }; }
+/** the parts by their names, for whoever alters the car by hand: the game never reads it */ const PARTS = 'make/parts.glb';
+export function shape(name) { const own = new Set([`${name}.glb`, `${name}.json`, `${name}-near.glb`, `${name}-near.json`, 'head.glb', 'tail.glb']); return { need: [name + '.glb', name + '.json'], mine: f => own.has(f) || TAKE.test(f), most: f => TAKE.test(f) ? Infinity /* takesOf says it, in the words of a recording */ : f === name + '-near.glb' ? SIZE.near : f === PARTS ? SIZE.parts : /^(head|tail)\.glb$/.test(f) ? SIZE.lamp : SIZE.car, all: SIZE.folder }; }
 export async function examine({ name, dir, about, files: there = [], path: place }, tell) {
   const { bad, warn, facts } = tell, [info, noInfo] = read(path.join(dir, name + '.json'));
   if (noInfo && noInfo !== '없음') bad('values', `${name}.json을 읽을 수 없습니다: ${noInfo}`, 'JSON의 꼴을 고치세요.');
   const glb = path.join(dir, name + '.glb'); if (!info || !fs.existsSync(glb)) return;
   let g; try { g = readGlb(glb); } catch (e) { bad('glb', `${name}.glb을 읽을 수 없습니다: ${e.message.split(' ' + glb)[0]}`, 'glTF 2.0 바이너리(.glb) 하나로 내보내세요. 그림과 자료는 파일 안에 넣습니다.'); return; }
   const J = g.json; words({ name, about }, JSON.stringify({ ...J, asset: { ...J.asset, extras: undefined, copyright: undefined } }) + JSON.stringify(info), tell); pictures(g, bad, warn);
+  if (fs.existsSync(path.join(dir, PARTS))) try { const P = readGlb(path.join(dir, PARTS)); words({ name, about }, JSON.stringify({ ...P.json, asset: undefined }), tell); pictures(P, bad, warn); } catch (e) { bad('glb', `${PARTS}을 읽을 수 없습니다: ${e.message.split(' ' + dir)[0]}`, 'glTF 2.0 바이너리(.glb) 하나로 내보내세요.'); }
+  for (const m of J.materials ?? []) { if ((m.extras?.role ?? m.name) !== 'paint' || m.pbrMetallicRoughness?.baseColorTexture) continue; const f = m.pbrMetallicRoughness?.baseColorFactor?.slice(0, 3); if (f?.some(v => v < .9)) warn('paint', `칠(paint)의 바탕이 흰색이 아닙니다: ${f.map(v => +v.toFixed(2)).join(', ')}`, '게임은 이 바탕에 차의 색을 곱하므로 색이 그만큼 어둡거나 물듭니다. baseColorFactor를 1, 1, 1로 두고, 어떤 색으로 나올지는 게임에 맡기세요. 늘 같은 색이어야 하는 자리는 역할을 body로 합니다.'); }
   // the values, before anybody stumbles over them
   const s = info.size ?? {}, need = [['size.length', s.length, 1.5, 16], ['size.width', s.width, .8, 4], ['size.height', s.height, .8, 5], ['wheelbase', info.wheelbase, 1, 12], ['mass', info.mass, 300, 70000], ['steer', info.steer, 15, 60]]; let broken = false;
   for (const [k, v, a, b] of need) if (!num(v, a, b)) { broken = true; bad('values', `${name}.json의 ${k}이 ${v === undefined ? '없습니다' : `${v}입니다`}. ${a}와 ${b} 사이여야 합니다`, k.startsWith('size') || k === 'wheelbase' ? '미터입니다. mm나 cm로 적지 않았는지 보세요. 실제 차의 제원표에서 가져옵니다.' : k === 'mass' ? 'kg입니다. 실제 차의 공차중량을 적으세요.' : '앞바퀴가 꺾이는 가장 큰 각(도)입니다. 승용차는 33~40입니다.'); }

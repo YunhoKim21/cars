@@ -10,9 +10,18 @@ export function fleet(site, {verify=false}={}) {
   const {version, frame, classes, standing} = config;
   const notes = site.mounts.has('world/cars/sources.json') ? read(site.resource('world/cars/sources.json')) : {};
   const kinds = {};
-  for (const [id, {asset:ref, share}] of Object.entries(config.kinds)) {
+  /** a kick scooter or a bicycle (domains/vehicles/rides): of the class 'board' under the name it has there. In a row it is drawn from the file that says how it stands (parked); whoever takes it gets the ride of that name. shared: it is nobody's, whoever comes may ride it: nobody is robbed */
+  function small(id, a, ref, {share, colours, shared = false}) {
+    if (a.id.split('/').at(-1) !== id || !a.files.parked || share !== 0) throw Error(id + ' is no ride that stands in rows');
+    if (verify) site.catalog.verify(ref);
+    const measured = site.catalog.resolve(ref,'measurements'), {name, size, empty} = read(measured), {title,author,authorUrl,license:licence,licenseUrl:licenceUrl,url} = a.source, model = 'models/' + id + '.glb';
+    kinds[id] = {class:'board', name, size, share, shared, mass:empty, model, source:{title,author,authorUrl,licence,licenceUrl,url}, ...colours && {colours}};
+    files.set(model,site.catalog.resolve(ref,'parked')); files.set(model.replace(/\.glb$/,'.json'),measured);
+  }
+  for (const [id, own] of Object.entries(config.kinds)) { const {asset:ref, share} = own;
     if (!Number.isFinite(share) || share < 0 || !/^[a-z0-9_-]+$/.test(id)) throw Error('invalid fleet entry ' + id);
     const {asset:a} = site.catalog.get(ref);
+    if (a.kind === 'ride') { small(id, a, ref, own); continue; }
     if (a.kind !== 'vehicle') throw Error(id + ' is not a vehicle');
     if (verify) site.catalog.verify(ref,{require:['driving','lod'],validate});
     const {class:category, name, size, mass, placeholder, import:settings, driving:told} = a.data.config;

@@ -1,5 +1,6 @@
 // Noise of a given colour that nobody hears repeat, and the way of a sound to the ear. Numbers and nodes only; what they mean is for the caller to say.
 // Short recordings of a steady noise give themselves away: a click, a pebble, a swell comes back every second or two. Here all partials have a phase of their own, so the loop has no seam and no landmark, and it is ten seconds long.
+import { AIR } from './length.js';
 const OCT = [63, 125, 250, 500, 1000, 2000, 4000, 8000];
 export const OCTAVES = OCT, A_WEIGHT = [-26.2, -16.1, -8.6, -3.2, 0, 1.2, 1, -1.1]; // Hz, dB (IEC 61672)
 /** the sum of levels, dB */ export const sum = L => 10 * Math.log10(L.reduce((s, v) => s + 10 ** (v / 10), 0));
@@ -36,11 +37,11 @@ export async function stored(ctx, bytes, level, { bands, options = {} }) {
 export function round(s, b) { const t = rounds.get(b), from = t ? EDGE : 0; s.buffer = b; s.loop = true; if (t) { s.loopStart = from; s.loopEnd = from + t; } s.start(0, from + Math.random() * (t ?? b.duration)); return s; }
 export function noise(ctx, bands, options) { const d = shaped(ctx.sampleRate, bands, options), b = ctx.createBuffer(1, d.length, ctx.sampleRate); b.copyToChannel(d, 0); return b; }
 
-const AIR = 343;
 /** The way from something that moves to the ear: input -> as late as the sound is under way -> dulled -> as loud -> from its side -> to.  put({ d: m, gain, cut: Hz, pan })
- *  The pitch needs no formula: what comes nearer is less and less late, so it is heard higher, and lower as it leaves. far: m; swift: s in which it follows (put may say another for once). quiet(s): nobody is there any more, all but the loudness stays. level: so loud from the first moment, for what sounds once */
-export function way(ctx, to, { far = 340, swift = .04, level = 0 } = {}) {
-  const input = ctx.createGain(), late = ctx.createDelay(far / AIR + .1), dull = ctx.createBiquadFilter(), near = ctx.createGain(), side = ctx.createStereoPanner(); dull.type = 'lowpass'; dull.Q.value = .4; near.gain.value = level; input.connect(late).connect(dull).connect(near).connect(side).connect(to);
+ *  What goes on sounding takes it by the window of all (source.js): with to = null nothing hears it until plug(to, true).
+ *  The pitch needs no formula: what comes nearer is less and less late, so it is heard higher, and lower as it leaves. far: m; swift: s in which it follows (put may say another for once). quiet(s): nobody is there any more, all but the loudness stays. */
+export function way(ctx, to, { far = 340, swift = .04 } = {}) {
+  const input = ctx.createGain(), late = ctx.createDelay(far / AIR + .1), dull = ctx.createBiquadFilter(), near = ctx.createGain(), side = ctx.createStereoPanner(); dull.type = 'lowpass'; dull.Q.value = .4; near.gain.value = 0; input.connect(late).connect(dull).connect(near).connect(side); if (to) side.connect(to);
   const move = (p, v, now, t) => now ? (p.cancelScheduledValues(ctx.currentTime), p.setValueAtTime(v, ctx.currentTime)) : p.setTargetAtTime(v, ctx.currentTime, t);
-  return { input, /** leap: it is another thing from now on, or has jumped: no sliding from there to here */ put({ d, gain, cut = 16000, pan = 0, swift: t = swift }, leap = false) { move(late.delayTime, Math.min(d, far) / AIR, leap, t); move(dull.frequency, cut, leap, t); near.gain.setTargetAtTime(gain, ctx.currentTime, t); move(side.pan, Math.max(-1, Math.min(1, pan)), leap, t); }, quiet(s = swift) { near.gain.setTargetAtTime(0, ctx.currentTime, s); }, dispose() { for (const n of [input, late, dull, near, side]) n.disconnect(); } };
+  return { input, plug(to, on) { if (on) side.connect(to); else side.disconnect(to); }, /** leap: it is another thing from now on, or has jumped: no sliding from there to here; sudden: as loud as told from this moment (what sounds once) */ put({ d, gain, cut = 16000, pan = 0, swift: t = swift }, leap = false, sudden = false) { if (Number.isNaN(d + gain + cut + pan)) return; /* what has no place just now is not heard from another: it stays as it was, and the picture goes on */ move(late.delayTime, Math.min(d, far) / AIR, leap, t); move(dull.frequency, cut, leap, t); sudden ? near.gain.setValueAtTime(gain, ctx.currentTime) : near.gain.setTargetAtTime(gain, ctx.currentTime, t); move(side.pan, Math.max(-1, Math.min(1, pan)), leap, t); }, quiet(s = swift) { near.gain.setTargetAtTime(0, ctx.currentTime, s); }, dispose() { for (const n of [input, late, dull, near, side]) n.disconnect(); } };
 }

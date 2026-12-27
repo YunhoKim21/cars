@@ -6,10 +6,12 @@
 //   values    the wheels, and the engine and the gearbox (schema/values.mjs): a new car says them in its .json, a car that is given to us in its about.json
 //   front     lamps in the front half and tails in the back half (forward +z), the left wheels on +x
 //   budget    triangles per level within BUDGET; faces of different parts lying within 1.5 mm of each other (z-fighting) under 0.06 m2 per level, the outside and the inside each
-//   afar      the colour from afar (_FAR) of a painted panel keeps its paint: at a vertex whose longest edge is l at most 0.3 m / l of it comes from what lies around (else a window's dark runs over a whole door)
+//   afar      the colour from afar (_FAR) of a painted panel keeps its paint: at a vertex whose longest edge is l at most 0.3 m / l of it comes from what lies around (else a window's dark runs over a whole door);
+//             and every level keeps the mean colour the car has near by (pipeline/shade.mjs faded()): three cars turned white from 30 m on
 //   shade     paint that lies in the open and is baked nearly black (_OPEN under .12) under .02 m2 per level: an inner sheet that comes through the outer one shows as black islands, and at LOD0 nobody sees it (pipeline/shade.mjs black())
+//   livery    every word and badge written on a car lies whole on the paint of its part (pipeline/livery.mjs cutOff()): a wheel arch cut the E and the G off the first van of the squad
 // Exit code 1 when anything fails. About ten seconds.
-import fs from 'fs'; import path from 'path'; import v from 'gltf-validator'; import * as THREE from 'three'; import { readGlb } from '../../../../../core/kit/binary.mjs'; import { triangles, fights } from '../../pipeline/coplanar.mjs'; import { black } from '../../pipeline/shade.mjs';
+import fs from 'fs'; import path from 'path'; import v from 'gltf-validator'; import * as THREE from 'three'; import { readGlb } from '../../../../../core/kit/binary.mjs'; import { triangles, fights } from '../../pipeline/coplanar.mjs'; import { black, faded } from '../../pipeline/shade.mjs'; import { cutOff, paintOf } from '../../pipeline/livery.mjs';
 import { selected } from '../../../../../core/site/assets.mjs';
 import { fleet } from '../../schema/fleet.mjs'; import { faultsOf } from '../../schema/values.mjs'; import { nodesOf } from '../../schema/joints.mjs'; import { facesOf } from '../../schema/lights.mjs';
 const vehicles = fleet(selected(),{verify:true});
@@ -38,6 +40,8 @@ for (const [id, k] of kinds) {
   const mid = role => { const L = levels[0].filter(t => t.role === role); return L.length ? L.reduce((s, t) => s + t.c.z * t.area, 0) / L.reduce((s, t) => s + t.area, 0) : null; }, fz = mid('lamp'), rz = mid('tail'); if (fz != null && fz < 0) fail(id, '앞등이 뒤쪽에 있음 (앞은 +z)'); if (rz != null && rz > 0) fail(id, '뒷등이 앞쪽에 있음');
   const tri = [info.triangles.lod0, info.triangles.lod1, info.triangles.lod2, info.triangles.lod3]; tri.forEach((n, i) => { if (n > BUDGET[i]) fail(id, `LOD${i} 삼각형 ${n} > ${BUDGET[i]}`); });
   const F = levels.map(L => fights(L, 0.0015)), hidden = f => Object.entries(f.by).reduce((s, [k, a]) => s + (/interior|liner/.test(k) ? a : 0), 0), z = F.map(f => f.total - hidden(f)), y = F.map(hidden); z.forEach((a, i) => { if (a > 0.06) fail(id, `LOD${i}에서 1.5 mm 안에 겹친 면 ${(a * 1e4).toFixed(0)} cm2`); }); /* the inside, behind tinted glass or a door, on its own */ y.forEach((a, i) => { if (a > 0.06) fail(id, `LOD${i} 실내에서 1.5 mm 안에 겹친 면 ${(a * 1e4).toFixed(0)} cm2`); });
+  if (k.import?.livery) for (const { what, part, lost } of cutOff(k.import.livery, paintOf(n => triangles(g, n)))) fail(id, `${what}의 ${(lost * 100).toFixed(1)}%가 ${part}의 칠 밖에 있어 잘림. import.livery에서 자리(z, y)나 높이(high)를 옮긴다`);
+  for (const what of faded(file)) fail(id, what);
   const soot = black(file); soot.forEach((a, i) => { if (a > .02) fail(id, `LOD${i}에서 밖으로 열린 도장 ${(a * 1e4).toFixed(0)} cm2가 거의 검게 구워짐 (겉판 밖으로 나온 안판을 본다)`); });
   console.log(`${id}: ${k.draft ? '초안' : `${s.title} / ${s.author} / ${s.licence}`}, 삼각형 ${tri.join('/')}, 겹친 면 ${z.map(a => (a * 1e4).toFixed(0)).join('/')} (실내 ${y.slice(0, 2).map(a => (a * 1e4).toFixed(0)).join('/')}) cm2, 크기 ${(all.max.z - all.min.z).toFixed(2)} x ${(all.max.x - all.min.x).toFixed(2)} x ${all.max.y.toFixed(2)} m`); }
 console.log(bad ? `틀린 것 ${bad}` : '모두 맞음'); process.exitCode = bad ? 1 : 0;

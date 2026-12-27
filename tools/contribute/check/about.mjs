@@ -1,15 +1,17 @@
 // about.json: who made a thing, from what and under which terms. The same file, with the same fields, for every kind; what only its kind needs, and stands nowhere else, stands under the name of the kind ("car": { driving }; kinds.mjs `own`).
 //   { kind, name, made: { by, url, with: [] }, licence, source: [{ what, from | title, author, licence, url }], changed: [[part, how]], <kind>: { ... } }
 //   paper(thing, tell)     looks at the common fields      words(thing, text, tell)  at names that are not ours, in `text`: whatever the thing carries inside
+//   asReal(about)         made like the real one and not altered yet (changed: []): it may stand in the garage, the game takes it once it is altered (../accept.mjs)
 //   creditOf(about)        the source as the game's lists have it (domains/vehicles/_module/schema/fleet.mjs)
 import fs from 'node:fs'; import { KINDS } from './kinds.mjs';
 export const LICENCES = { 'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/', MIT: 'https://opensource.org/license/mit' }, WHAT = ['치수', '모양', '모델', '도구', '규칙', '상상'], USUAL = ['CC0-1.0', 'CC-BY-4.0'];
 const WORDS = JSON.parse(fs.readFileSync(new URL('./words.json', import.meta.url), 'utf8')), text = v => typeof v === 'string' && v.trim().length > 0;
+export const asReal = about => Array.isArray(about?.changed) && !about.changed.length;
 export function creditOf(about) {
   const from = (about.source ?? []).find(s => s.what === '모델'); // made of somebody else's model: it carries his name and his terms
   return { title: from?.title ?? about.name, author: [from?.author, about.made?.by].filter(Boolean).join(', '), ...(about.made?.url ? { authorUrl: about.made.url } : {}), licence: about.licence, licenceUrl: LICENCES[about.licence], url: from?.url ?? about.made?.url ?? '', via: '기여 (PR)', changes: (about.changed ?? []).map(c => c.join(': ')).join('; ') };
 }
-export function paper({ kind, about }, { bad }) {
+export function paper({ kind, about }, { bad, warn }) {
   const K = KINDS[kind], say = (what, fix) => bad('about.json', what, fix), copy = `${K.example}이 본보기입니다.`;
   if (about.kind !== kind) say(`kind가 ${about.kind ? `"${about.kind}"입니다` : '없습니다'}`, `${K.folder}/ 안의 것은 "kind": "${kind}"입니다.`);
   if (!text(about.name) || about.name.length > 24) say('name(게임에 보이는 이름)이 없거나 너무 깁니다', '우리가 지은 이름을 24자 안으로 적으세요. 실제 상표나 제품의 이름은 쓰지 않습니다.');
@@ -25,10 +27,11 @@ export function paper({ kind, about }, { bad }) {
     else if (s.what === '모델') { for (const k of ['title', 'author', 'licence', 'url']) if (!text(s[k])) say(`source[${i}]: 남의 모델에서 가져왔는데 ${k}이 없습니다`, 'title, author, licence, url을 모두 적으세요. 비워 두면 저작자를 밝히는 조건(CC BY)을 어깁니다.'); if (s.licence && !/^(CC0-1\.0|CC-BY-[34]\.0)$/.test(s.licence)) say(`source[${i}]: ${s.licence}인 모델은 쓸 수 없습니다`, 'CC0나 CC BY만 됩니다. SA, NC, ND가 붙은 것, "개인용", 게임에서 뽑은 것은 안 됩니다.'); if (/^CC-BY/.test(s.licence ?? '') && about.licence === 'CC0-1.0') say('CC BY인 모델에서 가져온 것을 CC0로 낼 수 없습니다', 'licence를 CC-BY-4.0으로 바꾸세요.'); }
     else if (!text(s.from)) say(`source[${i}].from이 없습니다`, '어디서 보았는지 한 줄로 적으세요. 주소가 있으면 url에.');
   }
-  // made after something real, or after a sample: it keeps the sizes and has looks of its own
+  // made after something real, or after a sample: first like it, then with looks of its own. The first step alone is told by an empty list
   const table = Array.isArray(about.changed) && about.changed.every(c => Array.isArray(c) && c.length === 2 && c.every(text)) ? about.changed : null, copied = S.some(s => ['치수', '모양', '도구'].includes(s?.what)), open = (K.look ?? []).filter(p => !table?.some(([q]) => q.includes(p)));
   if (about.changed && !table) say('changed의 꼴이 다릅니다', '[["그릴", "무엇을 어떻게 바꿨는지"], …]처럼 두 칸짜리 줄로 적으세요.');
-  else if (copied && open.length) say(`changed(바꾼 모양의 표)에 빠진 줄이 있습니다: ${open.join(', ')}`, `실제 것이나 본보기를 보고 만들었으면 치수와 비율만 따르고 생김새는 바꿉니다. ${K.look.join(', ')}마다 한 줄씩 어떻게 바꿨는지 적으세요. 그 부품이 없으면 "없음"이라고 적습니다. 바꾸지 않았으면 먼저 바꾸세요.`);
+  else if (K.look && asReal(about)) warn('about.json', '변형하기 전의 본모습입니다 (changed가 비어 있습니다)', `대기 차고까지는 이대로 갑니다. 게임에는 ${K.look.join(', ')}을 바꾸고 changed에 한 줄씩 적은 뒤에 들어갑니다.`);
+  else if (copied && open.length) say(`changed(바꾼 모양의 표)에 빠진 줄이 있습니다: ${open.join(', ')}`, `변형했으면 ${K.look.join(', ')}마다 한 줄씩 어떻게 바꿨는지 적으세요. 그 부품이 없으면 "없음"이라고 적습니다. 실제 차와 같게만 만들고 아직 변형하지 않았으면 "changed": []로 둡니다.`);
   if (K.own && (!about[kind] || typeof about[kind] !== 'object')) say(`"${kind}" 칸이 없습니다`, `${K.word}만의 값이 들어가는 칸입니다. ${copy}`);
 }
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), anyOf = L => new RegExp(L.map(w => /^[\x20-\x7e]+$/.test(w) ? `(?<![a-z0-9])${escape(w)}(?![a-z0-9])` : escape(w)).join('|'), 'gi'), MARKS = anyOf([...WORDS.makers, ...WORDS.models]), NAMES = anyOf([...WORDS.makers, ...WORDS.models, ...WORDS.name]);
