@@ -10,22 +10,36 @@
 - **게임에 넣는 것은 그다음입니다.** 대기 차고의 차 가운데 골라 넣고, 만든 이의 이름이 게임에 나옵니다.
 - 건물 같은 다른 것은 저마다 저장소가 따로 생깁니다.
 
-## 시작
+## 새 컴퓨터에서 시작하기
 
-[Git](https://git-scm.com)과 [Node.js](https://nodejs.org) 22 이상만 있으면 됩니다.
+깔 것은 넷입니다: [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22 이상, [uv](https://docs.astral.sh/uv/)(파이썬을 알아서 받아 줍니다), Chrome이나 Edge. Blender는 없어도 됩니다.
 
 ```
+winget install Git.Git OpenJS.NodeJS.LTS astral-sh.uv      Windows
+brew install git node uv                                   Mac
+```
+
+```
+git clone https://github.com/dizytal-twin/cars
+cd cars
 npm install
 npm start
 ```
 
-`http://127.0.0.1:5850/cars/`에 본보기 차 두 대가 나옵니다. 자기 컴퓨터에서만 열리고 아무것도 밖으로 보내지 않습니다.
+1. `http://127.0.0.1:5850/cars/`에 차들이 나옵니다. 하나를 골라 살펴보고 몰아 봅니다. 자기 컴퓨터에서만 열리고 아무것도 밖으로 보내지 않습니다. 그 번호를 다른 것이 쓰고 있으면 `npm start -- 5870`.
+2. 만드는 도구가 도는지 본보기를 한 번 지어 봅니다. 처음에는 Blender의 파이썬판(약 400 MB)을 받느라 오래 걸립니다.
+   `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/dotori/make/make.py .cache/out`
+3. 에이전트를 이 폴더에서 열고 아래처럼 말합니다.
+
+이미 있는 차를 이어서 고칠 때는 이렇게 말합니다: "`cars/daon`을 이어서 고쳐 줘. 실제 차와 견주어 앞얼굴에서 가장 다른 것 셋부터." 여럿이 나눠 만드는 법은 [나눠 만들기](AGENTS.md#나눠-만들기)에 있습니다.
 
 ## 만들기
 
 AI 에이전트(Claude Code 같은 것)를 이 폴더에서 열고 말하면 됩니다. 에이전트는 `AGENTS.md`를 읽고 시작합니다.
 
 > 짐칸이 긴 작은 승합차를 만들어 줘. 이름은 "조약돌".
+
+실제 차를 따라 만들 때는 어느 해의 어느 급인지까지 말해 주면 됩니다. 에이전트가 공개된 사진을 찾아 우리 차를 같은 자리에서 겹쳐 보며 맞춥니다.
 
 사람이 직접 Blender로 만들어도 됩니다. 지킬 것은 같습니다: [차의 약속](domains/vehicles/_module/docs/contract.md).
 
@@ -63,6 +77,7 @@ npm run check
 |---|---|
 | `cars/<이름>/` | 만든 차. **여기만 고칩니다** |
 | `cars/dotori/` | 본보기. 겉면을 처음부터 지은 작은 차와 그 스크립트(`make/`) |
+| `cars/daon/`, `cars/narae/`, `cars/yeoul/` | 실제 차와 거의 같게 만든 세 대. [만든 기록](.claude/skills/make-car/references/worked.md) |
 | `cars/dump/` | 값의 본보기. 상자로 지은 여덟 바퀴 덤프트럭. 이런 상자 모양은 본보기라서 있는 것이고, 보내는 차는 [받는 기준](AGENTS.md#받는-기준)을 지켜야 합니다 |
 | `domains/vehicles/_module/docs/` | 차가 지킬 숫자와 이름 |
 | `domains/vehicles/_module/pipeline/made/` | 차를 만드는 파이썬 도구 |
