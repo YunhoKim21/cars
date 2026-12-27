@@ -51,15 +51,15 @@ const REHEARSAL = [
 ];
 export const lighter = '삼각형을 줄이고, 한 점을 여러 삼각형이 나눠 쓰게(인덱스) 하고, 쓰지 않는 정점 속성과 그림을 빼세요. 그림이 있으면 그것이 대개 가장 큽니다.';
 const TAKE = /^sounds\/[a-z0-9-]+\.ogg$/;
-/** the parts by their names, for whoever alters the car by hand: the game never reads it */ const PARTS = 'make/parts.glb';
-export function shape(name) { const own = new Set([`${name}.glb`, `${name}.json`, `${name}-near.glb`, `${name}-near.json`, 'head.glb', 'tail.glb']); return { need: [name + '.glb', name + '.json'], mine: f => own.has(f) || TAKE.test(f), most: f => TAKE.test(f) ? Infinity /* takesOf says it, in the words of a recording */ : f === name + '-near.glb' ? SIZE.near : f === PARTS ? SIZE.parts : /^(head|tail)\.glb$/.test(f) ? SIZE.lamp : SIZE.car, all: SIZE.folder }; }
+/** what the car is made from: its parts by their names, for whoever alters it by hand (make/parts.glb), and the skins it was cut from. The game never reads them */ const MADE = /^make\/[\w./-]+\.glb$/;
+export function shape(name) { const own = new Set([`${name}.glb`, `${name}.json`, `${name}-near.glb`, `${name}-near.json`, 'head.glb', 'tail.glb']); return { need: [name + '.glb', name + '.json'], mine: f => own.has(f) || TAKE.test(f), most: f => TAKE.test(f) ? Infinity /* takesOf says it, in the words of a recording */ : f === name + '-near.glb' ? SIZE.near : MADE.test(f) ? SIZE.parts : /^(head|tail)\.glb$/.test(f) ? SIZE.lamp : SIZE.car, all: SIZE.folder }; }
 export async function examine({ name, dir, about, files: there = [], path: place }, tell) {
   const { bad, warn, facts } = tell, [info, noInfo] = read(path.join(dir, name + '.json'));
   if (noInfo && noInfo !== '없음') bad('values', `${name}.json을 읽을 수 없습니다: ${noInfo}`, 'JSON의 꼴을 고치세요.');
   const glb = path.join(dir, name + '.glb'); if (!info || !fs.existsSync(glb)) return;
   let g; try { g = readGlb(glb); } catch (e) { bad('glb', `${name}.glb을 읽을 수 없습니다: ${e.message.split(' ' + glb)[0]}`, 'glTF 2.0 바이너리(.glb) 하나로 내보내세요. 그림과 자료는 파일 안에 넣습니다.'); return; }
   const J = g.json; words({ name, about }, JSON.stringify({ ...J, asset: { ...J.asset, extras: undefined, copyright: undefined } }) + JSON.stringify(info), tell); pictures(g, bad, warn);
-  if (fs.existsSync(path.join(dir, PARTS))) try { const P = readGlb(path.join(dir, PARTS)); words({ name, about }, JSON.stringify({ ...P.json, asset: undefined }), tell); pictures(P, bad, warn); } catch (e) { bad('glb', `${PARTS}을 읽을 수 없습니다: ${e.message.split(' ' + dir)[0]}`, 'glTF 2.0 바이너리(.glb) 하나로 내보내세요.'); }
+  for (const { name: f, link } of there) if (MADE.test(f) && !link) try { const P = readGlb(path.join(dir, f)); words({ name, about }, JSON.stringify({ ...P.json, asset: undefined }), tell); pictures(P, bad, warn); } catch (e) { bad('glb', `${f}을 읽을 수 없습니다: ${e.message.split(' ' + dir)[0]}`, 'glTF 2.0 바이너리(.glb) 하나로 내보내세요.'); }
   for (const m of J.materials ?? []) { if ((m.extras?.role ?? m.name) !== 'paint' || m.pbrMetallicRoughness?.baseColorTexture) continue; const f = m.pbrMetallicRoughness?.baseColorFactor?.slice(0, 3); if (f?.some(v => v < .9)) warn('paint', `칠(paint)의 바탕이 흰색이 아닙니다: ${f.map(v => +v.toFixed(2)).join(', ')}`, '게임은 이 바탕에 차의 색을 곱하므로 색이 그만큼 어둡거나 물듭니다. baseColorFactor를 1, 1, 1로 두고, 어떤 색으로 나올지는 게임에 맡기세요. 늘 같은 색이어야 하는 자리는 역할을 body로 합니다.'); }
   // the values, before anybody stumbles over them
   const s = info.size ?? {}, need = [['size.length', s.length, 1.5, 16], ['size.width', s.width, .8, 4], ['size.height', s.height, .8, 5], ['wheelbase', info.wheelbase, 1, 12], ['mass', info.mass, 300, 70000], ['steer', info.steer, 15, 60]]; let broken = false;

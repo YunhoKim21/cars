@@ -2,7 +2,7 @@
 //   await examine(dir, kind) -> { path, kind, name, ok, findings: [{ rule, level: 'error' | 'warn', what, fix }], facts }
 // Every finding says what is wrong and how to put it right, for an agent to read. Nothing of the thing is ever run here: its files are read as data.
 import { files, thingAt, NAME } from './folder.mjs'; import { KINDS } from './kinds.mjs'; import { paper } from './about.mjs';
-const PHOTO = /\.(?:jpe?g|png|webp|gif|heic|tiff?|psd|pdf|mp4|mov)$/i, COMMON = /^(?:about\.json|README\.md)$/, MAKE = /^make\/(?:parts\.glb|[\w./-]+\.(?:py|json|md|txt|mjs))$/;
+const PHOTO = /\.(?:jpe?g|png|webp|gif|heic|tiff?|psd|pdf|mp4|mov)$/i, COMMON = /^(?:about\.json|README\.md)$/, MAKE = /^make\/[\w./-]+\.(?:glb|py|json|md|txt|mjs)$/;
 export async function examine(dir, kind) {
   const K = KINDS[kind], thing = thingAt(dir, kind), findings = [], facts = {}, add = level => (rule, what, fix) => { findings.push({ rule, level, what, fix }); }, tell = { bad: add('error'), warn: add('warn'), facts, get fine() { return !findings.some(f => f.level === 'error'); }, /** is there a fault of one of these rules */ has: (...rules) => findings.some(f => f.level === 'error' && rules.includes(f.rule)) }, { bad, warn } = tell, M = await import(`./${kind}.mjs`) /* by its name: a package has the checks of its own kinds only */;
   if (K.pages.includes(thing.name)) bad('folder', `"${thing.name}"은 화면의 주소가 쓰는 이름입니다`, '다른 이름을 고르세요.');
