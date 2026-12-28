@@ -95,63 +95,59 @@
  "changed": [],
  "car": {
   "sounds": {
-   "engine-800-off.ogg": {
+   "pull-800.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-800-on.ogg": {
+   "pull-1010.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-1360-off.ogg": {
+   "pull-1270.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-1360-on.ogg": {
+   "pull-1600.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-1950-off.ogg": {
+   "pull-2020.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-1950-on.ogg": {
+   "pull-2540.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-2790-off.ogg": {
+   "pull-3200.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-2790-on.ogg": {
+   "pull-4030.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-3990-off.ogg": {
+   "trail-800.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "engine-3990-on.ogg": {
+   "trail-1110.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-800.ogg": {
+   "trail-1530.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-1360.ogg": {
+   "trail-2110.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-1950.ogg": {
+   "trail-2920.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "exhaust-2790.ogg": {
-    "from": "직접",
-    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
-   },
-   "exhaust-3990.ogg": {
+   "trail-4030.ogg": {
     "from": "직접",
     "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    }

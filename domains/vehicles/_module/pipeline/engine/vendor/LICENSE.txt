@@ -1,5 +1,5 @@
 engine-sim, https://github.com/ange-yaghi/engine-sim, commit 85f7c3b: MIT licence. static/live/ ships it compiled
-(engine-sim.js, engine-sim.wasm), with its engine scripts and impulse responses.
+(engine-sim.js, engine-sim.wasm), with its engine scripts.
 
 Copyright 2022 AngeTheGreat (Ange Yaghi)
 

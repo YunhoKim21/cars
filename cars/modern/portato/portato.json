@@ -458,201 +458,188 @@
  },
  "engine": [
   {
-   "file": "engine-800-off.ogg",
-   "rpm": 800,
-   "load": 0,
-   "from": "engine"
-  },
-  {
-   "file": "engine-800-on.ogg",
-   "rpm": 800,
-   "load": 1,
-   "from": "engine"
-  },
-  {
-   "file": "engine-1360-off.ogg",
-   "rpm": 1360,
-   "load": 0,
-   "from": "engine"
-  },
-  {
-   "file": "engine-1360-on.ogg",
-   "rpm": 1360,
-   "load": 1,
-   "from": "engine"
-  },
-  {
-   "file": "engine-1950-off.ogg",
-   "rpm": 1950,
-   "load": 0,
-   "from": "engine"
-  },
-  {
-   "file": "engine-1950-on.ogg",
-   "rpm": 1950,
-   "load": 1,
-   "from": "engine"
-  },
-  {
-   "file": "engine-2790-off.ogg",
-   "rpm": 2790,
-   "load": 0,
-   "from": "engine"
-  },
-  {
-   "file": "engine-2790-on.ogg",
-   "rpm": 2790,
-   "load": 1,
-   "from": "engine"
-  },
-  {
-   "file": "engine-3990-off.ogg",
-   "rpm": 3990,
-   "load": 0,
-   "from": "engine"
-  },
-  {
-   "file": "engine-3990-on.ogg",
-   "rpm": 3990,
-   "load": 1,
-   "from": "engine"
-  },
-  {
-   "file": "exhaust-800.ogg",
+   "file": "pull-800.ogg",
    "rpm": 800,
    "load": 1,
    "from": "exhaust"
   },
   {
-   "file": "exhaust-1360.ogg",
-   "rpm": 1360,
+   "file": "pull-1010.ogg",
+   "rpm": 1010,
    "load": 1,
    "from": "exhaust"
   },
   {
-   "file": "exhaust-1950.ogg",
-   "rpm": 1950,
+   "file": "pull-1270.ogg",
+   "rpm": 1270,
    "load": 1,
    "from": "exhaust"
   },
   {
-   "file": "exhaust-2790.ogg",
-   "rpm": 2790,
+   "file": "pull-1600.ogg",
+   "rpm": 1600,
    "load": 1,
    "from": "exhaust"
   },
   {
-   "file": "exhaust-3990.ogg",
-   "rpm": 3990,
+   "file": "pull-2020.ogg",
+   "rpm": 2020,
    "load": 1,
+   "from": "exhaust"
+  },
+  {
+   "file": "pull-2540.ogg",
+   "rpm": 2540,
+   "load": 1,
+   "from": "exhaust"
+  },
+  {
+   "file": "pull-3200.ogg",
+   "rpm": 3200,
+   "load": 1,
+   "from": "exhaust"
+  },
+  {
+   "file": "pull-4030.ogg",
+   "rpm": 4030,
+   "load": 1,
+   "from": "exhaust"
+  },
+  {
+   "file": "trail-800.ogg",
+   "rpm": 800,
+   "load": 0,
+   "from": "exhaust"
+  },
+  {
+   "file": "trail-1110.ogg",
+   "rpm": 1110,
+   "load": 0,
+   "from": "exhaust"
+  },
+  {
+   "file": "trail-1530.ogg",
+   "rpm": 1530,
+   "load": 0,
+   "from": "exhaust"
+  },
+  {
+   "file": "trail-2110.ogg",
+   "rpm": 2110,
+   "load": 0,
+   "from": "exhaust"
+  },
+  {
+   "file": "trail-2920.ogg",
+   "rpm": 2920,
+   "load": 0,
+   "from": "exhaust"
+  },
+  {
+   "file": "trail-4030.ogg",
+   "rpm": 4030,
+   "load": 0,
    "from": "exhaust"
   }
  ],
  "levels": {
-  "engine-800-off.ogg": {
-   "loud": 0.07,
+  "pull-800.ogg": {
+   "loud": 0.06759,
    "seconds": 1.95,
-   "jump": 0.033,
-   "gap": 0,
-   "of": "ae327fb5aa4297bc"
-  },
-  "engine-800-on.ogg": {
-   "loud": 0.07623,
-   "seconds": 1.95,
-   "jump": 0.028,
-   "gap": 0,
-   "of": "02de3af19d97a2eb"
-  },
-  "engine-1360-off.ogg": {
-   "loud": 0.04865,
-   "seconds": 1.941,
-   "jump": 0.096,
-   "gap": 0,
-   "of": "b731748d8f192d24"
-  },
-  "engine-1360-on.ogg": {
-   "loud": 0.08043,
-   "seconds": 1.941,
-   "jump": 0.008,
-   "gap": 0,
-   "of": "46169325f3c39a5c"
-  },
-  "engine-1950-off.ogg": {
-   "loud": 0.06393,
-   "seconds": 1.969,
    "jump": 0.017,
    "gap": 0,
-   "of": "7d8f495b7092871a"
+   "of": "5f659a1c1c026941"
   },
-  "engine-1950-on.ogg": {
-   "loud": 0.06973,
-   "seconds": 1.969,
-   "jump": 0.06,
+  "pull-1010.ogg": {
+   "loud": 0.06102,
+   "seconds": 2.02,
+   "jump": 0.021,
    "gap": 0,
-   "of": "cd9cd85c648b033e"
+   "of": "9a874410e4fa7727"
   },
-  "engine-2790-off.ogg": {
-   "loud": 0.05176,
-   "seconds": 1.935,
-   "jump": 0.18,
+  "pull-1270.ogg": {
+   "loud": 0.06074,
+   "seconds": 2.079,
+   "jump": 0.0039,
    "gap": 0,
-   "of": "de8ff3d4a62a6403"
+   "of": "b8d41b622b972f06"
   },
-  "engine-2790-on.ogg": {
-   "loud": 0.05725,
-   "seconds": 1.935,
-   "jump": 0.041,
+  "pull-1600.ogg": {
+   "loud": 0.06135,
+   "seconds": 2.025,
+   "jump": 0.024,
    "gap": 0,
-   "of": "6c1badda492b2504"
+   "of": "f09502bf641bfdf1"
   },
-  "engine-3990-off.ogg": {
-   "loud": 0.05656,
-   "seconds": 1.955,
-   "jump": 0.25,
+  "pull-2020.ogg": {
+   "loud": 0.05517,
+   "seconds": 2.079,
+   "jump": 0.063,
    "gap": 0,
-   "of": "7636e56d57bd1e09"
+   "of": "5b856db7b76a38b7"
   },
-  "engine-3990-on.ogg": {
-   "loud": 0.06524,
-   "seconds": 1.955,
-   "jump": 0.033,
+  "pull-2540.ogg": {
+   "loud": 0.05636,
+   "seconds": 2.031,
+   "jump": 0.092,
    "gap": 0,
-   "of": "f165eaf4754ce6f4"
+   "of": "da38f1cb9e6b0720"
   },
-  "exhaust-800.ogg": {
-   "loud": 0.01893,
+  "pull-3200.ogg": {
+   "loud": 0.05685,
+   "seconds": 2.063,
+   "jump": 0.04,
+   "gap": 0,
+   "of": "46b37d2abc3d9f12"
+  },
+  "pull-4030.ogg": {
+   "loud": 0.05282,
+   "seconds": 2.055,
+   "jump": 0.51,
+   "gap": 0,
+   "of": "3a3a8fdb9d32fd7d"
+  },
+  "trail-800.ogg": {
+   "loud": 0.06342,
    "seconds": 1.95,
+   "jump": 0.0054,
+   "gap": 0,
+   "of": "17158a5c081522b4"
+  },
+  "trail-1110.ogg": {
+   "loud": 0.03642,
+   "seconds": 2.054,
    "jump": 0.11,
    "gap": 0,
-   "of": "f20b90e4916eb7fd"
+   "of": "c0a1a77da7d9f702"
   },
-  "exhaust-1360.ogg": {
-   "loud": 0.03787,
-   "seconds": 1.941,
-   "jump": 0.019,
+  "trail-1530.ogg": {
+   "loud": 0.03837,
+   "seconds": 2.039,
+   "jump": 0.29,
    "gap": 0,
-   "of": "0272082c45f3153f"
+   "of": "aa4ea0069838d43d"
   },
-  "exhaust-1950.ogg": {
-   "loud": 0.02943,
-   "seconds": 1.969,
-   "jump": 0.46,
-   "gap": 0,
-   "of": "cd5f3c654a869c56"
-  },
-  "exhaust-2790.ogg": {
-   "loud": 0.03543,
-   "seconds": 1.935,
+  "trail-2110.ogg": {
+   "loud": 0.04245,
+   "seconds": 2.047,
    "jump": 0.18,
    "gap": 0,
-   "of": "a6e3b3712fe57e96"
+   "of": "3b82362b4aa07e74"
   },
-  "exhaust-3990.ogg": {
-   "loud": 0.02153,
-   "seconds": 1.955,
-   "jump": 0.54,
+  "trail-2920.ogg": {
+   "loud": 0.04578,
+   "seconds": 2.055,
+   "jump": 0.11,
    "gap": 0,
-   "of": "c5f932bfaef02d19"
+   "of": "15acea14bab651fe"
+  },
+  "trail-4030.ogg": {
+   "loud": 0.03984,
+   "seconds": 2.055,
+   "jump": 0.042,
+   "gap": 0,
+   "of": "aea4348dcc435fbe"
   }
  }
 }

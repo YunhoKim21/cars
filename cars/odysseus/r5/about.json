@@ -3,9 +3,14 @@
  "maker": "오디세우스",
  "name": "R5",
  "year": 2019,
- "tags": ["compact", "coupe"],
+ "tags": [
+  "compact",
+  "coupe"
+ ],
  "says": "네 바퀴를 모두 굴리는 고성능 쿠페다. 문은 두 개다.",
- "was": ["narae"],
+ "was": [
+  "narae"
+ ],
  "made": {
   "by": "YunhoKim21",
   "url": "https://github.com/YunhoKim21",
@@ -73,6 +78,10 @@
   {
    "what": "도구",
    "from": "psb0623이 이름을 나래에서 오디세우스 R5로 바꿨다. 모양과 값은 그대로다"
+  },
+  {
+   "what": "도구",
+   "from": "엔진 소리는 녹음이 아니라 엔진의 값(driving.motor)에서 npm run engine이 계산한 것. 기통 수와 배기량, 터보는 제원이고 관의 길이는 어림이다"
   }
  ],
  "changed": [],
@@ -95,86 +104,74 @@
    "reverse": 3.478,
    "final": 3.204,
    "drag": 0.32,
-   "frontShare": 0.56
+   "frontShare": 0.56,
+   "motor": {
+    "cylinders": 6,
+    "bank": 90,
+    "litres": 2.9,
+    "turbo": true,
+    "pipe": 2.6,
+    "open": 0.35,
+    "tail": 0.9,
+    "intake": 0.45
+   }
   },
   "sounds": {
-   "idle.ogg": {
-    "from": "CC0",
-    "title": "Porsche Cayenne Idling",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840317/"
+   "pull-650.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "pull-1500.ogg": {
-    "from": "CC0",
-    "title": "Porsche Cayenne Slowly Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840333/"
+   "pull-900.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "pull-2000.ogg": {
-    "from": "CC0",
-    "title": "Porsche Cayenne Slowly Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840333/"
+   "pull-1250.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "pull-2800.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Slowly Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840305/"
+   "pull-1740.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "pull-3600.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Slowly Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840305/"
+   "pull-2410.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "pull-4400.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Slowly Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840305/"
+   "pull-3340.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "pull-5300.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Slowly Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840305/"
+   "pull-4640.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "pull-6300.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Slowly Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840305/"
+   "pull-6430.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "trail-2000.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840306/"
+   "trail-650.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "trail-2700.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840306/"
+   "trail-1030.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "trail-3400.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840306/"
+   "trail-1630.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "trail-4000.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840306/"
+   "trail-2570.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    },
-   "trail-4600.ogg": {
-    "from": "CC0",
-    "title": "2019 Porsche Cayenne Revving",
-    "author": "Robo9418",
-    "url": "https://freesound.org/people/Robo9418/sounds/840306/"
+   "trail-4070.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
+   },
+   "trail-6430.ogg": {
+    "from": "직접",
+    "how": "엔진의 값(driving.motor)에서 계산해 만든 소리. 녹음이 아니다. 기름 엔진은 engine-sim(AngeTheGreat, MIT)으로 가스와 피스톤을 풀었다"
    }
   }
  }

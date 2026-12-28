@@ -4,7 +4,7 @@
 2. **고치고 같은 자리에 쓴다**: File → Export → glTF 2.0, 형식 glTF Binary(.glb), 같은 이름 `parts.glb`. 다른 설정은 그대로 둔다.
 3. **차로 만든다**: 저장소의 맨 위 폴더에서
    `uv run --no-project --python 3.13 --with bpy==5.3.1 --with scipy --with shapely python cars/exodus/x80/make/make.py`
-   모양만 빨리 보려면 뒤에 `shade=0`을 붙인다(빛이 닿는 정도를 굽지 않는다). 보내기 전에는 붙이지 않고 다시 한다. 그다음 `npm run sounds -- cars/exodus/x80`, `npm run check -- cars/exodus/x80`, `npm run look -- cars/exodus/x80`.
+   모양만 빨리 보려면 뒤에 `shade=0`을 붙인다(빛이 닿는 정도를 굽지 않는다). 보내기 전에는 붙이지 않고 다시 한다. 그다음 `npm run engine -- cars/exodus/x80`(엔진 소리. `driving.motor`의 값에서 만든다), `npm run check -- cars/exodus/x80`, `npm run look -- cars/exodus/x80`.
 
 `x80.glb`와 `x80.json`이 모든 단계까지 새로 써진다. 고친 부품의 이름이 `changed by hand:` 뒤에 나온다. 아무것도 고치지 않았으면 `nothing`이고 차는 전과 같다.
 
@@ -64,7 +64,6 @@
 | `panels.py` | 겉면에서 오리는 윤곽: 보닛, 문, 창, 그릴, 등, 범퍼, 배기구 |
 | `parts.py` | 거울, 손잡이, 와이퍼, 번호판, 실내, 좌석 |
 | `rims.py` | 휠과 타이어 |
-| `sound.py` | 엔진 소리. 녹음이 아니라 폭발 순서에서 계산한 것 |
 | `make.py` | 모두 합쳐 쓴다. `parts.glb`에서 손으로 고친 것을 넣는다. 뒤에 `fresh`를 붙이면 스크립트만으로 짓는다 |
 
 - 스크립트를 고친 뒤에는 `make.py fresh`로 돌린다. `parts.glb`를 스크립트대로 새로 쓰므로 **손으로 고친 것은 사라진다.** 손으로 고친 뒤에는 붙이지 않는다.

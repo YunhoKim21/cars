@@ -21,7 +21,6 @@ import hull
 import panels
 import parts
 import rims
-import sound
 from cut import View, X, Y
 from sheet import Sheets
 
@@ -77,8 +76,8 @@ def told(S, L0):
         gx, gy, _ = panels.GRIPS['door' + row]
         for s, k in (('left', 1), ('right', -1)): doors.append(dict(name=f'door_{row}{s[0].upper()}', side=s, row='front' if row == 'F' else 'rear', at=at((hinge, high, (skin(hinge, high) - .045) * k)), axis=[0, -k, 0], limits=[0, limit], grips=dict(out=at((gx, gy, (skin(gx, gy) + .02) * k)), **{'in': at((gx - .30, gy - .09, .74 * k))}), of=[('door' + row, k < 0)]))
     x, y, z, radius, lean = parts.CABIN['wheel']; steer = dict(at=at((x, y, z)), rest=[round(float(np.sin(lean / 2)), 5), 0, 0, round(float(np.cos(lean / 2)), 5)], axis=[0, 0, 1], radius=radius)
-    old = Path(__file__).resolve().parents[1] / (NAME + '.json'); measured = json.loads(old.read_text(encoding='utf-8')).get('levels') if old.exists() else None  # how loud the recordings are (npm run sounds): still true while they are the same
-    info = dict(kind='made-' + NAME, size=size, wheels=wheels, wheelbase=WHEELBASE, track=[2 * HALF['F'], 2 * HALF['R']], mass=MASS, drive='rear', engine=sound.ENGINE, **({'levels': measured} if measured else {}), steer=STEER, middle=round(float(mid), 4), pieces=[dict(name=n, **(dict(on=o) if o else {})) for n, o in PIECES.items()],
+    old = Path(__file__).resolve().parents[1] / (NAME + '.json'); had = json.loads(old.read_text(encoding='utf-8')) if old.exists() else {}; kept = {k: had[k] for k in ('engine', 'levels') if k in had}  # the sounds: npm run engine makes them out of driving.motor and writes them there
+    info = dict(kind='made-' + NAME, size=size, wheels=wheels, wheelbase=WHEELBASE, track=[2 * HALF['F'], 2 * HALF['R']], mass=MASS, drive='rear', **kept, steer=STEER, middle=round(float(mid), 4), pieces=[dict(name=n, **(dict(on=o) if o else {})) for n, o in PIECES.items()],
                 box=dict(centre=[0, r3((.08 + size['height']) / 2), 0], half=[r3(size['width'] / 2), r3((size['height'] - .08) / 2), r3(size['length'] / 2)]), doors=[{k: v for k, v in d.items() if k != 'of'} for d in doors], steering=steer, seats=[dict(s, hip=at(s['hip']), feet=dict(zip('lr', (at(f) for f in s['feet'])))) for s in parts.SEATS])
     return info, [dict(name='cabin', at=[0, 0, 0], of=[('cabin', None)]), dict(steer, name='steering', of=[('steering', None)]), *doors]
 

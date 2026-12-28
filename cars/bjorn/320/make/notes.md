@@ -46,4 +46,4 @@
 
 ## 소리
 
-`sounds/`의 열세 개는 `sounds.py`가 CC0 녹음 둘에서 만들었다(출처는 `about.json`). 파일을 바꾸면 `npm run sounds -- cars/bjorn/320`로 크기를 다시 잰다.
+엔진 소리는 `driving.motor`의 값에서 `npm run engine -- cars/bjorn/320`이 만든다. 관의 길이는 어림이다. 2026-12-28까지는 CC0 녹음 둘에서 만든 것을 썼다(5eacaa7에 남아 있다).
