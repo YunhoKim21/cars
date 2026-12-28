@@ -52,6 +52,11 @@ def biggest(g):
 GRID = 2e-5
 
 
+def areas(g):
+    """only the faces of an outline: where two borders run along each other an intersection also leaves lines and points, and the next step refuses a mixture"""
+    return shapely.union_all([p for p in getattr(g, 'geoms', [g]) if isinstance(p, Polygon) and p.area > 0], grid_size=GRID)
+
+
 def pieces(g):
     """the parts of an outline that are more than slivers (4 cm2), the largest first"""
     return sorted((p for p in getattr(g, 'geoms', [g]) if isinstance(p, Polygon) and p.area > 4e-4), key=lambda p: -p.area)
@@ -61,7 +66,7 @@ def tiled(whole, regions):
     """the same regions so that they fill `whole` and never overlap: the first ones take what they claim, slivers left between them go to the neighbour they touch most"""
     whole = set_precision(whole, GRID); out, used = {}, Polygon()
     for n, g in regions.items():
-        g = shapely.intersection(biggest(set_precision(g, GRID)), whole, grid_size=GRID); h = shapely.difference(biggest(g), used, grid_size=GRID); out[n] = biggest(h); lost = pieces(shapely.difference(g, used, grid_size=GRID))[1:]; used = shapely.union(used, out[n], grid_size=GRID)
+        g = areas(shapely.intersection(biggest(set_precision(g, GRID)), whole, grid_size=GRID)); h = shapely.difference(biggest(g), used, grid_size=GRID); out[n] = biggest(h); lost = pieces(shapely.difference(g, used, grid_size=GRID))[1:]; used = shapely.union(used, out[n], grid_size=GRID)
         for p in lost[:3]: print(f'tiled: {n} is cut in two, by what was claimed before it or by the edge of the skin. Only its largest piece stays; {p.area * 1e4:.0f} cm2 round ({p.centroid.x:.2f}, {p.centroid.y:.2f}) on the paper go to a neighbour. Give that piece a name of its own')
     for _ in range(3):
         rest = shapely.difference(whole, shapely.union_all(list(out.values()), grid_size=GRID), grid_size=GRID); left = [p for p in getattr(rest, 'geoms', [rest]) if isinstance(p, Polygon) and p.area > 0]

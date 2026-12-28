@@ -314,7 +314,7 @@ def build(S, level, drawn):
     else: cut('void', 'ring', r['grille'], 'front'); cut('void', 'ring', r['horn'], 'front'); cut('housing', 'ring', r['head'], 'front', piece='lamp')
     if not whole: K.cover('ring', r['head'].simplify(thin), 'front', over, rim)
     for h, name in (('tail', 'side'), ('tail_lid', 'lid')):  # behind there is red glass in the skin itself, with the light let into it, and a hollow only where the lamp is clear
-        L = dict(tail=(('light_brake', 'red_out'), ('light_tail', 'hook')), tail_lid=(('light_tail', 'red_in'),))[h]; clear = R[h + '_clear'].simplify(thin) & r[h]; lit = [(k, biggest(R[n].simplify(thin) & r[h] - clear)) for k, n in L]
+        L = dict(tail=(('light_brake', 'red_out'), ('light_tail', 'hook')), tail_lid=(('light_bar', 'red_in'),))[h]; clear = R[h + '_clear'].simplify(thin) & r[h]; lit = [(k, biggest(R[n].simplify(thin) & r[h] - clear)) for k, n in L]
         if whole: cut('marker', 'ring', r[h], name, piece='lamp'); [cut(k, 'ring', g, name, -out, piece='lamp', own=.004) for k, g in lit]; cut(*(('light_rear_L', 'ring', R['turn_out']) if h == 'tail' else ('light_reverse', 'ring', R['backing'])), name, -out, piece='lamp', own=.004); continue
         cut('marker', 'ring', r[h] - clear - unary_union([g for _, g in lit]), name, piece='lamp'); [cut(k, 'ring', g, name, piece='lamp') for k, g in lit]; cut('dark', 'ring', wider(clear, .003) & tail_ if near else clear, name, .021 * near, piece='lamp')
         if near: wall('gloss', 'ring', clear, .021, name, 'lamp')

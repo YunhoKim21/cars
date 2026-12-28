@@ -456,7 +456,7 @@ def build(S, level, drawn):
         if near: cut('lens', 'ring', r[h] - unary_union([R[k].simplify(thin) for k in lit[h]]), name, piece='lamp')
         else: cut('lens', 'ring', r[h], name, piece='lamp')
         for k in lit[h]: cut('light_bar' if k in ('red_side', 'red_bar') else 'light_tail', 'ring', R[k].simplify(thin if near else .004), name, 0 if near else -out, piece='lamp', size=.022)
-        if near: [cut('redline', 'ring', g, name, -.0012, piece='lamp', own=thin * .5, size=.008) for g in more[h]]
+        if near: [cut('light_brake', 'ring', g, name, -.0012, piece='lamp', own=thin * .5, size=.008) for g in more[h]]
     # ---- the corners of the rear bumper
     if near: cut('housing', 'ring', wider(r['mark'], .003) & tail_, 'rear', .012, own=thin); wall('gloss', 'ring', r['mark'], .012, 'rear')
     else: cut('housing', 'ring', r['mark'], 'rear')

@@ -275,7 +275,7 @@ def build(S, level, drawn):
     else: cut('void', 'ring', r['grille'], 'front'); cut('void', 'ring', r['net'], 'front'); cut('gloss', 'ring', r['corner_F'], 'front'); cut('housing', 'ring', r['head'], 'front', piece='lamp')
     if not whole: K.cover('ring', r['head'].simplify(thin), 'front', over, rim)
     if not whole: K.cover('ring', (R['unit_up'] | R['unit_low'] | (R['unit_up'].buffer(.006) & R['unit_low'].buffer(.006))).buffer(.003).simplify(thin), 'front', .004 if near else -.006, 0)
-    for h, name, lit in (('tail', 'side', (('light_brake', 'red'), ('light_tail', 'vee'), ('light_rear_L', 'turn'))), ('tail_lid', 'lid', (('light_tail', 'bar'), ('light_reverse', 'backing')))):  # behind there is red glass in the skin itself, with the lights let into it
+    for h, name, lit in (('tail', 'side', (('light_brake', 'red'), ('light_tail', 'vee'), ('light_rear_L', 'turn'))), ('tail_lid', 'lid', (('light_bar', 'bar'), ('light_reverse', 'backing')))):  # behind there is red glass in the skin itself, with the lights let into it
         if whole: cut('marker', 'ring', r[h], name, piece='lamp'); [cut(role, 'ring', R[k], name, -out, piece='lamp', own=thin) for role, k in lit]; continue
         mine = {k: R[k].simplify(thin) & r[h] for _, k in lit}; cut('marker', 'ring', r[h] - unary_union(list(mine.values())), name, piece='lamp')
         for role, k in lit: cut(role, 'ring', mine[k], name, piece='lamp')

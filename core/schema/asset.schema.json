@@ -173,6 +173,26 @@
     "data": {
       "type": "object"
     },
+    "card": {
+      "description": "Bytes on the graphics card: all of it at its finest, and what is left while it stands at its coarsest (docs/room.md); inside: what one can get into, where that is a model of its own beside it (a train). A tool counts them in the files",
+      "type": "object",
+      "required": [
+        "fine",
+        "coarse"
+      ],
+      "properties": {
+        "fine": {
+          "$ref": "#/$defs/bytes"
+        },
+        "coarse": {
+          "$ref": "#/$defs/bytes"
+        },
+        "inside": {
+          "$ref": "#/$defs/bytes"
+        }
+      },
+      "additionalProperties": false
+    },
     "links": {
       "type": "object",
       "propertyNames": {
@@ -184,6 +204,24 @@
     }
   },
   "$defs": {
+    "bytes": {
+      "type": "object",
+      "required": [
+        "shapes",
+        "pictures"
+      ],
+      "properties": {
+        "shapes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pictures": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
     "id": {
       "type": "string",
       "pattern": "^(?:[a-z][a-z0-9-]*/)+[a-z0-9][a-z0-9_.-]*$"

@@ -333,7 +333,7 @@ def build(S, level, drawn):
     cut('gloss', 'body', b['tailtop'], 'side', piece='lamp')
     for h, name in (('tail', 'side'), ('bar_R', 'lid')):
         cut('gloss', 'ring', without(h), name, piece='lamp')
-        for k in lies[h]: cut(dict(white='light_reverse', turn_R='light_rear_L').get(k, 'light_tail'), 'ring', cutout[k] if near else R[k], name, 0 if near else -out, piece='lamp', own=0 if near else thin * .7, size=.020)
+        for k in lies[h]: cut(dict(white='light_reverse', turn_R='light_rear_L').get(k, 'light_bar' if name == 'lid' else 'light_tail'), 'ring', cutout[k] if near else R[k], name, 0 if near else -out, piece='lamp', own=0 if near else thin * .7, size=.020)
     for p in K.parts:  # what reaches the middle of the car ends there exactly, square to it: a hair more or less shows as a line down the glass and the paint
         on = np.abs(p['P'][:, 2]) < 4e-4
         if on.any(): p['P'], p['N'] = p['P'].copy(), p['N'].copy(); p['P'][on, 2] = 0; p['N'][on, 2] = 0; p['N'][on] = unit(p['N'][on] + 1e-12)

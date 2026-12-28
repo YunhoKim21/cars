@@ -16,7 +16,7 @@ export const strangers=(table,tags)=>!Array.isArray(tags) ? ['tags가 목록이 
 export const has=(thing,id)=>!!thing?.tags?.includes(id);
 export const kinds=table=>[...new Set(Object.values(table).map(t=>t.of))];
 export const told=(table,tags=[])=>kinds(table).flatMap(k=>tags.filter(id=>table[id]?.of===k).map(id=>table[id].name));
-const ranks=new WeakMap(); function all(table) { let R=ranks.get(table); if (!R) { R=new Map(); const last=new Map(); for (const [id,t] of Object.entries(table)) { const r=t.rank ?? last.get(t.of) ?? 0; last.set(t.of,r); R.set(id,r); } ranks.set(table,R); } return R; }
+const ranks=new WeakMap(); function all(table) { let R=ranks.get(table); if (!R) { R=new Map(); const last=new Map(); for (const [id,t] of Object.entries(table)) { const r=t.rank ?? (last.has(t.of) ? last.get(t.of)+1e-6 : 0); last.set(t.of,r); R.set(id,r); } ranks.set(table,R); } return R; }
 export const rankOf=(table,id)=>all(table).get(id);
 export const placed=(table,tags=[],kind)=>{ let r; for (const id of tags) if (table[id]?.of===kind) { const q=rankOf(table,id); if (r===undefined || q<r) r=q; } return r; };
 export function sorted(list,by) {

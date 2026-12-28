@@ -288,11 +288,12 @@ def build(S, level, drawn):
     if near: [cut('light_front_L', 'ring', f, 'front', .016, piece='lamp', own=thin) for f in R['ribs'] if f.area > 1e-5]
     else: cut('light_front_L', 'ring', R['turn_F'], 'front', -out, piece='lamp', own=thin)
     # ---- behind: red glass in the skin itself, with the lights let into it
-    cut('marker', 'body', b['tailtop'], 'side', piece='lamp'); cut('marker', 'body', b['bar_R'], 'lid', piece='lamp'); lit = {'tail': ('red_bend', 'turn_R'), 'bar_R': ('red_bar',)}
+    cut('light_brake', 'body', b['tailtop'], 'side', piece='lamp'); cut('marker', 'body', b['bar_R'], 'lid', piece='lamp'); lit = {'tail': ('red_bend', 'turn_R'), 'bar_R': ('red_bar',)}
     for h, name in (('tail', 'side'), ('bar_R', 'lid')):
-        if whole: cut('marker', 'ring', r[h], name, piece='lamp')
-        else: cut('marker', 'ring', r[h] - unary_union([R[k].simplify(thin) for k in lit[h]]), name, piece='lamp')
-        for k in lit[h]: cut('light_rear_L' if k == 'turn_R' else 'light_tail', 'ring', R[k].simplify(thin) if whole else R[k].simplify(thin) & r[h], name, -out if whole else 0, piece='lamp', size=.017)
+        glass = 'light_brake' if name == 'side' else 'marker'  # the red glass of the corner lamp glows while the car brakes
+        if whole: cut(glass, 'ring', r[h], name, piece='lamp')
+        else: cut(glass, 'ring', r[h] - unary_union([R[k].simplify(thin) for k in lit[h]]), name, piece='lamp')
+        for k in lit[h]: cut('light_rear_L' if k == 'turn_R' else 'light_bar' if name == 'lid' else 'light_tail', 'ring', R[k].simplify(thin) if whole else R[k].simplify(thin) & r[h], name, -out if whole else 0, piece='lamp', size=.017)
     # ---- the corners of the rear bumper, and the grip of the hatch
     if near: cut('gloss', 'ring', wider(r['mark'], .003) & tail_, 'rear', .014, own=thin); wall('gloss', 'ring', r['mark'], .014, 'rear')
     else: cut('gloss', 'ring', r['mark'], 'rear')

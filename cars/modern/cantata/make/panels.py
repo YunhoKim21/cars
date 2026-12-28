@@ -268,7 +268,7 @@ def build(S, level, drawn):
         cut('dark', 'ring', wider(r['head'], .004) & nose_, 'front', .046, piece='lamp', own=.004); wall('dark', 'ring', r['head'], .046, 'front', 'lamp')
     else: [cut('void', 'ring', r[k], 'front') for k in ('grille', 'net', 'vent')]; cut('housing', 'ring', r['head'], 'front', piece='lamp')
     if near: K.cover('ring', r['head'].simplify(thin), 'front', over, rim)
-    marks = dict(tail=(('light_tail', 'loop'), ('light_rear_L', 'turn_R'), ('light_brake', 'three0'), ('light_brake', 'three1'), ('light_brake', 'three2')), blade=(('light_tail', 'red_blade'),), strip=(('light_tail', 'red_line'),))
+    marks = dict(tail=(('light_tail', 'loop'), ('light_rear_L', 'turn_R'), ('light_brake', 'three0'), ('light_brake', 'three1'), ('light_brake', 'three2')), blade=(('light_bar', 'red_blade'),), strip=(('light_bar', 'red_line'),))
     for h, name in (('tail', 'side'), ('blade', 'lid'), ('strip', 'lid')):  # behind there is red glass in the skin itself, with the light let into it, and a hollow only where the lamp is clear
         if whole:
             cut('marker', 'ring', r[h], name, piece='lamp'); [cut(role, 'ring', R[k], name, -out, piece='lamp', own=thin * .7) for role, k in marks[h] if k not in ('three0', 'three2')]; continue

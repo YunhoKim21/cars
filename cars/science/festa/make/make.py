@@ -65,7 +65,7 @@ LIGHTS = [  # every lamp says itself when it is lit (docs/values.md 14); where i
     (dict(name='drl', colour=[1, .98, .94], power=[5, 3.2], by=on(('day', 1), ('low', .6))), 0, None),  # lit whenever the car is on; dim beside the main lamps
     (dict(name='low', colour=WHITE, power=[4.6, 6], by=on(('low', 1)), beam='low'), 1300, [0, 0, 1]),  # the outer lamp; the inner one, at the edge of the grille, is the high beam
     (dict(name='high', colour=WHITE, power=[6.6, 9], by=on(('high', 1)), beam='high'), 2400, [0, 0, 1]),
-    (dict(name='tail', colour=RED, power=[3.7, 4.2], by=on(('tail', .13), ('brake', 1))), 90, [0, 0, -1]), (dict(name='brake', colour=RED, power=[3.7, 4.2], by=on(('brake', 1))), 40, [0, 0, -1]), (dict(name='stop', colour=RED, power=[3.7, 4.2], by=on(('brake', 1))), 25, [0, 0, -1]),
+    (dict(name='tail', colour=RED, power=[3.7, 4.2], by=on(('tail', .13))), 90, [0, 0, -1]), (dict(name='brake', colour=RED, power=[3.7, 4.2], by=on(('tail', .06), ('brake', 1))), 110, [0, 0, -1]), (dict(name='stop', colour=RED, power=[3.7, 4.2], by=on(('brake', 1))), 25, [0, 0, -1]),
     (dict(name='reverse', colour=[1, .97, .93], power=[3.5, 2.9], by=on(('reverse', 1))), 200, [0, 0, -1]),
     *((dict(name=f'{k}_{s}', colour=AMBER, power=[3, 2.4], by=on((f'blink{s}', 1))), 350, to) for s in 'LR' for k, to in (('front', [0, 0, 1]), ('rear', [0, 0, -1])))]
 
