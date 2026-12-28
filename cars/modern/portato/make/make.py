@@ -15,7 +15,7 @@ import fit
 import last
 from bed import MID, at
 
-glb.ROLE.update(zinc=((.25, .30, .35), .52, .15, 0), turn=((.62, .19, .012), .22, 0, 1), band=((.34, .012, .012), .20, 0, 1), reverse=((.50, .50, .51), .16, 0, 1), silver=((.50, .50, .52), .26, .8, 0), low=((.17, .18, .19), .10, .7, 1), high=((.42, .43, .44), .06, .5, 1), wheel=((.46, .465, .475), .40, .35, 0))
+glb.ROLE.update(zinc=((.25, .30, .35), .52, .15, 0), turn=((.62, .19, .012), .22, 0, 1), band=((.34, .012, .012), .20, 0, 1), marker=((.24, .006, .009), .18, 0, 1), reverse=((.50, .50, .51), .16, 0, 1), silver=((.50, .50, .52), .26, .8, 0), low=((.17, .18, .19), .10, .7, 1), high=((.42, .43, .44), .06, .5, 1), wheel=((.46, .465, .475), .40, .35, 0))
 glb.AS.update(zinc='trim')
 PIECES = ['hood', 'grille', 'bumper_F', 'bumper_R', 'door_FL', 'door_FR', 'glass_F', 'glass_R', 'glass_QL', 'glass_QR', 'glass_FL', 'glass_FR', 'mirror_L', 'mirror_R', 'lamp_FL', 'lamp_FR', 'lamp_RL', 'lamp_RR', 'gate_l', 'gate_r', 'gate_b']
 other = lambda n: 'gate_r' if n == 'gate_l' else n[:-1] + 'R' if n and n in {'door_FL', 'glass_QL', 'glass_FL', 'mirror_L', 'lamp_FL', 'lamp_RL', 'gate_l'} else n

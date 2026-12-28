@@ -95,9 +95,10 @@ def bed(k):
     s = [(at(3.640), .698), (at(3.8745), .698), (at(3.8745), .505), (at(3.775), .505)]; A += slab('paint', s, .400 if k < 2 else .39, .838, k, 'x', corner=.012, edge=.006)
     st = lambda z0, z1, n: [(z, y) for z, y in stadium(z0, z1, .600, .0685, n)]
     n = (10, 5, 3)[k]; lamp = lambda role, q, lo, hi, **m: slab(role, q, at(3.8745 + hi), at(3.8745 + lo), 1, 'z', corner=0, edge=0, piece='lamp_RL', ends=(True, False), **m)
-    A += lamp('band', st(.408, .786, n), 0, .012); inner = stadium(.420, .774, .600, .0565, n); cut_ = lambda a, b: clip(inner, a, b)
-    A += lamp('turn', cut_(.668, .80), .012, .0165) + (lamp('reflector', cut_(.575, .664), .012, .0150) if k == 0 else []) + [q for q in rod('reverse', (.4745, .600), .0530, at(3.8745 + .0175), at(3.8745 + .012), k, 'z', n=(16, 8, 5)[k], piece='lamp_RL', ends=(True, False), edge=.001)]
-    if k == 0: A += [q for y in (.578, .622) for q in lamp('band', [(.535, y - .006), (.664, y - .006), (.664, y + .006), (.535, y + .006)], .012, .0175)] + rod('trim', (.758, .528), .020, at(3.898), at(3.874), 0, 'z', n=10) + rod('trim', (at(3.835), .540), .020, .838, .872, 0, 'x', n=10)
+    # one long lamp in a frame of red glass: the indicator outside, in the middle a broad red cell, tail and brake lamp in one, the reversing lamp inside. From afar the frame and the cell are one
+    A += lamp('marker' if k < 2 else 'band', st(.408, .786, n), 0, .012); inner = stadium(.420, .774, .600, .0565, n); cut_ = lambda a, b: clip(inner, a, b)
+    A += lamp('turn', cut_(.672, .80), .012, .0165) + (lamp('band', cut_(.522, .668), .012, .0150) if k < 2 else []) + [q for q in rod('reverse', (.4745, .600), .0530, at(3.8745 + .0175), at(3.8745 + .012), k, 'z', n=(16, 8, 5)[k], piece='lamp_RL', ends=(True, False), edge=.001)]
+    if k == 0: A += [q for y in (.580, .620) for q in lamp('marker', [(.535, y - .005), (.664, y - .005), (.664, y + .005), (.535, y + .005)], .012, .0175)]  # two rows of reflectors before it + rod('trim', (.758, .528), .020, at(3.898), at(3.874), 0, 'z', n=10) + rod('trim', (at(3.835), .540), .020, .838, .872, 0, 'x', n=10)
     # guards over the wheels, flaps
     c, hw = np.array([2.640, .300]), .360; a = np.radians(np.linspace(-4, 184, (15, 9, 5)[k])); a = a[(a > np.radians(12))]; arc_ = np.stack([c[0] - hw * np.cos(a), c[1] + hw * np.sin(a) * 1.0], 1); arc_ = np.vstack([arc_, [3.020, .300]]); Z = (.600, .868); O = np.array([[z, y, at(x)] for z in Z for x, y in arc_]).reshape(2, -1, 3); N = np.stack([0 * arc_[:, 0], arc_[:, 1] - c[1], -(arc_[:, 0] - c[0])], 1); N = unit(N)
     from skin import strip
