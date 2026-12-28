@@ -1,11 +1,11 @@
 // What is seen of a car: the pages it is looked at in, a line of facts, what the pages ask for that is worked out from the folders, and the pictures of `npm run look`. The server (serve.mjs), the page of merged cars (site.mjs) and look.mjs read it.
-import fs from 'node:fs'; import path from 'node:path'; import { of, read, root, thingAt, things } from '../check/folder.mjs'; import { KINDS } from '../check/kinds.mjs'; import { fileOf } from '../../../domains/vehicles/_module/runtime/names.js'; import { creditOf } from '../check/about.mjs'; import { baseOf, isOf } from '../check/variation.mjs'; import { entry, facts, ofKind, pages, varied } from '../../../apps/contribute/view/entry.js';
+import fs from 'node:fs'; import path from 'node:path'; import { of, read, root, thingAt, things } from '../check/folder.mjs'; import { KINDS } from '../check/kinds.mjs'; import { apart, fileOf } from '../../../domains/vehicles/_module/runtime/names.js'; import { creditOf } from '../check/about.mjs'; import { baseOf, isOf } from '../check/variation.mjs'; import { entry, facts, ofKind, pages, varied } from '../../../apps/contribute/view/entry.js';
 export { facts, pages }; /** what the .json of a car says; one that is made of another has that car's */ export const info = t => { const c = isOf(t.about) ? baseOf(t) : t; return c ? read(path.join(c.dir, c.name + '.json')) : [null, `바탕 차가 없음: ${t.about.car.of}`]; };
 /** the cars as the list the game reads (docs/format.md) */
 export function fleet() {
   const kinds = {}, all = things('car'); for (const c of all) { if (isOf(c.about)) continue; const [i] = info(c); if (!i || !fs.existsSync(path.join(c.dir, c.name + '.glb'))) continue; kinds['car-' + c.id] = { ...entry({ id: c.id, name: c.name, info: i, about: c.about, has: f => fs.existsSync(path.join(c.dir, f)) }), source: c.about ? creditOf(c.about) : null }; }
   for (const c of all) { const base = isOf(c.about) && kinds[ofKind(c.about)]; if (base && fs.existsSync(path.join(c.dir, c.name + '.glb'))) kinds['car-' + c.id] = { ...varied(base, c), source: creditOf(c.about, baseOf(c).about) }; }
-  return { ...read(path.join(root, 'viewer/fleet.json'))[0], kinds };
+  apart(Object.values(kinds)); return { ...read(path.join(root, 'viewer/fleet.json'))[0], kinds };
 }
 export const answers = {
   '/world/cars/vehicles.json': fleet,

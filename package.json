@@ -11,6 +11,7 @@
  "scripts": {
   "start": "node tools/contribute/serve.mjs",
   "check": "node tools/contribute/check.mjs",
+  "move": "node tools/contribute/move.mjs",
   "vary": "node tools/contribute/vary.mjs",
   "look": "node tools/contribute/look.mjs",
   "sounds": "node tools/contribute/sounds.mjs",

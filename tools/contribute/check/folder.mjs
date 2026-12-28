@@ -1,6 +1,7 @@
 // A thing somebody made: <folder of its kind>/<name>/ with about.json and the files of its kind. A car stands in the folder of its maker: cars/<maker>/<name>/ (domains/vehicles/_module/runtime/names.js).
 //   thingAt(dir, kind)   { kind, maker | null, name, id: <maker>-<name>, in: 'modern/andante' (its place in the folder of its kind), dir, path: 'cars/modern/andante', about, noAbout: why it cannot be read }
 //   spot(text)           what somebody means by 'cars/modern/andante': { kind, maker, name, id, in, path } | null       of(kind, id)   the same of the one word 'modern-andante'       places()   ['cars/<제조사>/<차>/', ...], to be said
+//   flat(kind, base)     the folders still laid as before 2026-12-28, cars/<car>/ without its maker: ['modern-ion-5']; ../move.mjs lays them right
 //   things(kind, base)   all of a kind       read(file)   [json, why not]       files(dir)   [{ name, size, link }] of a folder, with what lies deeper
 import fs from 'node:fs'; import path from 'node:path'; import { KINDS, kindOf } from './kinds.mjs'; import { fits, fitsMaker, idOf, partsOf } from '../../../domains/vehicles/_module/runtime/names.js';
 export const root = path.resolve(import.meta.dirname, '../../..');
@@ -12,5 +13,7 @@ export function spot(text) { const [folder, ...parts] = String(text ?? '').repla
 export const of = (kind, id) => { const parts = KINDS[kind].makers ? partsOf(id) : NAME.test(id) ? [id] : null; return parts && named(kind, parts); };
 export function thingAt(dir, kind) { const [about, noAbout] = read(path.join(dir, 'about.json')); return { ...named(kind, path.resolve(dir).replaceAll('\\', '/').split('/').slice(-deep(kind))), dir, about, noAbout }; }
 const folders = dir => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }) : []).filter(e => e.isDirectory() && !/^[._]/.test(e.name)).map(e => path.join(dir, e.name));
-export const things = (kind, base = root) => { const top = folders(path.join(base, KINDS[kind].folder)); return (KINDS[kind].makers ? top.flatMap(folders) : top).map(d => thingAt(d, kind)); };
+export const things = (kind, base = root) => { const top = folders(path.join(base, KINDS[kind].folder)); return (KINDS[kind].makers ? top.filter(d => !fs.existsSync(path.join(d, 'about.json'))).flatMap(folders) : top).map(d => thingAt(d, kind)); };
+export const flat = (kind, base = root) => KINDS[kind].makers ? folders(path.join(base, KINDS[kind].folder)).filter(d => fs.existsSync(path.join(d, 'about.json'))).map(d => path.basename(d)) : [];
+/** what is said to whoever sends one of these */ export const MOVE = (folder, name) => [`${folder}/${name}/은 제조사 폴더를 나누기 전의 자리입니다. 지금은 ${folder}/<제조사>/<차>/에 둡니다`, `main을 받아 합치고 옮기는 명령 하나를 부르세요: git pull origin main, 그다음 npm run move -- ${folder}/${name}. 폴더와 파일의 이름, 스크립트 속의 자리, about.json의 칸을 함께 고칩니다.`];
 export const files = dir => fs.readdirSync(dir, { withFileTypes: true, recursive: true }).filter(e => !e.isDirectory()).map(e => ({ name: path.relative(dir, path.join(e.parentPath, e.name)).replaceAll('\\', '/'), link: e.isSymbolicLink() })).filter(e => !/(^|\/)__pycache__\//.test(e.name)).map(e => ({ ...e, size: e.link ? 0 : fs.statSync(path.join(dir, e.name)).size }));

@@ -1,13 +1,20 @@
 // about.json: who made a thing, from what and under which terms. The same file, with the same fields, for every kind; what only its kind needs, and stands nowhere else, stands under the name of the kind ("car": { driving }; kinds.mjs `own`).
 //   { kind, [maker, year, says, was, tags: of a kind that stands in the folders of its makers; the last three may be left out], name, made: { by, url, with: [] }, licence, source: [{ what, from | title, author, licence, url }], changed: [[part, how]], <kind>: { ... } }
 //   paper(thing, tell)     looks at the common fields      words(thing, text, tell)  at names that are not ours, in `text`: whatever the thing carries inside
+//   namesakes(thing, others, tell)  two of one name need a year each
 //   asReal(about)         made like the real one and not altered yet (changed: []): it may stand in the garage, the game takes it once it is altered (../accept.mjs)
 //   still(about, kind)    of what was made after something real: the parts that carry its looks and have not been altered
 //   creditOf(about, base)  the source as the game's lists have it (domains/vehicles/_module/schema/fleet.mjs); base: about.json of the car a variation is made of, whose maker is named with it
-import fs from 'node:fs'; import { KINDS } from './kinds.mjs'; import { titleOf } from '../../../domains/vehicles/_module/runtime/names.js'; import { missing, TAGS, TOLD } from '../../../domains/vehicles/_module/runtime/tags.js'; import { strangers } from '../../../core/entity/tags.js';
+import fs from 'node:fs'; import { KINDS } from './kinds.mjs'; import { titleOf, yearOf } from '../../../domains/vehicles/_module/runtime/names.js'; import { missing, TAGS, TOLD } from '../../../domains/vehicles/_module/runtime/tags.js'; import { strangers } from '../../../core/entity/tags.js';
 export const LICENCES = { 'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/', MIT: 'https://opensource.org/license/mit' }, WHAT = ['치수', '모양', '모델', '도구', '규칙', '상상'], USUAL = ['CC0-1.0', 'CC-BY-4.0'], SAYS = [10, 160];
 const WORDS = JSON.parse(fs.readFileSync(new URL('./words.json', import.meta.url), 'utf8')), text = v => typeof v === 'string' && v.trim().length > 0;
 /** a car made of another one here (variation.mjs): its shape is that car's, so nothing is asked of its shape */ const varied = about => !!about?.car && Object.hasOwn(Object(about.car), 'of');
+/** two cars of one maker may have one name when they are different generations of it: then their years tell them apart. others: [{ in, about }] */
+export function namesakes(thing, others, { bad }) {
+  const { about } = thing, Y = yearOf(about?.year); if (!text(about?.name)) return; for (const o of others) { if (o.about?.maker !== about.maker || o.about?.name !== about.name) continue; const T = yearOf(o.about.year);
+    if (!Y) bad('about.json', `${o.in}도 이름이 "${titleOf(about)}"인데 여기에 year(연식)가 없습니다`, '이름이 같은 차는 연식으로 가릅니다. 처음 나온 해를 적으세요. 예: "year": 2010. 화면에는 "모던 안단테 (2010)"처럼 나옵니다.'); else if (!T) bad('about.json', `이름이 같은 ${o.in}에 year(연식)가 없습니다`, `${o.in}/about.json에 처음 나온 해를 적어 달라고 PR에 글로 적으세요.`);
+    else if (T === Y) bad('about.json', `${o.in}과 이름("${titleOf(about)}")도 연식(${Y})도 같습니다`, '같은 차를 고치는 것이면 그 폴더에서 고치고, 다른 차면 이름을 다르게 지으세요.'); }
+}
 export const asReal = about => !varied(about) && Array.isArray(about?.changed) && !about.changed.length;
 export const still = (about, kind) => varied(about) ? [] : asReal(about) || (about?.source ?? []).some(s => ['치수', '모양', '도구'].includes(s?.what)) ? (KINDS[kind]?.look ?? []).filter(p => !(Array.isArray(about?.changed) ? about.changed : []).some(c => Array.isArray(c) && String(c[0]).includes(p))) : [];
 export function creditOf(about, base = null) {
@@ -21,7 +28,7 @@ export function paper({ kind, about }, { bad, warn }) {
   if (!text(about.name) || about.name.length > 24) say('name(게임에 보이는 이름)이 없거나 너무 깁니다', '우리가 지은 이름을 24자 안으로 적으세요. 실제 상표나 제품의 이름은 쓰지 않습니다.');
   if (K.makers) {
     if (!text(about.maker) || about.maker.length > 16) say('maker(제조사)가 없거나 너무 깁니다', '우리가 지은 제조사의 이름을 16자 안으로 적으세요. 예: "maker": "모던", "name": "안단테". name에는 차 이름만 적습니다.'); else if (text(about.name) && about.name.startsWith(about.maker)) say(`name에 제조사의 이름이 들어 있습니다: ${about.name}`, 'name에는 차 이름만 적으세요. 화면에는 maker와 name을 이어서 적습니다.');
-    if (about.year !== null && !(Number.isInteger(about.year) && about.year >= 1886 && about.year <= 2100)) say(`year(연식)가 ${about.year === undefined ? '없습니다' : `"${about.year}"입니다`}`, '네 자리 해를 적으세요. 실제 차의 치수나 모양을 따랐으면 그 차의 연식, 상상으로 지었으면 지은 해, 알 수 없으면 null입니다. 예: "year": 2020');
+    const is = y => Number.isInteger(y) && y >= 1886 && y <= 2100, Y = about.year; if (Y !== null && !is(Y) && !(Array.isArray(Y) && Y.length === 2 && Y.every(is) && Y[0] <= Y[1])) say(`year(연식)가 ${Y === undefined ? '없습니다' : `${JSON.stringify(Y)}입니다`}`, '그 모양의 차가 처음 나온 해를 네 자리로 적으세요. 실제 차를 따랐으면 그 차의 해, 상상으로 지었으면 지은 해, 알 수 없으면 null입니다. 예: "year": 2020. 언제까지 나왔는지도 알면 둘을 적습니다: "year": [2010, 2013]');
     // for the book of cars (도감): a line or two, and the folders it stood in before, so that what somebody has collected still finds it
     if (about.says !== undefined && !(text(about.says) && about.says.length >= SAYS[0] && about.says.length <= SAYS[1] && !/[\n<>]/.test(about.says))) say(`says(도감의 글)가 ${text(about.says) ? `${about.says.length}자이거나 줄이 나뉘어 있습니다` : '비어 있습니다'}`, `어떤 차인지 사실만 적은 한두 문장을 ${SAYS[0]}자에서 ${SAYS[1]}자로, 줄을 나누지 않고 적으세요. 아직 없으면 그 칸을 뺍니다.`);
     if (about.was !== undefined && !(Array.isArray(about.was) && about.was.every(w => typeof w === 'string' && /^[a-z0-9][a-z0-9-]*$/.test(w)) && new Set(about.was).size === about.was.length)) say('was(예전 폴더 이름)의 꼴이 다릅니다', '예전 폴더를 <제조사>-<차>로 하나씩 적으세요. 예: "was": ["modern-old"]. 폴더를 옮긴 적이 없으면 그 칸을 뺍니다.');

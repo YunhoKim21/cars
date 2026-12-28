@@ -2,6 +2,22 @@
 
 차 한 대를 만들어 `cars/<제조사>/<차>/`에 두고, 검사를 통과시켜 보내는 일이다. 차를 **어떻게 만드는지**는 아래의 글에 있고, 이 글은 어디에 놓고 어떻게 검사하고 어떻게 보내는지만 말한다.
 
+## 다른 컴퓨터에서 이어받을 때
+
+```
+git checkout main && git pull
+npm install
+npm start
+```
+
+- **만들다 만 차가 옛 자리에 있으면** (`cars/<차>/`, 제조사 폴더가 없음) 그 가지에서 main을 받아 합치고 한 줄로 옮긴다. 폴더와 파일의 이름, 스크립트 속의 자리, `about.json`의 칸이 함께 바뀌고 검사까지 돈다.
+  ```
+  git pull origin main
+  npm run move -- cars/modern-ion-5 year=2021 tags=compact-suv,suv
+  ```
+  `npm run move`만 부르면 옛 자리에 있는 차와 고를 수 있는 태그가 나온다. 제조사와 이름은 폴더와 `about.json`에서 알아내고, 다르면 `to=<제조사>/<차>`, `maker=`, `name=`을 붙인다. 연식은 짐작하지 않고 묻는다.
+- **새 차**는 `car/<제조사>-<차>` 가지에서 `cars/<제조사>/<차>/`에 만든다. `make/make.py`로 짓고, `npm run engine`(소리), `npm run look`(그림), `npm run check`(검사)를 차례로 돌리고, 그 폴더만 PR로 보낸다. 이미 있는 차와 이름은 [맨 아래의 표](#지금-있는-차와-이름)에 있다.
+
 ## 먼저 읽는다
 
 1. [차의 약속](domains/vehicles/_module/docs/contract.md): 축, 원점, 노드 이름, 재질의 역할, 단계마다의 삼각형. 전부 읽는다. 짧다.
@@ -223,10 +239,12 @@ npm run check -- cars/<제조사>/<차>
 |---|---|---|
 | `maker` | 제조사의 이름. 한 폴더의 차는 모두 같아야 한다 | `"모던"` |
 | `name` | 차의 이름만. 제조사를 앞에 붙이지 않는다 | `"안단테"` |
-| `year` | 연식. 본뜬 차가 나온 해이고, 지어낸 차는 만든 해다. 모르면 `null` | `2020` |
+| `year` | 연식. 그 모양의 차가 처음 나온 해이고, 지어낸 차는 만든 해다. 언제까지 나왔는지도 알면 둘을 적는다. 모르면 `null` | `2020`, `[2010, 2013]` |
 | `says` | 게임의 **도감**에 나오는 글. 어떤 차인지 사실만 적은 한두 문장, 10자에서 160자, 줄을 나누지 않는다. 차급, 차체의 꼴, 굴림, 엔진, 쓰임을 그 차의 값대로 적는다. 농담과 비유, 말 거는 투는 쓰지 않는다. 힘, 무게, 최고 속도는 적지 않는다: 차의 값에서 저절로 나온다. 실제 상표와 사람의 이름은 쓰지 않는다. 아직 없으면 칸을 뺀다 | `"앞바퀴로 굴리는 준중형 세단이다."` |
 | `was` | 이 차가 전에 있던 폴더(`<제조사>-<차>`). 옮긴 적이 있을 때만 | `["modern-old"]` |
 | `tags` | 어떤 차인지 게임이 알아보는 낱말. 아래의 표에서 고른다 | `["midsize", "sedan"]` |
+
+**같은 이름의 다른 세대.** `maker`와 `name`이 같은 차를 둘 이상 둘 수 있다. 폴더만 다르게 하고(`modern/andante`, `modern/andante-2010`) `name`에는 해를 적지 않는다. 해는 `year`에만 적고, 이름이 겹칠 때 게임이 "모던 안단테 (2010)"처럼 붙인다. 이름이 같은데 `year`가 없거나 해까지 같으면 검사에 걸린다. 도감에서는 저마다 한 장이다. 택시처럼 덧입힌 것만 바탕 차의 장 안에 들어간다.
 
 **태그.** 게임이 차를 고르고 늘어놓을 때 쓴다: 도감은 급이 낮은 차부터 세우고, 놀이는 "아무 택시나"처럼 찾는다. 표에 있는 ID만 적는다(검사가 본다). 급은 실제 차를 본떴으면 그 차가 한국에서 불리는 급이다. 맞는 것이 없으면 비워 두고 PR의 "게임에 바라는 것"에 적는다.
 
@@ -243,7 +261,9 @@ npm run check -- cars/<제조사>/<차>
 
 | 폴더 | 무엇 | 지금 |
 |---|---|---|
-| `modern/andante` `modern/cantata` `modern/grande` `science/5` `science/evening` `science/festa` `exodus/x80` | 실제 차를 보고 지은 이름 있는 차. 짓는 스크립트가 함께 있다 | 본모습. 게임의 거리와 주차장에 다닌다 |
+| `modern/andante` `modern/andante-2010` `modern/cantata` `modern/grande` `modern/ion-5` `modern/toccata` `modern/portato` | 모던의 차. 실제 차를 보고 지었고 짓는 스크립트가 함께 있다 | 본모습. 게임의 거리와 주차장에 다닌다 |
+| `science/5` `science/evening` `science/festa` `science/spectrum` | 사이언스의 차. 같은 방법 | 본모습. 게임의 거리와 주차장에 다닌다 |
+| `exodus/x80` `stern/e` `gauss/y` | 엑소더스, 슈테른, 가우스의 차. 같은 방법 | 본모습. 게임의 거리와 주차장에 다닌다 |
 | `science/5-taxi` `science/5-calltaxi` `modern/grande-taxi` `modern/grande-calltaxi` | 위의 차를 바탕으로 한 [파생 차](domains/vehicles/_module/docs/variations.md). 택시 | 개발 중. 게임의 거리에 다닌다 |
 | `odysseus/r5` `bjorn/320` | 같은 방법으로 지은 차 | 본모습. 게임에 한 대씩 서 있다 |
 | `dizytal/dotori` `dizytal/dump` | 짜임을 본뜨는 견본. 지어낸 차다 | 검사를 통과한다. 게임에는 없다 |
@@ -252,7 +272,7 @@ npm run check -- cars/<제조사>/<차>
 | `old/suv` `old/hatch` `old/van` `old/mpv` | 공개된 모델을 옮긴 차 | GLB가 1.5 MB를 넘는다 |
 | `old/light` `old/police` | 공개된 모델을 옮긴 차 | GLB가 1.5 MB를 넘고, 뒷문의 지붕선 조각이 앞문과 겹친다 |
 
-2026-12-28에 폴더를 옮겼다. 그 전에 받아 둔 저장소나 열어 둔 PR이 있으면 새 자리로 옮긴다: `cars/haneul` → `cars/modern/grande`, `cars/modern-andante` → `cars/modern/andante`, `cars/modern-cantata` → `cars/modern/cantata`, `cars/science-5` → `cars/science/5`, `cars/science-evening` → `cars/science/evening`, `cars/science-festa` → `cars/science/festa`, `cars/daon` → `cars/exodus/x80`, `cars/narae` → `cars/odysseus/r5`, `cars/yeoul` → `cars/bjorn/320`, 도토리와 덤프는 `cars/dizytal/`, 이름 없는 예전 차는 `cars/old/`.
+2026-12-28에 폴더를 옮겼다. 옛 자리에 만들던 차는 `npm run move`가 옮긴다([맨 앞](#다른-컴퓨터에서-이어받을-때)). 있던 차가 간 곳: `cars/haneul` → `cars/modern/grande`, `cars/modern-andante` → `cars/modern/andante`, `cars/modern-cantata` → `cars/modern/cantata`, `cars/science-5` → `cars/science/5`, `cars/science-evening` → `cars/science/evening`, `cars/science-festa` → `cars/science/festa`, `cars/daon` → `cars/exodus/x80`, `cars/narae` → `cars/odysseus/r5`, `cars/yeoul` → `cars/bjorn/320`, 도토리와 덤프는 `cars/dizytal/`, 이름 없는 예전 차는 `cars/old/`.
 
 **게임에는 실제 차를 보고 직접 지어 이름을 붙인 차만 쓴다.** 그래서 이름 없는 차(`old/`)와 지어낸 견본(`dizytal/`)은 게임에 없다. `old/police`는 경찰 놀이가 써서 게임에 남아 있다.
 
