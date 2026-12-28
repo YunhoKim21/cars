@@ -96,7 +96,8 @@ npm run check
 | `cars/<제조사>/<차>/` | 만든 차. **여기만 고칩니다** |
 | `cars/dizytal/dotori/` | 본보기. 겉면을 처음부터 지은 작은 차와 그 스크립트(`make/`) |
 | `cars/exodus/x80/`, `cars/odysseus/r5/`, `cars/bjorn/320/` | 실제 차와 거의 같게 만든 세 대. [만든 기록](.claude/skills/make-car/references/worked.md) |
-| `cars/science/5-calltaxi/` | 파생 차의 본보기. 사이언스 5에 덧입힌 택시 |
+| `cars/science/5-calltaxi/` | 덧입힌 차의 본보기. 사이언스 5에 덧입힌 택시 |
+| `cars/dizytal/dotori-rally/` | 이어 지은 차의 본보기. 도토리의 스크립트에서 휠만 새로 지었다 |
 | `cars/dizytal/dump/` | 값의 본보기. 상자로 지은 여덟 바퀴 덤프트럭. 이런 상자 모양은 본보기라서 있는 것이고, 보내는 차는 [받는 기준](AGENTS.md#받는-기준)을 지켜야 합니다 |
 | 그 밖의 `cars/` | 게임에 있던 우리 차. [무엇이 있고 이름을 어떻게 바꾸나](AGENTS.md#지금-있는-차와-이름) |
 | `domains/vehicles/_module/docs/` | 차가 지킬 숫자와 이름 |

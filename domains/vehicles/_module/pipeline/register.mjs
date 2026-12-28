@@ -46,7 +46,7 @@ export const measuredGlb = { name:'measured-glb', domain:'vehicles', version:'1'
 
 export function request(dir, name, definition, revision = '1') {
   const kind = structuredClone(definition);
-  delete kind.share; delete kind.near;
+  delete kind.share; delete kind.near; delete kind.kin; // what the list says
   const file = path.join(dir, kind.model), measured = file.replace(/\.glb$/,'.json'), said = read(measured);
   for (const k of ['driving','clusters']) if (said[k]) delete kind[k]; // the car's own file says it: not a second time beside it
   const beside = NEAR.map(role => [role, file.replace(/\.glb$/,`-${role}.glb`)]).filter(([, f]) => fs.existsSync(f));
@@ -69,9 +69,9 @@ export async function importFleet(dir, domains, revision = '1') {
 }
 
 /** the cars of all regions: what a region does not name itself comes from here (core/site/everywhere.mjs), so that the same cars stand and drive wherever a page began */ export const EVERYWHERE = path.resolve(import.meta.dirname,'../everywhere.json');
-/** a new revision counts for all regions at once. A kind that is new comes with the share its site gives it; the share of one that is there is not touched. of: a variation, the kind it is made of (variations.mjs) */
+/** a new revision counts for all regions at once. A kind that is new comes with the share its site gives it; the share of one that is there is not touched. of: a variation, the kind it is made of (variations.mjs); kin: a car built after another one, the kind of that */
 export function everywhere(file,kinds) {
-  const list = read(file); for (const [id,{of,asset,share}] of Object.entries(kinds)) list.kinds[id] = {...of && {of},...list.kinds[id],asset,share:list.kinds[id]?.share ?? share};
+  const list = read(file); for (const [id,{of,kin,asset,share}] of Object.entries(kinds)) list.kinds[id] = {...of && {of},...kin && {kin},...list.kinds[id],asset,share:list.kinds[id]?.share ?? share};
   if (!fs.readFileSync(file).equals(jsonBytes(list))) writeAtomic(file,jsonBytes(list));
 }
 /** what the book of cars says of a kind, and the kinds it was before its folder got another name (runtime/book.js): from about.json of the car, `was` naming the folders; and what it is (`tags`, runtime/tags.js). Words are not part of a revision: nothing is made anew for them. What about.json leaves out stays as it is -> whether something was written */
@@ -85,7 +85,7 @@ export async function storeFleet(dir,domains,site,ids,list,{common = path.resolv
   const selection = structuredClone(site.site), jobs = [], kinds = selection.fleet?.kinds ?? (common ? read(common).kinds : null); if (!kinds) throw Error('이 현장에도 모두의 목록에도 차의 목록이 없습니다');
   for (const id of ids) {
     // A kind which this site has not selected yet starts from its next free revision.
-    const slot = kinds[id] ??= {asset:null,share:list.kinds[id].share};
+    const slot = kinds[id] ??= {...list.kinds[id].kin && {kin:list.kinds[id].kin},asset:null,share:list.kinds[id].share};
     const prior = slot.asset && site.catalog.get(slot.asset).asset;
     const ref = nextRevision(site.catalog,prior?.id ?? 'vehicles/' + id);
     const job = {...request(dir,id,list.kinds[id]),...ref};

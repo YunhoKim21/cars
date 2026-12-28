@@ -74,5 +74,10 @@ INFO = dict(size=dict(width=2.5, mirrors=2.88), wheels=wheels(), wheelbase=round
             sounds=[dict(name='beep', file='beep.ogg', at=[0, .8, -4.2], by=dict(joint='beep', table=[[0, 0], [1, 1]]))],  # make/beep.py
             exhausts=[dict(at=[1.02, 2.62, 2.14], to=[0, 1, 0], radius=.065, smoke=.5)],
             driving=dict(torque=[[600, 900], [1100, 1700], [1500, 1700], [2100, 1200]], idle=550, redline=2300, gears=[9.0, 6.2, 4.3, 3.1, 2.1, 1.5, 1.0, .78], reverse=8.6, final=5.4, drag=.7, centre=[0, 1.25, -.4]))
-if __name__ == '__main__':
-    print(save(sys.argv[1] if len(sys.argv) > 1 else HERE.parents[1], 'dump', INFO, body, {'wheel_1L': lambda k: wheel(k, RADIUS, .32, .30, dish=-.02), 'wheel_3L': lambda k: wheel(k, RADIUS, .58, .30, dish=.16, twin=True)}, pieces=['cab', 'glass_F', 'glass_FL', 'glass_FR', 'bumper_F', 'bumper_R', 'exhaust', 'tank', 'bed', 'gate']))
+NAME = 'dump'
+
+
+def main(folder): print(save(folder, NAME, INFO, body, {'wheel_1L': lambda k: wheel(k, RADIUS, .32, .30, dish=-.02), 'wheel_3L': lambda k: wheel(k, RADIUS, .58, .30, dish=.16, twin=True)}, pieces=['cab', 'glass_F', 'glass_FL', 'glass_FR', 'bumper_F', 'bumper_R', 'exhaust', 'tank', 'bed', 'gate']))
+
+
+if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else HERE.parents[1])

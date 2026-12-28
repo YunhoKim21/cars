@@ -9,7 +9,7 @@
 //   pages     the pages of its folder (/cars/look): a thing with that name could not be told from them
 import fs from 'node:fs'; import path from 'node:path';
 const ALL = {
-  car: { folder: 'cars', makers: true, word: '차', ours: ['dizytal/dotori', 'dizytal/dump', 'old/sedan'], example: 'cars/dizytal/dotori/about.json', look: ['그릴', '앞등', '뒷등', '범퍼', '휠'], pages: ['index', 'look', 'drive'] },
+  car: { folder: 'cars', makers: true, word: '차', ours: ['dizytal/dotori', 'dizytal/dotori-rally', 'dizytal/dump', 'old/sedan'], example: 'cars/dizytal/dotori/about.json', look: ['그릴', '앞등', '뒷등', '범퍼', '휠'], pages: ['index', 'look', 'drive'] },
   play: { folder: 'plays', word: '놀이', ours: ['freeze'], example: 'plays/freeze/about.json', licences: ['MIT', 'CC0-1.0'], pages: ['index', 'play', 'trial'] },
   // building (건물) comes here
 };

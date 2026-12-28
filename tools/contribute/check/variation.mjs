@@ -1,12 +1,14 @@
 // What is asked of a variation (domains/vehicles/_module/docs/variations.md): a car whose about.json says car.of, the car it is made of. It has one file of its own, what it wears over that car, and `npm run vary` makes it.
-//   isOf(about)               is it one       baseOf(thing)   the car it is made of, beside it in the same repository: { ...thing, about, model: its GLB } | null
+//   isOf(about)               is it one       baseOf(thing)   the car it is made of, beside it in the same repository: { ...thing, about, model: its GLB } | null       beside(thing, 'science/5')   any car there, the same way
+//   A car that takes over the scripts of another one and is built anew (car.base) is a whole car: car.mjs, and kin.mjs for what ties the two
 //   shape(name)               the files of its folder, as car.mjs has it       parts(thing)  { 'make/bar.glb': bytes } that its list names
 //   await examine(thing, tell)
 import fs from 'node:fs'; import path from 'node:path'; import { spot, thingAt } from './folder.mjs'; import { LICENCES, words } from './about.mjs'; import { readGlb } from '../../../core/kit/binary.mjs'; import { faults } from '../../../domains/vehicles/_module/schema/variation.mjs'; import { validate } from '../../../domains/vehicles/_module/schema/validate.mjs'; import { marksFor, marksOf } from '../../../domains/vehicles/_module/pipeline/variation.mjs';
 const DOC = 'domains/vehicles/_module/docs/variations.md', KB = 1024, MB = KB * KB, MOST = 400 * KB, PART = 2 * MB;
 /** triangles a level may add to those of its car */ export const BUDGET = [3500, 1600, 250, 60];
 export const isOf = about => typeof about?.car === 'object' && about.car !== null && Object.hasOwn(about.car, 'of');
-export function baseOf(thing) { const at = typeof thing.about?.car?.of === 'string' ? spot('cars/' + thing.about.car.of) : null; if (!at) return null; const dir = path.resolve(thing.dir, '../..', at.in), t = thingAt(dir, 'car'), model = path.join(dir, at.name + '.glb'); return fs.existsSync(model) ? { ...t, model } : null; }
+export const baseOf = thing => beside(thing, thing.about?.car?.of);
+export function beside(thing, name) { const at = typeof name === 'string' ? spot('cars/' + name) : null; if (!at) return null; const dir = path.resolve(thing.dir, '../..', at.in), t = thingAt(dir, 'car'), model = path.join(dir, at.name + '.glb'); return fs.existsSync(model) ? { ...t, model } : null; }
 export const parts = ({ dir, about }) => Object.fromEntries([...new Set((about.car.wears ?? []).map(w => w?.model).filter(f => typeof f === 'string' && /^make\/[a-z0-9-]+\.glb$/.test(f)))].map(f => [f, fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f)) : null]));
 export const shape = name => ({ need: [name + '.glb'], mine: f => f === name + '.glb', most: f => /^make\/.*\.glb$/.test(f) ? PART : MOST, all: MB });
 export async function examine(thing, { bad, warn, facts, has }) {

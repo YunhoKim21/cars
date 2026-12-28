@@ -33,7 +33,7 @@ def lit(p):
 def twin(A): flip = np.array([-1, 1, 1.]); return A + [dict(p, P=p['P'] * flip, N=p['N'] * flip, F=p['F'][:, ::-1], right=True, name=other(p.get('name', '')), piece=other(p.get('piece', 'shell'))) for p in A]
 
 
-KEPT = {}
+KEPT = {}; NAME = 'portato'
 
 
 def body(k):
@@ -63,7 +63,10 @@ def info():
                 driving=dict(powerKw=98, torqueNm=255, idle=800, redline=4200, gears=[4.27, 2.25, 1.37, 1.0, .81, .70], reverse=3.81, final=4.18, drag=.46, centre=[0, .60, .30], motor=dict(cylinders=4, litres=2.497, diesel=True, turbo=True, pipe=3.4, tail=1.9, intake=.95)))
 
 
-if __name__ == '__main__':
+def main(folder):
     blocks.hull.hull = last.last                         # a last level of its own
     I = info(); moving = [dict(name='cabin', at=[0, 0, 0], of=['cabin']), dict(I['steering'], name='steering', of=['steering']), *[dict(d, of=[d['name']]) for d in I['doors']]]
-    print(blocks.save(sys.argv[1] if len(sys.argv) > 1 else HERE.parent, 'portato', I, body, {'wheel_FL': lambda k: bed.wheel(k, .327, .195, .1935), 'wheel_RL': lambda k: bed.wheel(k, .302, .344, .1680, True)}, moving, PIECES, by='psb0623', licence='CC-BY-4.0'))
+    print(blocks.save(folder, NAME, I, body, {'wheel_FL': lambda k: bed.wheel(k, .327, .195, .1935), 'wheel_RL': lambda k: bed.wheel(k, .302, .344, .1680, True)}, moving, PIECES, by='psb0623', licence='CC-BY-4.0'))
+
+
+if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else HERE.parent)

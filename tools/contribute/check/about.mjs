@@ -4,7 +4,7 @@
 //   namesakes(thing, others, tell)  two of one name need a year each
 //   asReal(about)         made like the real one and not altered yet (changed: []): it may stand in the garage, the game takes it once it is altered (../accept.mjs)
 //   still(about, kind)    of what was made after something real: the parts that carry its looks and have not been altered
-//   creditOf(about, base)  the source as the game's lists have it (domains/vehicles/_module/schema/fleet.mjs); base: about.json of the car a variation is made of, whose maker is named with it
+//   creditOf(about, base)  the source as the game's lists have it (domains/vehicles/_module/schema/fleet.mjs); base: about.json of the car a variation is made of or was built after, whose maker is named with it
 import fs from 'node:fs'; import { KINDS } from './kinds.mjs'; import { titleOf, yearOf } from '../../../domains/vehicles/_module/runtime/names.js'; import { missing, TAGS, TOLD } from '../../../domains/vehicles/_module/runtime/tags.js'; import { strangers } from '../../../core/entity/tags.js';
 export const LICENCES = { 'CC0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'CC-BY-4.0': 'https://creativecommons.org/licenses/by/4.0/', MIT: 'https://opensource.org/license/mit' }, WHAT = ['치수', '모양', '모델', '도구', '규칙', '상상'], USUAL = ['CC0-1.0', 'CC-BY-4.0'], SAYS = [10, 160];
 const WORDS = JSON.parse(fs.readFileSync(new URL('./words.json', import.meta.url), 'utf8')), text = v => typeof v === 'string' && v.trim().length > 0;
@@ -18,7 +18,7 @@ export function namesakes(thing, others, { bad }) {
 export const asReal = about => !varied(about) && Array.isArray(about?.changed) && !about.changed.length;
 export const still = (about, kind) => varied(about) ? [] : asReal(about) || (about?.source ?? []).some(s => ['치수', '모양', '도구'].includes(s?.what)) ? (KINDS[kind]?.look ?? []).filter(p => !(Array.isArray(about?.changed) ? about.changed : []).some(c => Array.isArray(c) && String(c[0]).includes(p))) : [];
 export function creditOf(about, base = null) {
-  if (base) { const a = creditOf(about), b = creditOf(base); return { ...a, title: titleOf(about), author: [...new Set([...b.author.split(', '), ...a.author.split(', ')])].join(', '), url: a.url || b.url, changes: `${titleOf(base)}에 덧입힘` }; }
+  if (base) { const a = creditOf(about), b = creditOf(base); return { ...a, title: titleOf(about), author: [...new Set([...b.author.split(', '), ...a.author.split(', ')])].join(', '), url: a.url || b.url, changes: varied(about) ? `${titleOf(base)}에 덧입힘` : [`바탕으로 삼은 차: ${titleOf(base)}`, a.changes].filter(Boolean).join('; ') }; }
   const from = (about.source ?? []).find(s => s.what === '모델'); // made of somebody else's model: it carries his name and his terms
   return { title: from?.title ?? titleOf(about), author: [from?.author, about.made?.by].filter(Boolean).join(', '), by: about.made?.by, ...(about.made?.url ? { authorUrl: about.made.url } : {}), licence: about.licence, licenceUrl: LICENCES[about.licence], url: from?.url ?? about.made?.url ?? '', via: '기여 (PR)', changes: (about.changed ?? []).map(c => c.join(': ')).join('; ') };
 }

@@ -4,6 +4,7 @@ import { pictureOf } from './pictures.mjs';
 import { strangers } from '../../../../core/entity/tags.js';
 import { TAGS, tagsOf } from '../runtime/tags.js';
 import { apart } from '../runtime/names.js';
+import { inherited } from '../runtime/takes.js';
 
 const ALL = new URL('../everywhere.json', import.meta.url);
 /** which cars there are: the one list of all regions, unless a site says its own (Seoul: trucks, buses). A region that says nothing never lags behind a new revision, and no commit of its own is needed for one */
@@ -27,8 +28,8 @@ export function fleet(site, {verify=false}={}) {
     kinds[id] = {class:'board', name, size, share, shared, mass:empty, model, source:{title,author,authorUrl,licence,licenceUrl,url}, ...colours && {colours}, watts:driving.power, top:driving.top, ...told(id, own)};
     files.set(model,site.catalog.resolve(ref,'parked')); files.set(model.replace(/\.glb$/,'.json'),measured);
   }
-  for (const [id, own] of Object.entries(config.kinds)) { if (own.of) continue; const {asset:ref, share, colours, paint} = own; // colours: a kind's own, as those of a class are written; paint: [hex, metal], the one it stands in in the book
-    if (paint && !(/^#[0-9a-f]{6}$/.test(paint[0]) && paint[1] >= 0 && paint[1] <= 1)) throw Error(id + ': paint is ["#rrggbb", metal 0..1]');
+  for (const [id, own] of Object.entries(config.kinds)) { if (own.of) continue; const {asset:ref, share, colours, signature} = own; // colours: a kind's own, as those of a class are written; signature: [hex, metal], the one it stands in in the book
+    if (signature && !(/^#[0-9a-f]{6}$/.test(signature[0]) && signature[1] >= 0 && signature[1] <= 1)) throw Error(id + ': signature is ["#rrggbb", metal 0..1]');
     if (!Number.isFinite(share) || share < 0 || !/^[a-z0-9_-]+$/.test(id)) throw Error('invalid fleet entry ' + id);
     const {asset:a} = site.catalog.get(ref);
     if (a.kind === 'ride') { small(id, a, ref, own); continue; }
@@ -38,7 +39,8 @@ export function fleet(site, {verify=false}={}) {
     const model = 'models/' + id + '.glb';
     const {title,author,by,authorUrl,license:licence,licenseUrl:licenceUrl,url,via,changes} = a.source;
     const source = {title,author,by,authorUrl,licence,licenceUrl,url,via,changes};
-    kinds[id] = {class:category, tags:own.tags, name, ...of, size, share, mass, model, placeholder, source, import:settings, ...colours && {colours}, ...paint && {paint}};
+    if (own.kin) { const base = config.kinds[own.kin]; if (!base || base.of || base.kin || own.kin === id) throw Error(`${id}: 바탕 차 ${own.kin}가 없거나 그것도 다른 차에서 나왔습니다`); } // built after that one (docs/variations.md)
+    kinds[id] = {class:category, ...own.kin && {kin:own.kin}, tags:own.tags, name, ...of, size, share, mass, model, placeholder, source, import:settings, ...colours && {colours}, ...signature && {signature}};
     files.set(model,site.catalog.resolve(ref,'model'));
     const measured = site.catalog.resolve(ref,'measurements'), said = read(measured), driving = said.driving ?? given;
     Object.assign(kinds[id], told(id, own, said.drive));
@@ -50,10 +52,11 @@ export function fleet(site, {verify=false}={}) {
       kinds[id].near = Object.fromEntries([['body','near'],['head','head'],['tail','tail']].map(([part,role]) => { const at = `models/${id}-${role}.glb`; files.set(at,site.catalog.resolve(ref,role)); return [part,at]; }));
     }
   }
+  inherited(kinds);
   // a variation (docs/variations.md): the car it is made of, under a name, a class and colours of its own, and what it wears over it. Its model, its engine and its sounds are that car's: whoever has read the one has the other
   for (const [id, k] of Object.entries(config.kinds)) { if (!k.of) continue; const base = kinds[k.of]; if (!/^[a-z0-9_-]+$/.test(id) || !base || config.kinds[k.of].of || base.class === 'board') throw Error(`${id}: 바탕 차 ${k.of}가 없거나 바탕이 될 수 없습니다`); if (!Number.isFinite(k.share) || k.share < 0) throw Error('invalid fleet entry ' + id);
     const { asset: a } = site.catalog.get(k.asset); if (a.kind !== 'variation') throw Error(id + ' is no variation'); if (verify) { site.catalog.verify(k.asset, { validate }); if (a.data.config.of !== k.of) throw Error(`${id}: ${a.data.config.of}에 맞춘 것입니다`); }
-    const { class: category, maker, name: line, year, colours } = a.data.config, name = [maker, line].filter(Boolean).join(' '), { title, author, by, authorUrl, license: licence, licenseUrl: licenceUrl, url, via, changes } = a.source, { colours: _, paint: _c, import: __, says: _s, was: _w, picture: _p, ...same } = base, own = k.colours ?? colours, worn = 'models/' + id + '.glb';
+    const { class: category, maker, name: line, year, colours } = a.data.config, name = [maker, line].filter(Boolean).join(' '), { title, author, by, authorUrl, license: licence, licenseUrl: licenceUrl, url, via, changes } = a.source, { colours: _, signature: _c, import: __, says: _s, was: _w, picture: _p, ...same } = base, own = k.colours ?? colours, worn = 'models/' + id + '.glb';
     kinds[id] = { ...same, class: category, tags: tagsOf({ class: category, tags: k.tags }, base), name, maker, line, year, share: k.share, of: k.of, worn, source: { title, author, by, authorUrl, licence, licenceUrl, url, via, changes }, ...own && { colours: own }, ...told(id, k) }; files.set(worn, site.catalog.resolve(k.asset, 'model')); }
   apart(Object.values(kinds)); // two generations of one name are told apart by their year
   for (const [id, k] of Object.entries(kinds)) if (k.tags) { const wrong = strangers(TAGS, k.tags); if (wrong.length) throw Error(`${id}: ${wrong.join(', ')} (domains/vehicles/_module/runtime/tags.js)`); }
