@@ -19,7 +19,7 @@ npm install
 npm start
 ```
 
-- 2026-12-28에 차마다 제조사 폴더가 생겼습니다(`cars/<제조사>/<차>/`). **그 전에 만들던 차**는 그 가지에서 `git pull origin main`을 하고 한 줄로 옮깁니다. 이름, 스크립트 속의 자리, 새로 생긴 칸까지 함께 고치고 검사합니다.
+- 2026-12-28에 차마다 제조사 폴더가 생겼습니다(`cars/<제조사>/<차>/`). **그 전에 만들던 차**는 그 가지에서 `git pull --no-rebase origin main`을 하고 한 줄로 옮깁니다. 이름, 스크립트 속의 자리, 새로 생긴 칸까지 함께 고치고 검사합니다.
   `npm run move -- cars/modern-ion-5 year=2021 tags=compact-suv,suv`
 - 무엇이 옛 자리에 남았는지와 고를 수 있는 태그는 `npm run move`만 부르면 나옵니다.
 - **새 차**는 `cars/<제조사>/<차>/`에 만들고 `npm run look`으로 보고 `npm run check`로 검사합니다. 에이전트에게는 "AGENTS.md를 읽고 `<제조사> <차>`를 만들어 줘"라고 하면 됩니다.

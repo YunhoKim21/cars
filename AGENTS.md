@@ -12,7 +12,7 @@ npm start
 
 - **만들다 만 차가 옛 자리에 있으면** (`cars/<차>/`, 제조사 폴더가 없음) 그 가지에서 main을 받아 합치고 한 줄로 옮긴다. 폴더와 파일의 이름, 스크립트 속의 자리, `about.json`의 칸이 함께 바뀌고 검사까지 돈다.
   ```
-  git pull origin main
+  git pull --no-rebase origin main
   npm run move -- cars/modern-ion-5 year=2021 tags=compact-suv,suv
   ```
   `npm run move`만 부르면 옛 자리에 있는 차와 고를 수 있는 태그가 나온다. 제조사와 이름은 폴더와 `about.json`에서 알아내고, 다르면 `to=<제조사>/<차>`, `maker=`, `name=`을 붙인다. 연식은 짐작하지 않고 묻는다.
