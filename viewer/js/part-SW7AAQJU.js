@@ -77,7 +77,7 @@ vec3 streetSees(vec3 r,float rough,float up){
   vec2 q=litWorld().xz+r.xz*(AWAY/flat_),grow=fwidth(q),w=vec2(dot(q,vec2(.23,.31)),dot(q,vec2(-.41,.19))); float px=max(max(grow.x,grow.y),blur),calm=1.-smoothstep(1.,3.5,px),soft=blur*(1.+min(lean*lean,4.))+2.5*(1.-calm);
   float a=sin(w.x)*sin(w.y*.77+1.3),b=sin(w.x*2.3+w.y*1.1),s=min(1.-litField.a,.93),c=1.-s*s,
     top=AWAY*max(s/sqrt(c)-dot(litField.xz*2.-1.,r.xz/flat_)*.5/max(c*c,.25),.09)*(1.+calm*(.37*a+.19*b)+.07*sin(q.x*2.1+q.y*.6)*sin(q.y*1.9-1.)*(1.-smoothstep(.3,1.2,px)));
-  float d=max(up,0.)/max(-r.y,.02)*flat_,k=clamp(1.-d,0.,1.); vec3 road=LIT_GROUND*(.35+.65*litOpen)*(1.-.5*k*k)*day;
+  float d=max(up,0.)/max(-r.y,.02)*flat_,k=clamp(1.-1.6*d,0.,1.); vec3 road=LIT_GROUND*(.35+.65*litOpen)*(1.-.5*k*k)*day;
   vec3 band=LIT_GROUND*mix(vec3(.26,.31,.22)*(1.+.35*b*calm),vec3(.85,.84,.80),smoothstep(-.1,.7,calm*(b*.6+a*.5))*(1.-smoothstep(2.4-soft,3.+soft,tall)))*(.2+.8*litOpen)*day;
   vec3 sky=skyAt(normalize(vec3(r.x,max(r.y,.02),r.z)),rough*8.)*litOpen;
   return mix(mix(road,band,smoothstep(-.02*AWAY-soft,.012*AWAY+soft*.4,tall)),sky,smoothstep(top-soft,top+soft,tall)); }

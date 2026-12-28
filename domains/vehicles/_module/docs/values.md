@@ -70,7 +70,7 @@
     - `{ joint, table }` 다른 관절의 값을 따라
 10-1. `when`: { `of`, `from`, `to` }. 그 값이 이 사이에 있을 때만 움직인다(지붕은 시속 50 아래에서만). 벗어나면 그 자리에 멈춰 있다가 이어 간다.
 11. 차의 값 `of`. 게임이 차에 알려 주는 것은 이것이 모두다(고정된 약속).
-    - 달리기: `speed`(m/s) `slows`(앞뒤 가속도, m/s², 멈추는 쪽이 +) `steer`(-1..1) `rpm` `throttle` `brake` `hand` `gear` `boost` `wheel_FL.spin` `wheel_FL.drop`
+    - 달리기: `speed`(m/s) `slows`(앞뒤 가속도, m/s², 멈추는 쪽이 +) `steer`(-1..1) `rpm` `throttle` `brake`(브레이크가 잡는 세기. 페달을 떼고 서 있는 동안 스스로 잡고 있어도 1) `hand` `gear` `boost` `wheel_FL.spin` `wheel_FL.drop`
     - 상태: `runs`(시동) `night`(0 낮, 1 밤) `horn` `door_FL`…
     - 관절마다: `<관절>.at`(지금 자리), `<관절>.moves`(움직이는 빠르기, 제 `speed`의 몇 배)
     - 등의 스위치: `day` `tail` `low` `high` `reverse` `turnL` `turnR`(지시등을 넣은 동안 1) `blinkL` `blinkR`(그 깜빡임까지)
